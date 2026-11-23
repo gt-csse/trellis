@@ -16,12 +16,15 @@ Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`
 ## Layout
 
 - `src/trellis/__init__.py`: CLI (`main`), transcript cache, output listing
-- `src/trellis/transcribe.py`: ffmpeg audio decode → faster-whisper → `Segment`s → `Block`s
+- `src/trellis/transcribe.py`: ffmpeg audio decode → faster-whisper → `Segment`s → `Block`s.
+  `Segment` (and `Word`) are our own dataclasses mirroring faster-whisper's, keeping all
+  of its metadata (`avg_logprob`, `no_speech_prob`, `tokens`, …) without leaking its types.
 - `src/trellis/segment.py`: `Segmenter`, the two-pass LLM topic segmentation via mellea
 - `src/trellis/cut.py`: ffmpeg clip extraction
 
 Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcript.json`
-(cache keyed on media path + mtime + whisper model + language).
+(cache keyed on `CACHE_FORMAT` + media path + mtime + whisper model + language). Bump
+`CACHE_FORMAT` in `__init__.py` whenever the cached segment shape changes.
 
 ## Design decisions and why
 
@@ -34,7 +37,33 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
 - **The LLM sees numbered blocks, never timestamps.** Segments are grouped into ~20s
   blocks; the model returns block indices. Small models are far more reliable naming an
   index than producing times.
-- **Two passes.** Pass 1 (whole transcript) picks the block where each topic starts/ends.
+- **Topic mode labels blocks instead of extracting spans (`--topic-method label`, the
+  default).** Per window, the JSON schema has one required key per block (`block_37`…)
+  whose value is an enum of the topics + "none"; runs of a label become passages, with
+  1-block gaps bridged. Compared with asking for start/end spans (`--topic-method span`):
+  finds "investing" on the test video (span misses it); on the 49-min video "budget"
+  comes out as one clip 0:00–21:50 matching where budgeting is discussed (span: 0–15:35
+  plus a fragment), and it drops span's false positive on a passing "ethical trade"
+  mention. Costs: ~24s vs ~9s on that video (more output tokens); bridging pulled a
+  procurement recap (blocks 134–136) into "budget"; ethics starts ~40s late because the
+  intro line sits two blocks before the first labeled block and refinement only looks
+  one block back.
+- **Intro/outro filtering (topic mode) is in, but ineffective on granite4.2:3b.** "intro"
+  and "outro" are offered as extra block labels with broad definitions (outro includes
+  recaps, "next up" previews and calls to action, not just sign-offs); `--keep-intro-outro`
+  turns this off. Measured on the 49-min video, whose recap is blocks 132–138 and has a
+  lesson intro at block 118:
+  - 3B, combined with topic labels: only block 138 (subscribe pitch) labeled outro;
+    clips unchanged.
+  - 3B, separate intro/content/outro pass: same, everything else "content".
+  - granite4.1:8b, combined: still labels part of the recap "budget".
+  - **granite4.1:8b, separate pass: exactly right** (intro 118, outro 132–138),
+    ~12s per 10-min window.
+  Conclusion: recap detection needs its own pass and a ≥8B model. **Decision
+  (2026-11-23): stay on the 3B model only**; the 8B role pass is not wired in. Revisit
+  if recap clips become a problem (it would also fix late topic starts by marking
+  lesson intros).
+- **Two passes.** Pass 1 picks the block where each topic starts/ends.
   Pass 2 shows only the sentences in the two blocks around each boundary and asks for the
   exact sentence. Without pass 2, a sentence from one topic bled into the next clip,
   because block edges rarely line up with topic changes.
@@ -44,6 +73,20 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   requested topic (case-insensitive), ranges are clamped, and overlaps are merged.
 - **Structured output via pydantic `format=` with `strategy=None`.** There are no
   requirements to validate, so mellea's rejection sampling only added a progress bar.
+- **The coarse pass runs in ~10-minute windows (`--window-seconds`, default 600).** On a
+  49-min video (~12K-token transcript) a single call hit mellea's 300s Ollama request
+  timeout (`httpx.ReadTimeout`). Measured cause: with thinking on, granite4.2:3b reasoned
+  past the timeout; with thinking off it looped, emitting the same section forever.
+  Windows answer in 2–5s each. In auto mode, a section "starting" at a window's first
+  block is dropped as a windowing artifact (a real topic change exactly there is lost).
+- **Thinking is off (`ModelOption.THINKING: False`).** granite4.2 is a thinking model and
+  Ollama enables thinking by default. Thinking *does* improve recall on short inputs
+  (on the test video it finds "investing", which thinking-off misses), but even on
+  10-minute windows 3 of 5 calls spent 8K tokens reasoning without answering (~6 min
+  total). Off is fast and always answers; the cost is lower recall in topic mode.
+- **Output is capped**: `maxItems: 12` sections per window in the JSON schema (stops
+  repetition loops) and `MAX_NEW_TOKENS` 1024. An unparseable window is skipped with a
+  warning rather than failing the run.
 - **Ollama context window is set explicitly** (`ModelOption.CONTEXT_WINDOW`, sized
   from prompt length, max 128K). Ollama's default is small and would silently truncate
   long transcripts.
@@ -59,13 +102,49 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   Verified end to end on a 2-minute synthetic 3-topic video (macOS `say` + ffmpeg
   testsrc): auto and topic modes both produced correct sections and boundaries, and an
   absent topic correctly returned nothing.
+- 2026-11-23: `Segment` changed from a `(start, end, text)` tuple to a dataclass that keeps
+  all faster-whisper segment metadata, so later steps (e.g. confidence filtering) can use
+  it. Cache format bumped to 2; old caches re-transcribe automatically.
+- 2026-11-23: fixed timeout on a 49-min real video (Google PM certificate "How to Create
+  a Project Budget"): windowed coarse pass, thinking off, capped output, and merging of
+  same-topic clips that overlap after refinement. That video now runs in ~18s with a
+  cached transcript; auto mode gives a sensible 7-chapter split.
+- 2026-11-23: topic mode switched to per-block labeling (prototype, compared against
+  span extraction on both videos; see design decisions). Span method kept behind
+  `--topic-method span`.
+- 2026-11-23: added intro/outro labels to topic mode (`--keep-intro-outro` to disable).
+  Works only marginally on the 3B model; see design decisions for the 8B comparison.
 
 ## Known limitations / next steps
 
-- Not yet tested on a real long-form video. Pass 1 sends the whole transcript in one
-  request; quality from a 3B model on hours of text is unproven.
-- `granite4.2:3b` occasionally merges two adjacent topics (seen 1 in ~5 auto runs);
-  a rerun or `--llm granite4.2:8b` is the current mitigation.
+- **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span
+  extraction. Remaining ideas, untested:
+  1. Let boundary refinement look 2 blocks back for a passage start, so topic intros
+     ("let's learn about ethics…") aren't cut off.
+  2. mellea IVR: `simple_validate` checks for well-formed window answers plus
+     `RepairTemplateStrategy` to retry once with the failure reason. Note that plain
+     `RejectionSamplingStrategy` retries are useless at temperature 0 (same output).
+     IVR helps structural failures; it can't detect a missed topic without a good
+     validator.
+  3. A larger `--llm` (e.g. `granite4.2:8b`).
+- `granite4.2:3b` occasionally merges two adjacent topics (2 of ~12 auto runs on the
+  test video); a rerun or `--llm granite4.2:8b` is the current mitigation. Both misses
+  so far happened on the run that had just transcribed (Whisper and Ollama loading
+  together); every cached-transcript run was correct. Unconfirmed, but worth checking
+  first if it recurs.
+- **Bug (open): audio-only cutting in `cut.py`.** Found 2026-11-23 testing mp3/m4a/wav/flac
+  inputs. Decoding works for all four; default `-c copy` cuts are correct for mp3/m4a/wav.
+  1. `--accurate` hard-codes `-c:v libx264 -preset fast -c:a aac`, so it fails for `.mp3`
+     and `.flac` outputs (AAC isn't allowed in those containers) and writes non-standard
+     AAC-in-WAV for `.wav`.
+  2. Stream-copying FLAC keeps the original STREAMINFO header, so clips report the full
+     source duration (118s instead of ~37s on the test file).
+  Planned fix: in accurate mode drop explicit codecs and let ffmpeg pick the container's
+  defaults; always re-encode lossless audio (`.wav`, `.flac`, `.aiff`/`.aif`), since that's
+  cheap, lossless and frame-exact. Trade-off: losing `-preset fast` makes accurate video
+  cuts somewhat slower unless the preset is re-added only when a video stream exists.
+- Clips from earlier runs stay in the output dir; a run with different topics adds files
+  next to them rather than replacing them.
 - No tests yet. The cleanup functions (`_clean_auto`, `_clean_topic`, `to_blocks`) are
   pure and are the obvious first unit-test targets.
 - faster-whisper runs on CPU on Apple Silicon (`device="auto"`); CTranslate2 suggests an

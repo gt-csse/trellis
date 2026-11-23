@@ -12,7 +12,11 @@ from pathlib import Path
 
 from .cut import cut
 from .segment import Segmenter
-from .transcribe import to_blocks, transcribe
+from .transcribe import Segment, to_blocks, transcribe
+
+# Bump when transcript.json's shape changes so stale caches are re-transcribed.
+# 2: segments stored as Segment dicts with full faster-whisper metadata.
+CACHE_FORMAT = 2
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -30,6 +34,18 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--language", help="spoken language code, e.g. en (default: auto-detect)")
     p.add_argument("--llm", help="model id for mellea's Ollama backend (default: mellea's default Granite)")
     p.add_argument("--block-seconds", type=float, default=20.0, help="transcript block size (default: 20)")
+    p.add_argument(
+        "--window-seconds", type=float, default=600.0,
+        help="transcript sent to the LLM per request (default: 600); small models degrade on long inputs",
+    )  # fmt: skip
+    p.add_argument(
+        "--topic-method", choices=["label", "span"], default="label",
+        help="topic mode: label each block (default) or ask for start/end spans",
+    )  # fmt: skip
+    p.add_argument(
+        "--keep-intro-outro", action="store_true",
+        help="topic mode: let agenda, recap and sign-off blocks count toward topics",
+    )  # fmt: skip
     p.add_argument("--min-seconds", type=float, default=30.0, help="shortest section in auto mode (default: 30)")
     p.add_argument("--accurate", action="store_true", help="re-encode for frame-exact cuts (slower)")
     p.add_argument("--dry-run", action="store_true", help="write the clip list but don't cut")
@@ -49,6 +65,7 @@ def main(argv: list[str] | None = None) -> None:
     # and reuse them whenever the source file and Whisper settings are unchanged.
     cache = out / "transcript.json"
     key = {
+        "format": CACHE_FORMAT,
         "media": str(args.media.resolve()),
         "mtime": args.media.stat().st_mtime,
         "whisper_model": args.whisper_model,
@@ -56,19 +73,21 @@ def main(argv: list[str] | None = None) -> None:
     }
     data = json.loads(cache.read_text()) if cache.exists() else {}
     if data.get("key") == key:
-        segs = data["segments"]
+        segs = [Segment.from_dict(d) for d in data["segments"]]
         _log(f"using cached transcript ({len(segs)} segments)")
     else:
         _log(f"transcribing with faster-whisper '{args.whisper_model}'…")
         segs = transcribe(args.media, args.whisper_model, args.language)
-        cache.write_text(json.dumps({"key": key, "segments": segs}, indent=1))
+        cache.write_text(json.dumps({"key": key, "segments": [s.to_dict() for s in segs]}, indent=1))
     if not segs:
         sys.exit("no speech found")
     blocks = to_blocks(segs, args.block_seconds)
     _log(f"{len(segs)} segments → {len(blocks)} blocks")
 
     _log("segmenting by topic…" if not args.topics else f"finding: {', '.join(args.topics)}…")
-    clips = Segmenter(args.llm).segment(blocks, args.topics, args.min_seconds)
+    window_blocks = round(args.window_seconds / args.block_seconds)
+    segmenter = Segmenter(args.llm, window_blocks, args.topic_method, args.keep_intro_outro)
+    clips = segmenter.segment(blocks, args.topics, args.min_seconds)
     if not clips:
         sys.exit("no matching passages found")
 

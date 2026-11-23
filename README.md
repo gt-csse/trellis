@@ -41,14 +41,16 @@ Useful options:
 | `--whisper-model` | `small` | `medium` / `large-v3` for better accuracy, `base.en` for speed |
 | `--language` | auto-detect | e.g. `en`; skips detection |
 | `--block-seconds` | `20` | Granularity of the first pass |
+| `--window-seconds` | `600` | How much transcript goes to the LLM per request; small models degrade on long inputs |
+| `--topic-method` | `label` | Topic mode: `label` classifies every block; `span` asks for start/end ranges (lower recall) |
+| `--keep-intro-outro` | off | Topic mode: let agenda, recap and sign-off blocks count toward topics (filtering is only reliable with an 8B+ model) |
 | `--min-seconds` | `30` | In auto mode, shorter sections are merged into a neighbour |
 | `--accurate` | off | Re-encode for frame-exact cuts; the default stream copy snaps to keyframes |
 
 ## Notes
 
-- The coarse pass sends the whole transcript in one request, with the Ollama context
-  window sized to fit (up to 128K tokens, roughly 4–5 hours of speech). A 3B model
-  sometimes merges two neighbouring topics. If that happens, rerun or try a larger
-  `--llm`.
+- The transcript is sent in ~10-minute windows; a 3B model given a whole long
+  transcript at once either times out or loops. A 3B model still sometimes merges two
+  neighbouring topics in auto mode. If that happens, rerun or try a larger `--llm`.
 - Audio is decoded with the `ffmpeg` binary instead of faster-whisper's PyAV path,
   because PyAV 19 breaks faster-whisper 1.2.1.
