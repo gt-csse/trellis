@@ -1,0 +1,17 @@
+[project]
+name = "trellis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Robert Bates", email = "rbates8@gatech.edu" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+trellis = "trellis:main"
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
