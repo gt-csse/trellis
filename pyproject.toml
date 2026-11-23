@@ -1,13 +1,17 @@
 [project]
 name = "trellis"
 version = "0.1.0"
-description = "Add your description here"
+description = "Carve long-form video into topic clips using only the transcript"
 readme = "README.md"
 authors = [
     { name = "Robert Bates", email = "rbates8@gatech.edu" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "mellea>=0.9.0",
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 trellis = "trellis:main"
