@@ -20,6 +20,7 @@ from __future__ import annotations
 import logging
 import os
 from dataclasses import dataclass
+from itertools import pairwise
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -167,9 +168,7 @@ class Segmenter:
         self._session = None
         self._ctx = 0
 
-    def segment(
-        self, blocks: list[Block], topics: list[str] | None = None, min_seconds: float = 30.0
-    ) -> list[Clip]:
+    def segment(self, blocks: list[Block], topics: list[str] | None = None, min_seconds: float = 30.0) -> list[Clip]:
         """Ask the LLM for sections window by window, repair, then sharpen boundaries."""
         if not blocks:
             return []
@@ -229,9 +228,7 @@ class Segmenter:
 
         from pydantic import create_model
 
-        schema = create_model(
-            "SplitLabels", **{f"block_{blk.index}": (Literal[t1, t2], ...) for blk in chapter}
-        )
+        schema = create_model("SplitLabels", **{f"block_{blk.index}": (Literal[t1, t2], ...) for blk in chapter})
         prompt = SPLIT_LABEL_PROMPT.format(first=t1, second=t2, transcript=transcript)
         labels = self._ask(prompt, schema, max_tokens=64 + 24 * len(chapter))
         if labels is None:
@@ -251,9 +248,7 @@ class Segmenter:
             (t2, k, b), blocks, min_seconds, depth - 1
         )
 
-    def _label_topics(
-        self, blocks: list[Block], topics: list[str], max_gap: int = 1
-    ) -> list[tuple[str, int, int]]:
+    def _label_topics(self, blocks: list[Block], topics: list[str], max_gap: int = 1) -> list[tuple[str, int, int]]:
         """Topic mode via per-block classification instead of span extraction.
 
         For each window the schema has one required key per block (`block_37`, …)
@@ -278,9 +273,7 @@ class Segmenter:
         labels: dict[int, str] = {}
         for lo in range(0, len(blocks), self.window_blocks):
             window = blocks[lo : lo + self.window_blocks]
-            schema = create_model(
-                "BlockLabels", **{f"block_{b.index}": (choices, ...) for b in window}
-            )
+            schema = create_model("BlockLabels", **{f"block_{b.index}": (choices, ...) for b in window})
             prompt = LABEL_PROMPT.format(
                 topics=bullet_list,
                 framing=FRAMING if framing else "",
@@ -309,7 +302,7 @@ class Segmenter:
 
     def _refine_auto(self, spans: list[tuple[str, int, int]], blocks: list[Block]) -> list[Clip]:
         starts = [blocks[0].start]
-        for (_, prev_a, _), (title, a, _) in zip(spans, spans[1:]):
+        for (_, prev_a, _), (title, a, _) in pairwise(spans):
             # Never look back into the previous chapter's first block.
             starts.append(self._first_line(title, _lead_in(blocks, a, prev_a + 1), blocks[a].start))
         ends = starts[1:] + [blocks[-1].end]
@@ -352,9 +345,7 @@ class Segmenter:
 
     # -- LLM ------------------------------------------------------------------
 
-    def _ask[T: BaseModel](
-        self, prompt: str, schema: type[T], max_tokens: int | None = None
-    ) -> T | None:
+    def _ask[T: BaseModel](self, prompt: str, schema: type[T], max_tokens: int | None = None) -> T | None:
         """One structured call. Returns None if the answer doesn't parse."""
         # mellea logs every session start at INFO; keep it quiet unless asked (-v).
         os.environ.setdefault("MELLEA_LOGS_LEVEL", "WARNING")
@@ -400,9 +391,7 @@ def render(blocks: list[Block]) -> str:
     return "\n".join(f"[{b.index}] ({_mmss(b.start)}) {b.text}" for b in blocks)
 
 
-def _clean_auto(
-    raw: list[_Section], blocks: list[Block], min_seconds: float
-) -> list[tuple[str, int, int]]:
+def _clean_auto(raw: list[_Section], blocks: list[Block], min_seconds: float) -> list[tuple[str, int, int]]:
     """Trust only the start blocks: each section runs until the next one starts.
 
     This guarantees full coverage with no gaps or overlaps, whatever end
@@ -452,9 +441,7 @@ def _change_point(is_second: list[bool]) -> tuple[int, int]:
     return best
 
 
-def _clean_topic(
-    raw: list[_Section], blocks: list[Block], topics: list[str]
-) -> list[tuple[str, int, int]]:
+def _clean_topic(raw: list[_Section], blocks: list[Block], topics: list[str]) -> list[tuple[str, int, int]]:
     """Keep passages that name a requested topic; merge overlapping ones per topic."""
     last = blocks[-1].index
     by_lower = {t.lower(): t for t in topics}

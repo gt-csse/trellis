@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from typing import ClassVar
 
 import pytest
 
@@ -81,7 +82,7 @@ def test_load_transcript_without_cache(media, whisper, tmp_path):
 class RecordingSegmenter:
     """Stands in for Segmenter: records its arguments, returns fixed clips."""
 
-    made = []
+    made: ClassVar[list] = []
 
     def __init__(self, *args):
         self.args = args

@@ -1,5 +1,6 @@
 import logging
 import runpy
+from types import SimpleNamespace
 
 import pytest
 
@@ -19,20 +20,17 @@ def media(tmp_path):
 def fake(monkeypatch, tmp_path):
     """Fake run/cut; ffmpeg present. `fake.clips` is what run returns."""
 
-    class State:
-        clips = [Clip("Intro", 0.0, 65.0), Clip("Budgets", 65.0, 3725.0)]
-        run_calls = []
-        cut_calls = []
+    state = SimpleNamespace(clips=[Clip("Intro", 0.0, 65.0), Clip("Budgets", 65.0, 3725.0)], run_calls=[], cut_calls=[])
 
     def run(media, topics, out, **kw):
-        State.run_calls.append((media, topics, out, kw))
-        return Result(tmp_path / "out", State.clips)
+        state.run_calls.append((media, topics, out, kw))
+        return Result(tmp_path / "out", state.clips)
 
     monkeypatch.setattr(cli, "run", run)
-    monkeypatch.setattr(cli, "cut", lambda *a, **kw: State.cut_calls.append((a, kw)) or ["a", "b"])
+    monkeypatch.setattr(cli, "cut", lambda *a, **kw: state.cut_calls.append((a, kw)) or ["a", "b"])
     monkeypatch.setattr(cli.shutil, "which", lambda name: "/usr/bin/ffmpeg")
     monkeypatch.delenv("MELLEA_LOGS_LEVEL", raising=False)
-    yield State
+    yield state
     logging.getLogger("trellis").handlers.clear()
 
 

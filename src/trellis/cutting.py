@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 from bisect import bisect_right
+from itertools import pairwise
 from pathlib import Path
 
 from .segment import Clip
@@ -40,9 +41,7 @@ def snap_to_pauses(
     words = [w for s in segments for w in s.words or []]
     # Midpoints of pauses that follow the end of a sentence.
     sentence_ends = [
-        (a.end + b.start) / 2
-        for a, b in zip(words, words[1:])
-        if b.start > a.end and a.word.strip()[-1:] in ".?!"
+        (a.end + b.start) / 2 for a, b in pairwise(words) if b.start > a.end and a.word.strip()[-1:] in ".?!"
     ]
 
     def snap(t: float) -> float:
@@ -107,7 +106,7 @@ def _keyframes(media: Path) -> list[float]:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "V:0", "-skip_frame", "nokey",
          "-show_entries", "frame=pts_time", "-of", "json", str(media)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, check=False,  # a failed probe means no keyframes
     ).stdout  # fmt: skip
     frames = json.loads(out or "{}").get("frames", [])
     return sorted(float(f["pts_time"]) for f in frames if "pts_time" in f)
@@ -116,6 +115,6 @@ def _keyframes(media: Path) -> list[float]:
 def _has_video(media: Path) -> bool:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "V:0", "-show_entries", "stream=index", "-of", "csv=p=0", str(media)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, check=False,  # a failed probe means no video
     ).stdout  # fmt: skip
     return bool(out.strip())

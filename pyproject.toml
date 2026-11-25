@@ -24,6 +24,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
@@ -40,3 +41,6 @@ show_missing = true
 
 [tool.coverage.html]
 directory = "htmlcov"
+
+[tool.ruff]
+line-length = 120

@@ -56,12 +56,12 @@ import trellis
 
 # The whole pipeline, as the CLI runs it (same defaults, same output dir)
 result = trellis.run("talk.mp4", ["pricing"], cut_mode="auto", llm="granite4.2:8b")
-result.clips   # [Clip(title, start, end), …]
-result.files   # cut clip paths ([] with dry_run=True)
+result.clips  # [Clip(title, start, end), …]
+result.files  # cut clip paths ([] with dry_run=True)
 
 # Or step by step
 segments = trellis.load_transcript("talk.mp4", cache="talk_clips/transcript.json")
-clips = trellis.find_clips(segments)          # auto mode; pass topics for topic mode
+clips = trellis.find_clips(segments)  # auto mode; pass topics for topic mode
 trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
 ```
 
@@ -75,6 +75,7 @@ trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
 uv run pytest                                   # tests + terminal coverage report
 uv run pytest --cov-report=html                 # also writes htmlcov/index.html
 uv run pytest --cov-report=xml                  # coverage.xml, for CI
+uv run ruff check . && uv run ruff format .     # lint and format
 ```
 
 The tests need neither Ollama nor Whisper: the LLM, transcription and (mostly) ffmpeg

@@ -11,6 +11,7 @@ uv run trellis <media>                     # auto mode: split whole video by top
 uv run trellis <media> -t "topic" -t ...   # topic mode: extract passages about given topics
 uv run trellis <media> --dry-run -v        # list clips only, show mellea logs
 uv run pytest                              # unit tests + coverage (add --cov-report=html)
+uv run ruff check . && uv run ruff format .  # lint + format (line length 120)
 ```
 
 Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`.
