@@ -233,6 +233,13 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   `os.environ` (`-v` sets that logger to INFO). Re-snapping the 49 videos' chapters
   gives the same result as before (293 of 294 cuts in a pause).
 
+- 2026-11-25: GitHub Actions CI (`.github/workflows/ci.yml`): `ruff` and `pytest` jobs
+  gate merges; `coverage (informational)` has `continue-on-error: true` and only
+  attaches its HTML/XML reports to the run as an artifact (by request: coverage must
+  never block a merge, and reports must not go to a coverage service). The lint job
+  installs only the dev group. Action versions: checkout v7, setup-uv v10,
+  upload-artifact v7.
+
 ## Known limitations / next steps
 
 - **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span

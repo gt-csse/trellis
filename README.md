@@ -82,6 +82,17 @@ The tests need neither Ollama nor Whisper: the LLM, transcription and (mostly) f
 are faked. One test cuts a small generated video with the real ffmpeg and is skipped
 if it isn't installed.
 
+CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`:
+
+| Job | Gates a merge? | What it does |
+|---|---|---|
+| `ruff` | yes | `ruff check` and `ruff format --check` |
+| `pytest` | yes | the test suite, with ffmpeg installed |
+| `coverage (informational)` | no | tests with coverage; the HTML and XML reports are attached to the run as the `coverage-report` artifact (kept 14 days), and a summary table goes on the run page. Nothing is uploaded to a coverage service. |
+
+To make `ruff` and `pytest` block merges, mark them as required status checks in the
+branch protection rules for `main`; leave the coverage job unrequired.
+
 ## Notes
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long
