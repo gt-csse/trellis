@@ -86,7 +86,8 @@ if it isn't installed.
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long
   transcript at once either times out or loops. A 3B model still sometimes merges two
-  neighbouring topics in auto mode. Reruns give the same answer (temperature 0), so try
-  a larger `--llm`.
+  neighbouring topics in auto mode. Rerunning rarely helps: the LLM runs at temperature
+  0, so chapter boundaries usually come out the same, though Ollama isn't fully
+  deterministic and titles can vary slightly between runs. Try a larger `--llm` instead.
 - Audio is decoded with the `ffmpeg` binary instead of faster-whisper's PyAV path,
   because PyAV 19 breaks faster-whisper 1.2.1.
