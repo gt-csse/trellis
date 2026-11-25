@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
         with:
           enable-cache: true
       # Ruff only needs the dev group, not faster-whisper/mellea.
@@ -40,7 +40,7 @@ jobs:
       # For the one test that cuts a generated clip with the real ffmpeg/ffprobe.
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -55,7 +55,7 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
         with:
           enable-cache: true
       - run: uv sync --locked

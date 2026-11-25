@@ -237,7 +237,7 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   gate merges; `coverage (informational)` has `continue-on-error: true` and only
   attaches its HTML/XML reports to the run as an artifact (by request: coverage must
   never block a merge, and reports must not go to a coverage service). The lint job
-  installs only the dev group. Action versions: checkout v7, setup-uv v10,
+  installs only the dev group. Action versions: checkout v7, setup-uv v10.4.0 (it has no moving `v10` tag),
   upload-artifact v7.
 
 ## Known limitations / next steps
