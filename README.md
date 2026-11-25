@@ -72,6 +72,7 @@ trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
 ## Tests
 
 ```bash
+uv build                                        # sdist and wheel in dist/
 uv run pytest                                   # tests + terminal coverage report
 uv run pytest --cov-report=html                 # also writes htmlcov/index.html
 uv run pytest --cov-report=xml                  # coverage.xml, for CI
@@ -88,9 +89,10 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 |---|---|---|
 | `ruff` | yes | `ruff check` and `ruff format --check` |
 | `pytest` | yes | the test suite, with ffmpeg installed |
+| `build` | yes | `uv build` (sdist, then the wheel from the sdist), installs the wheel in a clean environment and runs `trellis --help`; the built files are attached to the run as the `dist` artifact |
 | `coverage (informational)` | no | tests with coverage; the HTML and XML reports are attached to the run as the `coverage-report` artifact (kept 14 days), and a summary table goes on the run page. Nothing is uploaded to a coverage service. |
 
-To make `ruff` and `pytest` block merges, mark them as required status checks in the
+To make `ruff`, `pytest` and `build` block merges, mark them as required status checks in the
 branch protection rules for `main`; leave the coverage job unrequired.
 
 ## Notes

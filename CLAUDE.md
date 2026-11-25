@@ -10,6 +10,7 @@ copy would start at the wrong place (see `--cut`).
 uv run trellis <media>                     # auto mode: split whole video by topic
 uv run trellis <media> -t "topic" -t ...   # topic mode: extract passages about given topics
 uv run trellis <media> --dry-run -v        # list clips only, show mellea logs
+uv build                                   # sdist + wheel in dist/ (uv_build backend)
 uv run pytest                              # unit tests + coverage (add --cov-report=html)
 uv run ruff check . && uv run ruff format .  # lint + format (line length 120)
 ```
@@ -239,6 +240,12 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   never block a merge, and reports must not go to a coverage service). The lint job
   installs only the dev group. Action versions: checkout v7, setup-uv v10.4.0 (it has no moving `v10` tag),
   upload-artifact v7.
+
+- 2026-11-25: `build` CI job: `uv build --no-sources` (the wheel is built from the
+  sdist, so a file missing from the sdist fails), then the wheel is installed in an
+  isolated env and `trellis --help`, `python -m trellis` and `import trellis` are run;
+  `dist/` is attached as an artifact. Building showed `pydantic` was imported directly
+  but only arrived through mellea; it is now a declared dependency.
 
 ## Known limitations / next steps
 
