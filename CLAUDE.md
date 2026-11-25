@@ -247,6 +247,19 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   `dist/` is attached as an artifact. Building showed `pydantic` was imported directly
   but only arrived through mellea; it is now a declared dependency.
 
+- 2026-11-25: CalVer releases (`.github/workflows/release.yml`). Trigger: `workflow_run`
+  after CI completes on `main` with success for a push (a merge), so a release only
+  follows green CI; `concurrency: release` stops two merges taking the same number.
+  `.github/scripts/next-version.sh` prints `YYYY.M.N` (PEP 440, no zero padding; N =
+  1 + the highest `v<year>.<month>.N` tag, numeric). The version goes into
+  `pyproject.toml` only inside the runner (`uv version --frozen`, no relock) and is
+  never committed: `uv_build` needs a static version, and committing back would mean
+  bot commits on a protected `main`. A commit that already has a `v*` tag is skipped
+  (re-runs don't make a second release). `gh release create --generate-notes` makes
+  the tag and release with `dist/*`. Nothing goes to PyPI. Because `workflow_run` only
+  uses workflow files from the default branch, this can't run from a PR; the first
+  release happens on the merge that adds it.
+
 ## Known limitations / next steps
 
 - **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span
