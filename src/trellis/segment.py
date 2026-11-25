@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 from dataclasses import dataclass
 from itertools import pairwise
 
@@ -82,6 +83,9 @@ or none. Do not include passages that only mention a topic in passing.
 
 Transcript:
 {transcript}"""
+
+# Topic-mode methods: "label" classifies every block, "span" asks for start/end ranges.
+TOPIC_METHODS = ("label", "span")
 
 NONE = "none"
 INTRO = "intro"
@@ -159,6 +163,8 @@ class Segmenter:
         keep_intro_outro: bool = False,
         split_seconds: float = 300.0,
     ):
+        if topic_method not in TOPIC_METHODS:
+            raise ValueError(f"topic_method must be one of {TOPIC_METHODS}, not {topic_method!r}")
         self.model_id = model_id
         self.window_blocks = max(1, window_blocks)
         self.split_seconds = split_seconds  # auto mode: check chapters longer than this; 0 = off
@@ -347,8 +353,7 @@ class Segmenter:
 
     def _ask[T: BaseModel](self, prompt: str, schema: type[T], max_tokens: int | None = None) -> T | None:
         """One structured call. Returns None if the answer doesn't parse."""
-        # mellea logs every session start at INFO; keep it quiet unless asked (-v).
-        os.environ.setdefault("MELLEA_LOGS_LEVEL", "WARNING")
+        _quiet_mellea()
         from mellea import start_session
         from mellea.backends.model_options import ModelOption
         from mellea.stdlib.context import SimpleContext
@@ -381,6 +386,18 @@ class Segmenter:
             return schema.model_validate_json(str(result))
         except ValidationError:
             return None  # e.g. JSON cut off by MAX_ANSWER_TOKENS
+
+
+def _quiet_mellea() -> None:
+    """Lower mellea's default log level from INFO (a banner per session) to WARNING.
+
+    Only before mellea is first imported, and only if nobody chose a level: mellea
+    keeps a level already set on the "mellea" logger, and reads MELLEA_LOGS_LEVEL
+    otherwise. Once mellea is imported, its logger is the host application's to manage.
+    """
+    logger = logging.getLogger("mellea")
+    if "mellea" not in sys.modules and logger.level == logging.NOTSET and not os.environ.get("MELLEA_LOGS_LEVEL"):
+        logger.setLevel(logging.WARNING)
 
 
 def _warn(msg: str) -> None:

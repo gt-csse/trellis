@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .cutting import cut, snap_to_pauses
-from .segment import Clip, Segmenter
+from .segment import TOPIC_METHODS, Clip, Segmenter
 from .transcribe import Segment, to_blocks, transcribe
 
 log = logging.getLogger("trellis")
@@ -52,17 +53,33 @@ def load_transcript(
     }
     if cache is not None:
         cache = Path(cache)
-        data = json.loads(cache.read_text()) if cache.exists() else {}
-        if data.get("key") == key:
-            segs = [Segment.from_dict(d) for d in data["segments"]]
+        segs = _read_cache(cache, key)
+        if segs is not None:
             log.info(f"using cached transcript ({len(segs)} segments)")
             return segs
     log.info(f"transcribing with faster-whisper '{whisper_model}'…")
     segs = transcribe(media, whisper_model, language)
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({"key": key, "segments": [s.to_dict() for s in segs]}, indent=1))
+        # Write then rename, so an interrupted write never leaves a truncated cache.
+        tmp = cache.with_name(cache.name + ".tmp")
+        tmp.write_text(json.dumps({"key": key, "segments": [s.to_dict() for s in segs]}, indent=1))
+        os.replace(tmp, cache)
     return segs
+
+
+def _read_cache(cache: Path, key: dict) -> list[Segment] | None:
+    """The cached segments if `cache` exists, parses and matches `key`; else None."""
+    try:
+        data = json.loads(cache.read_text())
+        if data.get("key") != key:
+            return None
+        return [Segment.from_dict(d) for d in data["segments"]]
+    except FileNotFoundError:
+        return None
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        log.warning(f"ignoring unreadable transcript cache {cache} ({e.__class__.__name__}); re-transcribing")
+        return None
 
 
 def find_clips(
@@ -81,7 +98,14 @@ def find_clips(
 
     Clip edges are placed in pauses between sentences. Returns [] when there is no
     speech or nothing matches. Options mirror the CLI flags; see the README.
+    Raises ValueError for an unknown `topic_method` or out-of-range durations.
     """
+    if block_seconds <= 0 or window_seconds <= 0:
+        raise ValueError("block_seconds and window_seconds must be positive")
+    if split_seconds < 0 or min_seconds < 0:
+        raise ValueError("split_seconds and min_seconds must not be negative")
+    if topic_method not in TOPIC_METHODS:
+        raise ValueError(f"topic_method must be one of {TOPIC_METHODS}, not {topic_method!r}")
     if not segments:
         log.warning("no speech found")
         return []

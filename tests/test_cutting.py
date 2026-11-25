@@ -7,7 +7,7 @@ import pytest
 from trellis import cutting
 from trellis.cutting import cut, slug, snap_to_pauses
 from trellis.segment import Clip
-from trellis.transcribe import Segment
+from trellis.transcribe import Segment, Word
 
 from .conftest import needs_ffmpeg, seg
 
@@ -51,6 +51,25 @@ def test_segments_without_words_cut_at_segment_edge():
     segs = [Segment(0, 5, "a"), Segment(5, 10, "b"), Segment(10, 15, "c")]
     clips = snap_to_pauses([Clip("t", 5.2, 9.9)], segs)
     assert (clips[0].start, clips[0].end) == (5.0, 10.0)
+
+
+def test_end_edge_after_short_segment_snaps_into_the_following_pause():
+    # A topic passage ends after a 0.4s "Okay." that is followed by silence. Its end
+    # (100.4) is within reach of "Okay."'s own start, but it is that segment's end.
+    segs = [
+        seg(90, 100, "Some long sentence here.", gap=0.3),
+        Segment(100.0, 100.4, "Okay.", words=[Word(100.0, 100.4, " Okay.", 0.9)]),
+        seg(103, 108, "Next part."),
+    ]
+    (clip,) = snap_to_pauses([Clip("t", 90.0, 100.4)], segs)
+    assert clip.end == pytest.approx(101.7)  # middle of 100.4–103.0, keeping "Okay."
+    assert clip.start == 90.0  # start of the first segment: stays
+
+
+def test_edges_at_short_first_and_last_segments_stay_put():
+    segs = [seg(0.0, 0.3, "Hi."), seg(0.3, 5, "Main part.", gap=0.4), seg(5, 10, "More."), seg(10, 10.3, "Bye.")]
+    (clip,) = snap_to_pauses([Clip("t", 0.0, 10.3)], segs)
+    assert (clip.start, clip.end) == (0.0, 10.3)
 
 
 def test_snapped_clip_is_at_least_one_second():
@@ -104,6 +123,12 @@ def test_auto_copies_only_clips_starting_at_a_keyframe(ffmpeg, tmp_path):
     assert first[first.index("-ss") + 1] == "0.000" and first[first.index("-t") + 1] == "10.100"
 
 
+def test_auto_encodes_clip_before_first_keyframe(ffmpeg, tmp_path):
+    ffmpeg.keyframes = [2.0, 4.0]  # stream starts late: nothing to copy from at 0.5s
+    cut("talk.mp4", [Clip("early", 0.5, 3.0), Clip("on keyframe", 4.0, 6.0)], tmp_path)
+    assert [encoded(c) for c in ffmpeg.cmds] == [True, False]
+
+
 def test_auto_audio_only_always_copies(ffmpeg, tmp_path):
     ffmpeg.keyframes = []
     cut("talk.m4a", CLIPS, tmp_path)
@@ -138,10 +163,18 @@ def test_unknown_mode(tmp_path):
 
 
 def test_keyframes_parses_ffprobe_json(monkeypatch):
-    frames = {"frames": [{"pts_time": "4.0"}, {"pts_time": "0.000"}, {}]}
+    frames = {
+        "frames": [
+            {"pts_time": "4.0"},
+            {"pts_time": "0.000"},  # zero is a real time, not "missing"
+            {"pts_time": "N/A", "best_effort_timestamp_time": "2.5"},  # AVI / MPEG-TS
+            {"pts_time": "N/A", "best_effort_timestamp_time": "N/A"},  # no time at all: skipped
+            {},
+        ]
+    }
     out = SimpleNamespace(stdout=json.dumps(frames))
     monkeypatch.setattr(cutting.subprocess, "run", lambda cmd, **kw: out)
-    assert cutting._keyframes("x.mp4") == [0.0, 4.0]
+    assert cutting._keyframes("x.mp4") == [0.0, 2.5, 4.0]
     out.stdout = ""
     assert cutting._keyframes("x.mp3") == []
 

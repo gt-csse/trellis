@@ -363,3 +363,52 @@ def test_ask_default_model_passes_no_model_id(sessions):
     replies.append('{"line": 0}')
     sg.Segmenter()._ask("p", _Line)
     assert "model_id" not in made[0].kwargs
+
+
+def test_unknown_topic_method():
+    with pytest.raises(ValueError, match="topic_method must be one of"):
+        sg.Segmenter(topic_method="labels")
+
+
+# -- mellea's log level ------------------------------------------------------------------
+
+
+@pytest.fixture
+def mellea_log(monkeypatch):
+    """A fresh "mellea" logger level, mellea not yet imported, MELLEA_LOGS_LEVEL unset."""
+    import sys
+
+    logger = logging.getLogger("mellea")
+    monkeypatch.setattr(logger, "level", logging.NOTSET)
+    monkeypatch.delitem(sys.modules, "mellea", raising=False)
+    monkeypatch.delenv("MELLEA_LOGS_LEVEL", raising=False)
+    return logger
+
+
+def test_quiet_mellea_defaults_to_warning_without_touching_env(mellea_log):
+    import os
+
+    sg._quiet_mellea()
+    assert mellea_log.level == logging.WARNING
+    assert "MELLEA_LOGS_LEVEL" not in os.environ
+
+
+def test_quiet_mellea_respects_env(mellea_log, monkeypatch):
+    monkeypatch.setenv("MELLEA_LOGS_LEVEL", "DEBUG")
+    sg._quiet_mellea()
+    assert mellea_log.level == logging.NOTSET  # mellea will read the env var itself
+
+
+def test_quiet_mellea_respects_a_chosen_level(mellea_log):
+    mellea_log.setLevel(logging.INFO)
+    sg._quiet_mellea()
+    assert mellea_log.level == logging.INFO
+
+
+def test_quiet_mellea_leaves_an_imported_mellea_alone(mellea_log, monkeypatch):
+    import sys
+    import types
+
+    monkeypatch.setitem(sys.modules, "mellea", types.ModuleType("mellea"))
+    sg._quiet_mellea()
+    assert mellea_log.level == logging.NOTSET

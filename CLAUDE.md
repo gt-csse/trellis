@@ -222,6 +222,17 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
 - 2026-11-25: renamed `cut.py` to `cutting.py`, so the module no longer shares a name
   with the re-exported `trellis.cut` function.
 
+- 2026-11-25: review fixes. Keyframe times fall back to `best_effort_timestamp_time`
+  when ffprobe reports `pts_time` "N/A"; a clip before the first keyframe is encoded;
+  clip edges snap to the boundary whose segment start *or end* is closest (a topic
+  passage ending on a short "Okay." kept it); the CLI checks for ffprobe and rejects
+  non-positive durations; an unreadable transcript cache is re-transcribed and the
+  cache is written atomically; unknown `topic_method` raises; repeated `main()` calls
+  don't duplicate log lines. mellea is quieted by setting the "mellea" logger to
+  WARNING before mellea is first imported, instead of writing `MELLEA_LOGS_LEVEL` into
+  `os.environ` (`-v` sets that logger to INFO). Re-snapping the 49 videos' chapters
+  gives the same result as before (293 of 294 cuts in a pause).
+
 ## Known limitations / next steps
 
 - **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span

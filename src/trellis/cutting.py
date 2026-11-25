@@ -34,20 +34,36 @@ def snap_to_pauses(
     sentences). The gap between the last word of one segment and the first word of
     the next is the actual pause; cut in its middle. Whisper sometimes ends a segment
     mid-sentence with no pause at all; then cut in the nearest pause after a word
-    ending in . ? or ! within `max_shift` seconds instead. Edges with no segment edge
-    within `reach` seconds (the start and end of the media) stay put.
+    ending in . ? or ! within `max_shift` seconds instead.
+
+    An edge belongs to the boundary whose segment start or segment end is closest
+    (clip starts are segment starts, topic-mode clip ends are segment ends). Edges at
+    the start of the first segment or the end of the last, or with no boundary within
+    `reach` seconds, stay put.
     """
+    n = len(segments)
     starts = [s.start for s in segments]
+    ends = [s.end for s in segments]
     words = [w for s in segments for w in s.words or []]
     # Midpoints of pauses that follow the end of a sentence.
     sentence_ends = [
         (a.end + b.start) / 2 for a, b in pairwise(words) if b.start > a.end and a.word.strip()[-1:] in ".?!"
     ]
 
+    def distance(k: int, t: float) -> float:
+        """How far `t` is from boundary k, which sits between segments k-1 and k.
+
+        Boundaries 0 and n are the start of the first and the end of the last segment.
+        """
+        return min(
+            ([abs(starts[k] - t)] if k < n else []) + ([abs(ends[k - 1] - t)] if k > 0 else []),
+            default=float("inf"),
+        )
+
     def snap(t: float) -> float:
-        k = bisect_right(starts, t)
-        k = min((i for i in (k - 1, k) if 0 < i < len(segments)), key=lambda i: abs(starts[i] - t), default=None)
-        if k is None or abs(starts[k] - t) > reach:
+        i = bisect_right(starts, t)  # segments[i - 1] is the last one starting at or before t
+        k = min(range(max(0, i - 2), min(n, i + 1) + 1), key=lambda k: distance(k, t), default=0)
+        if k in (0, n) or distance(k, t) > reach:
             return t
         prev, nxt = segments[k - 1], segments[k]
         gap_start = prev.words[-1].end if prev.words else prev.end
@@ -86,8 +102,9 @@ def cut(media: str | Path, clips: list[Clip], out_dir: str | Path, mode: str = "
         elif mode == "encode" or lossless:
             encode = True
         else:  # auto: audio-only copies cut cleanly; video needs a keyframe at the cut
-            k = keyframes[bisect_right(keyframes, c.start + 1e-3) - 1] if keyframes else c.start
-            encode = has_video and c.start - k > COPY_SLACK
+            # The keyframe at or before the cut; none (j == 0) means ffmpeg can't start there.
+            j = bisect_right(keyframes, c.start + 1e-3)
+            encode = has_video and (j == 0 or c.start - keyframes[j - 1] > COPY_SLACK)
         # When encoding, let ffmpeg pick the container's default codecs (works for
         # .mp3/.flac/.wav outputs too); -preset only applies to the video encoder.
         codec = (["-preset", "fast"] if has_video else []) if encode else ["-c", "copy"]
@@ -105,11 +122,23 @@ def _keyframes(media: Path) -> list[float]:
     """Keyframe times of the first video stream ([] for audio-only files and cover art)."""
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "V:0", "-skip_frame", "nokey",
-         "-show_entries", "frame=pts_time", "-of", "json", str(media)],
+         "-show_entries", "frame=pts_time,best_effort_timestamp_time", "-of", "json", str(media)],
         capture_output=True, text=True, check=False,  # a failed probe means no keyframes
     ).stdout  # fmt: skip
     frames = json.loads(out or "{}").get("frames", [])
-    return sorted(float(f["pts_time"]) for f in frames if "pts_time" in f)
+    # Some containers (AVI, MPEG-TS, raw streams) report pts_time as "N/A".
+    times = [_seconds(f, "pts_time") for f in frames]
+    return sorted(t for t in times if t is not None)
+
+
+def _seconds(frame: dict, key: str) -> float | None:
+    """A frame's time from `key`, falling back to best_effort_timestamp_time; None if neither parses."""
+    for k in (key, "best_effort_timestamp_time"):
+        try:
+            return float(frame[k])
+        except KeyError, TypeError, ValueError:
+            continue
+    return None
 
 
 def _has_video(media: Path) -> bool:

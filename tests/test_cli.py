@@ -51,13 +51,39 @@ def test_dry_run_does_not_cut(media, fake, capsys):
     assert str(fake.run_calls[0][2]) == "somewhere"
 
 
-def test_verbose_turns_on_mellea_logs(media, fake):
+def test_verbose_turns_on_mellea_logs(media, fake, monkeypatch):
     import os
 
+    mellea_log = logging.getLogger("mellea")
+    monkeypatch.setattr(mellea_log, "level", logging.NOTSET)
     cli.main([str(media), "--dry-run"])
-    assert "MELLEA_LOGS_LEVEL" not in os.environ
+    assert mellea_log.level == logging.NOTSET
     cli.main([str(media), "--dry-run", "-v"])
-    assert os.environ["MELLEA_LOGS_LEVEL"] == "INFO"
+    assert mellea_log.level == logging.INFO
+    assert "MELLEA_LOGS_LEVEL" not in os.environ
+
+
+def test_repeated_main_calls_log_each_line_once(media, fake, capsys):
+    cli.main([str(media), "--dry-run"])
+    cli.main([str(media), "--dry-run"])
+    logging.getLogger("trellis").info("once")
+    assert capsys.readouterr().err.splitlines().count("once") == 1
+
+
+@pytest.mark.parametrize("arg", ["--block-seconds=0", "--window-seconds=-5", "--min-seconds=-1", "--split-seconds=x"])
+def test_rejects_bad_durations(media, fake, capsys, arg):
+    flag, value = arg.split("=")
+    with pytest.raises(SystemExit) as e:
+        cli.main([str(media), arg])
+    err = capsys.readouterr().err
+    assert e.value.code == 2 and f"argument {flag}" in err and value in err
+    assert not fake.run_calls
+
+
+def test_valid_durations_pass_through(media, fake):
+    cli.main([str(media), "--dry-run", "--split-seconds", "0", "--min-seconds", "0", "--block-seconds", "12.5"])
+    kw = fake.run_calls[0][3]
+    assert (kw["split_seconds"], kw["min_seconds"], kw["block_seconds"]) == (0, 0, 12.5)
 
 
 def test_no_clips_exits(media, fake):
@@ -72,11 +98,13 @@ def test_missing_file(fake, capsys):
     assert e.value.code == 2 and "no such file" in capsys.readouterr().err
 
 
-def test_missing_ffmpeg(media, fake, monkeypatch, capsys):
-    monkeypatch.setattr(cli.shutil, "which", lambda name: None)
+@pytest.mark.parametrize("missing", ["ffmpeg", "ffprobe"])
+def test_missing_ffmpeg_or_ffprobe(media, fake, monkeypatch, capsys, missing):
+    monkeypatch.setattr(cli.shutil, "which", lambda name: None if name == missing else f"/usr/bin/{name}")
     with pytest.raises(SystemExit):
         cli.main([str(media)])
-    assert "ffmpeg not found" in capsys.readouterr().err
+    assert f"{missing} not found on PATH" in capsys.readouterr().err
+    assert not fake.run_calls  # checked before any slow work
 
 
 def test_log_format(media, fake, capsys):

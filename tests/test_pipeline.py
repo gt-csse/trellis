@@ -154,3 +154,46 @@ def test_run_no_clips_skips_cut(media, whisper, cutter, monkeypatch):
     result = trellis.run(media)
     assert result.clips == [] and result.files == [] and not cutter
     assert json.loads((result.out_dir / "clips.json").read_text()) == []
+
+
+@pytest.mark.parametrize(
+    "content, warns",
+    [
+        ('{"key": {"format": 3, "media"', True),  # truncated write
+        ("[1, 2]", True),  # wrong top-level shape
+        ("MATCHING_KEY_BAD_SEGMENTS", True),  # right key, segments that don't fit Segment
+        ('{"segments": []}', False),  # no key: an ordinary cache miss
+    ],
+)
+def test_unreadable_cache_is_re_transcribed(media, whisper, tmp_path, caplog, content, warns):
+    cache = tmp_path / "transcript.json"
+    trellis.load_transcript(media, cache)
+    if content == "MATCHING_KEY_BAD_SEGMENTS":
+        content = json.dumps({"key": json.loads(cache.read_text())["key"], "segments": [{"start": 0.0, "bogus": 1}]})
+    cache.write_text(content)
+    with caplog.at_level(logging.WARNING, logger="trellis"):
+        segs = trellis.load_transcript(media, cache)
+    assert len(whisper) == 2 and len(segs) == 3
+    assert json.loads(cache.read_text())["key"]["format"] == pipeline.CACHE_FORMAT  # rewritten
+    assert ("ignoring unreadable transcript cache" in caplog.text) is warns
+
+
+def test_cache_write_leaves_no_temp_file(media, whisper, tmp_path):
+    trellis.load_transcript(media, tmp_path / "transcript.json")
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["talk.mp4", "transcript.json"]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"block_seconds": 0},
+        {"window_seconds": -1},
+        {"split_seconds": -1},
+        {"min_seconds": -0.5},
+        {"topic_method": "labels"},
+    ],
+)
+def test_find_clips_rejects_bad_options(segmenter, options):
+    with pytest.raises(ValueError):
+        trellis.find_clips(segs_every(3), **options)
+    assert not segmenter
