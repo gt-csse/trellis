@@ -95,6 +95,18 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 To make `ruff`, `pytest` and `build` block merges, mark them as required status checks in the
 branch protection rules for `main`; leave the coverage job unrequired.
 
+## Releases
+
+Every merge to `main` makes a release once CI passes on it
+(`.github/workflows/release.yml`). Versions are CalVer, `YYYY.M.N`: N counts releases
+in that month, from 0 (`2026.11.0`, `2026.11.1`, …, then `2026.12.0`). The workflow tags
+the merge commit `v<version>` and creates a GitHub Release with the wheel and sdist
+attached and notes generated from the merged PRs. Nothing is published to PyPI.
+
+The version exists only in the tag: it is written into `pyproject.toml` inside the
+workflow for the build and never committed, so the `version` in `pyproject.toml` on
+`main` is a placeholder and local builds carry it.
+
 ## Notes
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long

@@ -1,0 +1,61 @@
+# Cut a CalVer release (YYYY.M.N) for every merge to main, once CI has passed on it.
+#
+# The version lives only in the tag: it is written into pyproject.toml inside the
+# runner just for the build (`uv version --frozen`) and never committed back, so
+# there are no bot commits on main. pyproject.toml's version on main is a placeholder.
+# Nothing is published to PyPI; the wheel and sdist are attached to the GitHub Release.
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write  # create the tag and the release
+
+# One release at a time, so two quick merges can't claim the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Only after a green CI run for a push to main (a merge), not for PR runs.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0  # all tags, to number the release
+      - name: Skip if this commit is already released
+        id: check
+        run: |
+          existing=$(git tag --points-at HEAD --list 'v*')
+          if [[ -n "$existing" ]]; then
+            echo "already released as $existing"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Next version
+        if: steps.check.outputs.skip != 'true'
+        id: version
+        run: echo "version=$(.github/scripts/next-version.sh)" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
+        if: steps.check.outputs.skip != 'true'
+      - name: Build
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          uv version "$VERSION" --frozen
+          test "$(uv version --short)" = "$VERSION"
+          uv build --no-sources
+      - name: Create the tag and GitHub Release
+        if: steps.check.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: gh release create "v$VERSION" dist/* --target "$SHA" --title "v$VERSION" --generate-notes
