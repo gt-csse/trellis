@@ -1,0 +1,155 @@
+import json
+import logging
+import os
+
+import pytest
+
+import trellis
+from trellis import pipeline
+from trellis.segment import Clip
+
+from .conftest import seg, segs_every
+
+
+@pytest.fixture
+def media(tmp_path):
+    p = tmp_path / "talk.mp4"
+    p.write_bytes(b"not really a video")
+    return p
+
+
+@pytest.fixture
+def whisper(monkeypatch):
+    """Fake transcription; counts calls."""
+    calls = []
+
+    def fake(media, model, language):
+        calls.append((media, model, language))
+        return segs_every(3)
+
+    monkeypatch.setattr(pipeline, "transcribe", fake)
+    return calls
+
+
+def test_default_out_dir():
+    assert trellis.default_out_dir("/v/talk.mp4") == pipeline.Path("/v/talk_clips")
+
+
+def test_load_transcript_writes_and_reuses_cache(media, whisper, tmp_path, caplog):
+    cache = tmp_path / "out" / "transcript.json"
+    first = trellis.load_transcript(media, cache)
+    assert cache.exists() and len(whisper) == 1
+    with caplog.at_level(logging.INFO, logger="trellis"):
+        again = trellis.load_transcript(str(media), str(cache))
+    assert again == first and len(whisper) == 1
+    assert "using cached transcript (3 segments)" in caplog.text
+    assert json.loads(cache.read_text())["key"]["format"] == pipeline.CACHE_FORMAT
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda m, kw: kw.update(whisper_model="medium"),
+        lambda m, kw: kw.update(language="en"),
+        lambda m, kw: os.utime(m, (1, 1)),
+    ],
+)
+def test_load_transcript_cache_misses_when_key_changes(media, whisper, tmp_path, change):
+    cache = tmp_path / "transcript.json"
+    trellis.load_transcript(media, cache)
+    kw = {}
+    change(media, kw)
+    trellis.load_transcript(media, cache, **kw)
+    assert len(whisper) == 2
+
+
+def test_load_transcript_stale_format(media, whisper, tmp_path, monkeypatch):
+    cache = tmp_path / "transcript.json"
+    trellis.load_transcript(media, cache)
+    monkeypatch.setattr(pipeline, "CACHE_FORMAT", pipeline.CACHE_FORMAT + 1)
+    trellis.load_transcript(media, cache)
+    assert len(whisper) == 2
+
+
+def test_load_transcript_without_cache(media, whisper, tmp_path):
+    trellis.load_transcript(media)
+    trellis.load_transcript(media)
+    assert len(whisper) == 2
+    assert list(tmp_path.iterdir()) == [media]
+
+
+class RecordingSegmenter:
+    """Stands in for Segmenter: records its arguments, returns fixed clips."""
+
+    made = []
+
+    def __init__(self, *args):
+        self.args = args
+        RecordingSegmenter.made.append(self)
+
+    def segment(self, blocks, topics, min_seconds):
+        self.segment_args = (len(blocks), topics, min_seconds)
+        return [Clip("A", 0.0, 5.0), Clip("B", 5.0, 15.0)]
+
+
+@pytest.fixture
+def segmenter(monkeypatch):
+    RecordingSegmenter.made = []
+    monkeypatch.setattr(pipeline, "Segmenter", RecordingSegmenter)
+    return RecordingSegmenter.made
+
+
+def test_find_clips_passes_options_and_snaps_to_pauses(segmenter):
+    segs = [seg(0, 5, "One two.", gap=0.4), seg(5, 10, "Three."), seg(10, 15, "Four.")]
+    clips = trellis.find_clips(
+        segs, ["x"], llm="m", block_seconds=5, window_seconds=50, topic_method="span",
+        keep_intro_outro=True, split_seconds=0, min_seconds=7,
+    )  # fmt: skip
+    (s,) = segmenter
+    assert s.args == ("m", 10, "span", True, 0)
+    assert s.segment_args == (3, ["x"], 7)
+    assert clips[1].start == pytest.approx(4.8)  # snapped into the pause
+
+
+def test_find_clips_no_speech(caplog, segmenter):
+    with caplog.at_level(logging.WARNING, logger="trellis"):
+        assert trellis.find_clips([]) == []
+    assert "no speech found" in caplog.text and not segmenter
+
+
+@pytest.fixture
+def cutter(monkeypatch):
+    calls = []
+
+    def fake_cut(media, clips, out, mode):
+        calls.append((media, clips, out, mode))
+        return [out / f"{i}.mp4" for i, _ in enumerate(clips, 1)]
+
+    monkeypatch.setattr(pipeline, "cut", fake_cut)
+    return calls
+
+
+def test_run_writes_outputs_and_cuts(media, whisper, segmenter, cutter):
+    result = trellis.run(media, cut_mode="encode", split_seconds=0)
+    out = media.with_name("talk_clips")
+    assert result.out_dir == out
+    assert (out / "transcript.json").exists()
+    assert json.loads((out / "clips.json").read_text())[0]["title"] == "A"
+    assert [c.title for c in result.clips] == ["A", "B"]
+    assert result.files == [out / "1.mp4", out / "2.mp4"]
+    assert cutter[0][3] == "encode"
+    assert segmenter[0].args[-1] == 0
+
+
+def test_run_dry_run_and_custom_out_dir(media, whisper, segmenter, cutter, tmp_path):
+    result = trellis.run(str(media), ["topic"], tmp_path / "elsewhere", dry_run=True)
+    assert result.out_dir == tmp_path / "elsewhere"
+    assert result.files == [] and not cutter
+    assert (tmp_path / "elsewhere" / "clips.json").exists()
+
+
+def test_run_no_clips_skips_cut(media, whisper, cutter, monkeypatch):
+    monkeypatch.setattr(pipeline, "find_clips", lambda segs, topics, **kw: [])
+    result = trellis.run(media)
+    assert result.clips == [] and result.files == [] and not cutter
+    assert json.loads((result.out_dir / "clips.json").read_text()) == []

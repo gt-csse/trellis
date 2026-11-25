@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from .cut import CUT_MODES, cut
+from .cutting import CUT_MODES, cut
 from .pipeline import log, run
 
 

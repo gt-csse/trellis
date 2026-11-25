@@ -7,7 +7,7 @@ import logging
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .cut import cut, snap_to_pauses
+from .cutting import cut, snap_to_pauses
 from .segment import Clip, Segmenter
 from .transcribe import Segment, to_blocks, transcribe
 

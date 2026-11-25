@@ -10,6 +10,7 @@ copy would start at the wrong place (see `--cut`).
 uv run trellis <media>                     # auto mode: split whole video by topic
 uv run trellis <media> -t "topic" -t ...   # topic mode: extract passages about given topics
 uv run trellis <media> --dry-run -v        # list clips only, show mellea logs
+uv run pytest                              # unit tests + coverage (add --cov-report=html)
 ```
 
 Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`.
@@ -26,7 +27,11 @@ Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`
   `Segment` (and `Word`) are our own dataclasses mirroring faster-whisper's, keeping all
   of its metadata (`avg_logprob`, `no_speech_prob`, `tokens`, …) without leaking its types.
 - `src/trellis/segment.py`: `Segmenter`, the two-pass LLM topic segmentation via mellea
-- `src/trellis/cut.py`: ffmpeg clip extraction
+- `src/trellis/cutting.py`: pause snapping and ffmpeg clip extraction (`cut`)
+- `tests/`: pytest suite. The LLM is faked by `FakeSegmenter` (conftest), which
+  overrides `Segmenter._ask` with a function of (prompt, schema); `_ask` itself is
+  tested against a fake `mellea.start_session`. Whisper and ffmpeg are monkeypatched,
+  except one test that cuts a generated clip with the real ffmpeg (skipped without it).
 
 Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcript.json`
 (cache keyed on `CACHE_FORMAT` + media path + mtime + whisper model + language). Bump
@@ -131,7 +136,7 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   removed `metadata_errors`, which crashes faster-whisper 1.2.1. Decoding with ffmpeg to
   16 kHz mono float32 sidesteps the whole PyAV version churn.
 - **Cuts go in the pause between sentences, found from Whisper word timings**
-  (`word_timestamps=True`, `snap_to_pauses` in `cut.py`). Whisper segment timestamps
+  (`word_timestamps=True`, `snap_to_pauses` in `cutting.py`). Whisper segment timestamps
   abut, so there's no gap between sentences to cut in; the gap between one segment's
   last word and the next segment's first word is the pause, and we cut at its middle.
   About 28% of chapter edges fall where Whisper split a sentence with no pause; those
@@ -209,6 +214,13 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   `cut`) and a thin CLI. mellea's INFO logs are now off by default for library callers
   too (`MELLEA_LOGS_LEVEL` defaults to WARNING; `-v` turns them on).
 
+- 2026-11-25: pytest suite (89 tests, <1s) with pytest-cov; 100% line and branch
+  coverage. Tests check behaviour, not LLM quality: chapter accuracy is still measured
+  by the YouTube-chapter evaluation.
+
+- 2026-11-25: renamed `cut.py` to `cutting.py`, so the module no longer shares a name
+  with the re-exported `trellis.cut` function.
+
 ## Known limitations / next steps
 
 - **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span
@@ -226,7 +238,5 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   is under `--split-seconds`.
 - Clips from earlier runs stay in the output dir; a run with different topics adds files
   next to them rather than replacing them.
-- No tests yet. The cleanup functions (`_clean_auto`, `_clean_topic`, `to_blocks`) are
-  pure and are the obvious first unit-test targets.
 - faster-whisper runs on CPU on Apple Silicon (`device="auto"`); CTranslate2 suggests an
   experimental MPS backend that may be ~2x faster.

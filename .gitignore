@@ -12,3 +12,9 @@ wheels/
 # IDE cruft
 .idea/
 .vscode
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml

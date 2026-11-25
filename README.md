@@ -69,6 +69,18 @@ trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
 (`block_seconds`, `split_seconds`, `topic_method`, …). Progress goes to the
 `trellis` logger, so nothing is printed unless you configure logging.
 
+## Tests
+
+```bash
+uv run pytest                                   # tests + terminal coverage report
+uv run pytest --cov-report=html                 # also writes htmlcov/index.html
+uv run pytest --cov-report=xml                  # coverage.xml, for CI
+```
+
+The tests need neither Ollama nor Whisper: the LLM, transcription and (mostly) ffmpeg
+are faked. One test cuts a small generated video with the real ffmpeg and is skipped
+if it isn't installed.
+
 ## Notes
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long
