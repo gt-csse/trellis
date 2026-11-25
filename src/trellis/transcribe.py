@@ -67,7 +67,11 @@ def transcribe(media: Path, model_size: str = "small", language: str | None = No
     from faster_whisper import WhisperModel  # heavy import; keep CLI --help fast
 
     model = WhisperModel(model_size, device="auto", compute_type="auto")
-    segments, _info = model.transcribe(load_audio(media), language=language, vad_filter=True)
+    # Word timings say where the pauses between sentences are (segment timestamps
+    # abut, so they can't); cuts go in those pauses.
+    segments, _info = model.transcribe(
+        load_audio(media), language=language, vad_filter=True, word_timestamps=True
+    )
     return [Segment.from_whisper(s) for s in segments if s.text.strip()]
 
 

@@ -10,13 +10,14 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from .cut import cut
+from .cut import CUT_MODES, cut, snap_to_pauses
 from .segment import Segmenter
 from .transcribe import Segment, to_blocks, transcribe
 
 # Bump when transcript.json's shape changes so stale caches are re-transcribed.
 # 2: segments stored as Segment dicts with full faster-whisper metadata.
-CACHE_FORMAT = 2
+# 3: word timestamps on (used to place cuts in pauses).
+CACHE_FORMAT = 3
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -51,7 +52,11 @@ def main(argv: list[str] | None = None) -> None:
         help="auto mode: ask whether chapters longer than this cover two topics (default: 300; 0 = off)",
     )  # fmt: skip
     p.add_argument("--min-seconds", type=float, default=30.0, help="shortest section in auto mode (default: 30)")
-    p.add_argument("--accurate", action="store_true", help="re-encode for frame-exact cuts (slower)")
+    p.add_argument(
+        "--cut", choices=CUT_MODES, default="auto",
+        help="auto (default): stream-copy a clip only if a keyframe sits at its start, else re-encode;"
+        " copy: always stream-copy (fast, but video clips start at the previous keyframe); encode: always re-encode",
+    )  # fmt: skip
     p.add_argument("--dry-run", action="store_true", help="write the clip list but don't cut")
     p.add_argument("-v", "--verbose", action="store_true", help="show mellea's INFO logs")
     args = p.parse_args(argv)
@@ -59,7 +64,7 @@ def main(argv: list[str] | None = None) -> None:
 
     if not args.media.is_file():
         p.error(f"no such file: {args.media}")
-    if not args.dry_run and shutil.which("ffmpeg") is None:
+    if shutil.which("ffmpeg") is None:  # also decodes the audio for Whisper
         p.error("ffmpeg not found on PATH")
 
     out = args.out or args.media.with_name(f"{args.media.stem}_clips")
@@ -94,13 +99,14 @@ def main(argv: list[str] | None = None) -> None:
     clips = segmenter.segment(blocks, args.topics, args.min_seconds)
     if not clips:
         sys.exit("no matching passages found")
+    clips = snap_to_pauses(clips, segs)
 
     (out / "clips.json").write_text(json.dumps([asdict(c) for c in clips], indent=2))
     for i, c in enumerate(clips, 1):
         print(f"{i:2d}. {_ts(c.start)}–{_ts(c.end)}  {c.title}")
 
     if not args.dry_run:
-        paths = cut(args.media, clips, out, accurate=args.accurate)
+        paths = cut(args.media, clips, out, mode=args.cut)
         _log(f"wrote {len(paths)} clips to {out}/")
 
 

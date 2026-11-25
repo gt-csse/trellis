@@ -1,13 +1,14 @@
 # trellis
 
 Carve long-form video (or audio) into topic clips using only the transcript. Nothing
-is reframed or re-encoded unless you ask for it.
+is reframed, and clips are re-encoded only when a stream copy would start in the wrong place.
 
 ```
 video ──ffmpeg──▶ 16 kHz audio ──faster-whisper──▶ sentences ──▶ ~20 s numbered blocks
       ──mellea/Granite: which block starts each topic?──▶ coarse sections
       ──mellea/Granite: which sentence is the real boundary?──▶ exact times
-      ──ffmpeg -c copy──▶ one file per clip + clips.json
+      ──word timings: cut in the pause between sentences──▶ cut points
+      ──ffmpeg──▶ one file per clip + clips.json
 ```
 
 ## Requirements
@@ -46,12 +47,13 @@ Useful options:
 | `--keep-intro-outro` | off | Topic mode: let agenda, recap and sign-off blocks count toward topics (filtering is only reliable with an 8B+ model) |
 | `--split-seconds` | `300` | In auto mode, chapters longer than this are checked for a second topic and split if found (`0` turns it off) |
 | `--min-seconds` | `30` | In auto mode, shorter sections are merged into a neighbour |
-| `--accurate` | off | Re-encode for frame-exact cuts; the default stream copy snaps to keyframes |
+| `--cut` | `auto` | `auto` stream-copies a clip when a keyframe sits at its start and re-encodes it otherwise; `copy` is fastest but video clips start at the previous keyframe (often seconds early); `encode` always re-encodes |
 
 ## Notes
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long
   transcript at once either times out or loops. A 3B model still sometimes merges two
-  neighbouring topics in auto mode. If that happens, rerun or try a larger `--llm`.
+  neighbouring topics in auto mode. Reruns give the same answer (temperature 0), so try
+  a larger `--llm`.
 - Audio is decoded with the `ffmpeg` binary instead of faster-whisper's PyAV path,
   because PyAV 19 breaks faster-whisper 1.2.1.

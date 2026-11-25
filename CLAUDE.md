@@ -1,7 +1,8 @@
 # trellis
 
 Carves long-form video (or audio) into topic-specific clips using **only the transcript**.
-It deliberately does no visual analysis, reframing or re-encoding (unless `--accurate`).
+It deliberately does no visual analysis or reframing. Clips are re-encoded only when a stream
+copy would start at the wrong place (see `--cut`).
 
 ## Commands
 
@@ -124,8 +125,31 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
 - **Audio is decoded with the ffmpeg CLI, not faster-whisper's PyAV path.** PyAV 19
   removed `metadata_errors`, which crashes faster-whisper 1.2.1. Decoding with ffmpeg to
   16 kHz mono float32 sidesteps the whole PyAV version churn.
-- **Cuts use `-c copy` by default** (fast, lossless, snaps to keyframes) with a 0.5s pad.
-  `--accurate` re-encodes with libx264/aac for frame-exact boundaries.
+- **Cuts go in the pause between sentences, found from Whisper word timings**
+  (`word_timestamps=True`, `snap_to_pauses` in `cut.py`). Whisper segment timestamps
+  abut, so there's no gap between sentences to cut in; the gap between one segment's
+  last word and the next segment's first word is the pause, and we cut at its middle.
+  About 28% of chapter edges fall where Whisper split a sentence with no pause; those
+  move to the nearest pause after a word ending in `.?!`, up to 6s away
+  (`max_shift`). With that, 293 of 294 chapter cuts on the 49 videos sit in a pause.
+  An energy-based detector on the decoded audio was tried first and worked (median
+  cut level went from -5 dB to -30 dB below speech level), but it was dropped as more
+  code than the word timings, which Whisper already provides. Turning word timings on
+  required re-transcribing (cache format 3); that's acceptable, since re-transcribing
+  during development is expected.
+- **`--cut auto` (default) chooses stream copy or re-encode per clip.**
+  - Keyframes in the test videos are ~3.5s apart, up to 10s, and `-c copy` starts at
+    the keyframe before the cut, so a copied clip can open on several seconds of the
+    previous topic (8.8s extra on the test video).
+  - `auto` copies a clip only if a keyframe is within 0.25s before its start; otherwise
+    it re-encodes. libx264 `-preset fast` runs at ~17x real time on 720p, so a whole
+    49-minute video takes ~3 minutes.
+  - Audio-only files are always copied (their frames are ~25ms), except lossless
+    `.wav`/`.flac`/`.aiff`, which are always re-encoded (cheap and exact; a copied FLAC
+    keeps the source's header and reports the wrong duration).
+  - When re-encoding, ffmpeg picks the container's default codecs, with `-preset fast`
+    only when there's a video stream, so `.mp3`/`.flac` outputs work.
+  - `--cut copy` and `--cut encode` force one method. They replace `--accurate`.
 
 ## Status / history
 
@@ -149,38 +173,48 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
 - 2026-11-23: crash test, auto mode `--dry-run` on all 49 videos (18.3 h): no failures,
   no skipped windows.
 - 2026-11-25: added the split check for long auto-mode chapters (see design decisions).
-  Planned next: cut in speech pauses and look 2 blocks back for chapter starts, then
-  overlapping windows, then validate-and-repair or voting if the numbers still call for
-  them.
+- 2026-11-25: chapter and passage starts may now move back up to 2 blocks
+  (`LOOKBACK_BLOCKS`; auto mode never crosses the previous chapter's first block). Cuts
+  go in pauses found from word timings (cache format 3), and `--cut auto|copy|encode`
+  replaces `--accurate`, which also fixes the audio-only cutting bug. All 15 cut
+  combinations (test video plus mp3/m4a/wav/flac × 3 modes) produce clips of the
+  planned length.
+  - The re-transcribed test video now gives 2 chapters instead of 3, on both old and
+    new code. Word timestamps change Whisper's segments slightly, and the 3B coarse
+    pass merges two topics on the new block edges. That shows how sensitive the coarse
+    pass is to small changes in its input.
+  - All 49 videos re-transcribed (format 3) and re-run in auto mode: no failures.
+    At ±30s, recall 50%, precision 48%, F1 49% (288 boundaries), versus 51/47/49
+    for the split check on format-2 transcripts. Lookback plus new transcripts is a
+    wash on boundary accuracy (±15s dropped 35→32% recall).
+  - Pause check on the 294 chapter cuts: 211 (72%) sit in a real word gap (median
+    0.8s wide, median 0.4s from the nearest word; 190 follow `.?!`). The other 83
+    sit on a Whisper segment edge with no pause at all: Whisper split mid-sentence
+    ("classic structure | follows a…"), so the clip opens mid-sentence. For those,
+    the nearest pause after `.?!` is a median 2.4s away (55 within 3s, 80 within 6s).
+  - Fixed: zero-gap edges now move to the nearest pause after `.?!` within 6s.
+    Re-snapping all 49 clip lists: 293 of 294 cuts in a pause (272 after `.?!`);
+    82 moved, median 2.5s (35 earlier, 47 later); the one left has no sentence end
+    within 6s. A full auto-mode cut of the 52-min Agile video took 150s, and every
+    clip has its planned length.
+  - Planned next: overlapping windows, then validate-and-repair or voting if the numbers still call
+    for them.
 
 ## Known limitations / next steps
 
 - **Topic-mode recall**: per-block labeling (now default) fixed the misses seen with span
   extraction. Remaining ideas, untested:
-  1. Let boundary refinement look 2 blocks back for a passage start, so topic intros
-     ("let's learn about ethics…") aren't cut off.
-  2. mellea IVR: `simple_validate` checks for well-formed window answers plus
+  1. mellea IVR: `simple_validate` checks for well-formed window answers plus
      `RepairTemplateStrategy` to retry once with the failure reason. Note that plain
      `RejectionSamplingStrategy` retries are useless at temperature 0 (same output).
      IVR helps structural failures; it can't detect a missed topic without a good
      validator.
-  3. A larger `--llm` (e.g. `granite4.2:8b`).
-- `granite4.2:3b` occasionally merges two adjacent topics (2 of ~12 auto runs on the
-  test video); a rerun or `--llm granite4.2:8b` is the current mitigation. Both misses
-  so far happened on the run that had just transcribed (Whisper and Ollama loading
-  together); every cached-transcript run was correct. Unconfirmed, but worth checking
-  first if it recurs.
-- **Bug (open): audio-only cutting in `cut.py`.** Found 2026-11-23 testing mp3/m4a/wav/flac
-  inputs. Decoding works for all four; default `-c copy` cuts are correct for mp3/m4a/wav.
-  1. `--accurate` hard-codes `-c:v libx264 -preset fast -c:a aac`, so it fails for `.mp3`
-     and `.flac` outputs (AAC isn't allowed in those containers) and writes non-standard
-     AAC-in-WAV for `.wav`.
-  2. Stream-copying FLAC keeps the original STREAMINFO header, so clips report the full
-     source duration (118s instead of ~37s on the test file).
-  Planned fix: in accurate mode drop explicit codecs and let ffmpeg pick the container's
-  defaults; always re-encode lossless audio (`.wav`, `.flac`, `.aiff`/`.aif`), since that's
-  cheap, lossless and frame-exact. Trade-off: losing `-preset fast` makes accurate video
-  cuts somewhat slower unless the preset is re-added only when a video stream exists.
+  2. A larger `--llm` (e.g. `granite4.2:8b`).
+- `granite4.2:3b` occasionally merges two adjacent topics. On the test video this
+  depends on the transcript, not on load or luck: the format-2 transcript always gave 3
+  chapters, and the format-3 one (word timestamps) always gives 2, with both old and
+  new code. The split check doesn't catch it there, because the merged chapter (78s)
+  is under `--split-seconds`.
 - Clips from earlier runs stay in the output dir; a run with different topics adds files
   next to them rather than replacing them.
 - No tests yet. The cleanup functions (`_clean_auto`, `_clean_topic`, `to_blocks`) are

@@ -307,17 +307,17 @@ class Segmenter:
     # -- pass 2 ---------------------------------------------------------------
 
     def _refine_auto(self, spans: list[tuple[str, int, int]], blocks: list[Block]) -> list[Clip]:
-        starts = [blocks[0].start] + [
-            self._first_line(title, blocks[a - 1].segments + blocks[a].segments, blocks[a].start)
-            for title, a, _ in spans[1:]
-        ]
+        starts = [blocks[0].start]
+        for (_, prev_a, _), (title, a, _) in zip(spans, spans[1:]):
+            # Never look back into the previous chapter's first block.
+            starts.append(self._first_line(title, _lead_in(blocks, a, prev_a + 1), blocks[a].start))
         ends = starts[1:] + [blocks[-1].end]
         return [Clip(title, s, e) for (title, _, _), s, e in zip(spans, starts, ends)]
 
     def _refine_topics(self, spans: list[tuple[str, int, int]], blocks: list[Block]) -> list[Clip]:
         clips = []
         for title, a, b in spans:
-            near_a = (blocks[a - 1].segments if a > 0 else []) + blocks[a].segments
+            near_a = _lead_in(blocks, a, 0)
             near_b = blocks[b].segments + (blocks[b + 1].segments if b + 1 < len(blocks) else [])
             start = self._first_line(title, near_a, blocks[a].start)
             end = self._last_line(title, near_b, blocks[b].end)
@@ -425,6 +425,17 @@ def _clean_auto(
         first = spans.pop(0)  # short intro: fold into the first real section
         spans[0] = (spans[0][0], first[1], spans[0][2])
     return spans
+
+
+# How many blocks before a coarse start the refinement may move it back. One block
+# (~20s) often missed the line announcing a topic ("Now let's look at…").
+LOOKBACK_BLOCKS = 2
+
+
+def _lead_in(blocks: list[Block], a: int, floor: int) -> list[Segment]:
+    """Segments of block `a` and up to LOOKBACK_BLOCKS before it, not before `floor`."""
+    lo = max(floor, a - LOOKBACK_BLOCKS)
+    return [s for blk in blocks[lo : a + 1] for s in blk.segments]
 
 
 def _change_point(is_second: list[bool]) -> tuple[int, int]:
