@@ -63,6 +63,37 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   (2026-11-23): stay on the 3B model only**; the 8B role pass is not wired in. Revisit
   if recap clips become a problem (it would also fix late topic starts by marking
   lesson intros).
+- **Goal: chapters a learner can watch, with granite4.2:3b as the default.** Larger
+  models stay a `--llm` option for experimenting. Decided 2026-11-24.
+- **Evaluation against YouTube chapters.** 45 of the 49 Google PM certificate videos have
+  YouTube chapters (fetched as metadata with `yt-dlp --skip-download`; 20 of them look
+  auto-generated because the description has no timestamps). The score is the share of
+  chapter starts matched within ±30s. YouTube's own timestamps are often 10–20s off the
+  spoken transition, so ±15s is too strict. The fetched data and the scoring script live
+  only in the session scratchpad and can be re-fetched.
+- **Split check for long chapters (auto mode, `--split-seconds`, default 300).** The
+  coarse pass's main error is merging neighbouring topics. For each chapter over the
+  threshold, the model first answers "one topic or two?" and gives a title for each.
+  If two, it labels every block with one of the two titles, and code fits the single
+  best change point. The split is rejected if more than 25% of labels disagree with that
+  point or a half would be under `--min-seconds`. Halves are checked recursively, up to
+  depth 3.
+  - Asking for the split block directly doesn't work: the 3B model names the chapter's
+    last block (its "next up…" teaser).
+  - Results over all 45 videos at ±30s:
+
+    | | recall | precision |
+    |---|---|---|
+    | baseline | 47% | 48% |
+    | 300s | 51% | 47% |
+    | 180s | 51% | 46% |
+
+    At 300s, 16 of the 29 new boundaries match YouTube, and the longest chapters are now
+    no longer than YouTube's (p90 6.2 min vs 6.6). 180s adds boundaries without adding
+    recall.
+  - Costs 2 extra calls per long chapter. On the 49-minute budget video the LLM time goes
+    from ~17s to ~59s; the full 49-video batch takes ~16 min with cached transcripts.
+  - Fine distinctions remain merged, e.g. "budget components" vs "creating a budget".
 - **Two passes.** Pass 1 picks the block where each topic starts/ends.
   Pass 2 shows only the sentences in the two blocks around each boundary and asks for the
   exact sentence. Without pass 2, a sentence from one topic bled into the next clip,
@@ -114,6 +145,13 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   `--topic-method span`.
 - 2026-11-23: added intro/outro labels to topic mode (`--keep-intro-outro` to disable).
   Works only marginally on the 3B model; see design decisions for the 8B comparison.
+
+- 2026-11-23: crash test, auto mode `--dry-run` on all 49 videos (18.3 h): no failures,
+  no skipped windows.
+- 2026-11-25: added the split check for long auto-mode chapters (see design decisions).
+  Planned next: cut in speech pauses and look 2 blocks back for chapter starts, then
+  overlapping windows, then validate-and-repair or voting if the numbers still call for
+  them.
 
 ## Known limitations / next steps
 

@@ -46,6 +46,10 @@ def main(argv: list[str] | None = None) -> None:
         "--keep-intro-outro", action="store_true",
         help="topic mode: let agenda, recap and sign-off blocks count toward topics",
     )  # fmt: skip
+    p.add_argument(
+        "--split-seconds", type=float, default=300.0,
+        help="auto mode: ask whether chapters longer than this cover two topics (default: 300; 0 = off)",
+    )  # fmt: skip
     p.add_argument("--min-seconds", type=float, default=30.0, help="shortest section in auto mode (default: 30)")
     p.add_argument("--accurate", action="store_true", help="re-encode for frame-exact cuts (slower)")
     p.add_argument("--dry-run", action="store_true", help="write the clip list but don't cut")
@@ -86,7 +90,7 @@ def main(argv: list[str] | None = None) -> None:
 
     _log("segmenting by topic…" if not args.topics else f"finding: {', '.join(args.topics)}…")
     window_blocks = round(args.window_seconds / args.block_seconds)
-    segmenter = Segmenter(args.llm, window_blocks, args.topic_method, args.keep_intro_outro)
+    segmenter = Segmenter(args.llm, window_blocks, args.topic_method, args.keep_intro_outro, args.split_seconds)
     clips = segmenter.segment(blocks, args.topics, args.min_seconds)
     if not clips:
         sys.exit("no matching passages found")

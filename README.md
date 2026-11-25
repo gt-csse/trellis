@@ -44,6 +44,7 @@ Useful options:
 | `--window-seconds` | `600` | How much transcript goes to the LLM per request; small models degrade on long inputs |
 | `--topic-method` | `label` | Topic mode: `label` classifies every block; `span` asks for start/end ranges (lower recall) |
 | `--keep-intro-outro` | off | Topic mode: let agenda, recap and sign-off blocks count toward topics (filtering is only reliable with an 8B+ model) |
+| `--split-seconds` | `300` | In auto mode, chapters longer than this are checked for a second topic and split if found (`0` turns it off) |
 | `--min-seconds` | `30` | In auto mode, shorter sections are merged into a neighbour |
 | `--accurate` | off | Re-encode for frame-exact cuts; the default stream copy snaps to keyframes |
 

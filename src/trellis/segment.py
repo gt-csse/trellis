@@ -45,6 +45,13 @@ class _Line(BaseModel):
     line: int = Field(description="The chosen line number")
 
 
+class _Split(BaseModel):
+    # Field order is generation order: the model commits to yes/no before naming topics.
+    two_topics: bool = Field(description="True only if the chapter clearly moves on to a second main topic")
+    first_title: str = Field(description="Short title for the first topic (or the whole chapter)")
+    second_title: str = Field(description="Short title for the second topic (empty if two_topics is false)")
+
+
 @dataclass
 class Clip:
     title: str
@@ -105,6 +112,26 @@ if they mention one:
   certificates). This includes the wrap-up at the end of each lesson, not only the end
   of the video."""
 
+SPLIT_PROMPT = """\
+Below is one chapter of a video lesson, split into numbered blocks. It was titled:
+"{title}"
+Does this chapter teach ONE main topic, or does it clearly move on to a SECOND, different
+main topic partway through? Examples, sub-points and details of the same topic count as one
+topic. Give a short, specific title for each topic (or for the one topic).
+
+Transcript:
+{transcript}"""
+
+SPLIT_LABEL_PROMPT = """\
+Below is one chapter of a video lesson, split into numbered blocks. It covers two topics:
+- "{first}"
+- "{second}"
+For EVERY block, choose which of the two topics that block is mainly about. A closing line
+that previews what comes next still belongs to the topic being discussed.
+
+Transcript:
+{transcript}"""
+
 FIRST_LINE_PROMPT = """\
 These numbered transcript lines contain the point where the speaker starts talking about:
 "{topic}"
@@ -128,9 +155,11 @@ class Segmenter:
         window_blocks: int = 30,
         topic_method: str = "label",
         keep_intro_outro: bool = False,
+        split_seconds: float = 300.0,
     ):
         self.model_id = model_id
         self.window_blocks = max(1, window_blocks)
+        self.split_seconds = split_seconds  # auto mode: check chapters longer than this; 0 = off
         self.topic_method = topic_method  # "label" (per-block) or "span" (start/end ranges)
         self.keep_intro_outro = keep_intro_outro
         self.block_labels: dict[int, str] = {}  # last labeling run, for inspection
@@ -167,7 +196,59 @@ class Segmenter:
             raw += sections
         if topics:
             return self._refine_topics(_clean_topic(raw, blocks, topics), blocks)
-        return self._refine_auto(_clean_auto(raw, blocks, min_seconds), blocks)
+        spans = _clean_auto(raw, blocks, min_seconds)
+        if self.split_seconds > 0:
+            spans = [p for s in spans for p in self._split_long(s, blocks, min_seconds)]
+        return self._refine_auto(spans, blocks)
+
+    def _split_long(
+        self, span: tuple[str, int, int], blocks: list[Block], min_seconds: float, depth: int = 3
+    ) -> list[tuple[str, int, int]]:
+        """Ask whether a long chapter is really two topics; split and recurse if so.
+
+        The coarse pass's main failure on granite4.2:3b is merging neighbouring
+        topics into one long chapter. A narrow one-or-two question about a single
+        chapter is much easier for a small model than segmenting a whole window.
+        """
+        title, a, b = span
+        if depth == 0 or b <= a or blocks[b].end - blocks[a].start <= self.split_seconds:
+            return [span]
+        chapter = blocks[a : b + 1]
+        transcript = render(chapter)
+        answer = self._ask(SPLIT_PROMPT.format(title=title, transcript=transcript), _Split)
+        if answer is None or not answer.two_topics:
+            return [span]
+        t1, t2 = answer.first_title.strip(), answer.second_title.strip()
+        if not t1 or not t2 or t1.lower() == t2.lower():
+            return [span]
+        # Asked for the split block directly, the 3B model names the chapter's last
+        # block (its "next up…" teaser). Labeling every block with one of the two
+        # topics, then fitting a single change point, is far more robust to that.
+        from typing import Literal
+
+        from pydantic import create_model
+
+        schema = create_model(
+            "SplitLabels", **{f"block_{blk.index}": (Literal[t1, t2], ...) for blk in chapter}
+        )
+        prompt = SPLIT_LABEL_PROMPT.format(first=t1, second=t2, transcript=transcript)
+        labels = self._ask(prompt, schema, max_tokens=64 + 24 * len(chapter))
+        if labels is None:
+            return [span]
+        is_second = [getattr(labels, f"block_{blk.index}") == t2 for blk in chapter]
+        k, errors = _change_point(is_second)
+        k += a
+        # Reject noisy labelings and halves too short to stand as chapters.
+        if (
+            not a < k <= b  # all blocks got the same label: no split
+            or errors > 0.25 * len(chapter)
+            or blocks[k - 1].end - blocks[a].start < min_seconds
+            or blocks[b].end - blocks[k].start < min_seconds
+        ):
+            return [span]
+        return self._split_long((t1, a, k - 1), blocks, min_seconds, depth - 1) + self._split_long(
+            (t2, k, b), blocks, min_seconds, depth - 1
+        )
 
     def _label_topics(
         self, blocks: list[Block], topics: list[str], max_gap: int = 1
@@ -344,6 +425,17 @@ def _clean_auto(
         first = spans.pop(0)  # short intro: fold into the first real section
         spans[0] = (spans[0][0], first[1], spans[0][2])
     return spans
+
+
+def _change_point(is_second: list[bool]) -> tuple[int, int]:
+    """Best single split k (first k items "first", rest "second") and its mismatch count."""
+    best = (0, sum(not x for x in is_second))  # k=0: everything "second"
+    errors = best[1]
+    for k, x in enumerate(is_second, 1):
+        errors += 1 if x else -1  # item k-1 moves from the "second" side to the "first" side
+        if errors < best[1]:
+            best = (k, errors)
+    return best
 
 
 def _clean_topic(
