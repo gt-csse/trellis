@@ -1,17 +1,46 @@
 [project]
 name = "trellis"
 version = "0.1.0"
-description = "Add your description here"
+description = "Carve long-form video into topic clips using only the transcript"
 readme = "README.md"
 authors = [
     { name = "Robert Bates", email = "rbates8@gatech.edu" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "mellea>=0.9.0",
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
-trellis = "trellis:main"
+trellis = "trellis.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.17,<0.12.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["trellis"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = false
+show_missing = true
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.ruff]
+line-length = 120

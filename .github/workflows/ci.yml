@@ -1,0 +1,80 @@
+# Lint and tests gate merges. Coverage is informational only: it never fails the
+# workflow, and its reports stay attached to the run as an artifact (nothing is
+# uploaded to a coverage service).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
+        with:
+          enable-cache: true
+      # Ruff only needs the dev group, not faster-whisper/mellea.
+      - run: uv sync --locked --only-group dev
+      - name: ruff check
+        run: uv run --no-sync ruff check --output-format=github .
+      - name: ruff format
+        run: uv run --no-sync ruff format --check --diff .
+
+  test:
+    name: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # For the one test that cuts a generated clip with the real ffmpeg/ffprobe.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: pytest
+        run: uv run --no-sync pytest --no-cov
+
+  coverage:
+    name: coverage (informational)
+    runs-on: ubuntu-latest
+    # Never blocks a merge: a failure here (including a failing test) leaves the
+    # workflow green. Don't add this job to required status checks.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0  # setup-uv publishes no moving major tag
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: pytest with coverage
+        run: uv run --no-sync pytest --cov-report=term-missing --cov-report=html --cov-report=xml
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo "## Coverage"
+            uv run --no-sync coverage report --format=markdown
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: |
+            htmlcov/
+            coverage.xml
+          if-no-files-found: warn
+          retention-days: 14
