@@ -49,6 +49,26 @@ Useful options:
 | `--min-seconds` | `30` | In auto mode, shorter sections are merged into a neighbour |
 | `--cut` | `auto` | `auto` stream-copies a clip when a keyframe sits at its start and re-encodes it otherwise; `copy` is fastest but video clips start at the previous keyframe (often seconds early); `encode` always re-encodes |
 
+## As a library
+
+```python
+import trellis
+
+# The whole pipeline, as the CLI runs it (same defaults, same output dir)
+result = trellis.run("talk.mp4", ["pricing"], cut_mode="auto", llm="granite4.2:8b")
+result.clips   # [Clip(title, start, end), …]
+result.files   # cut clip paths ([] with dry_run=True)
+
+# Or step by step
+segments = trellis.load_transcript("talk.mp4", cache="talk_clips/transcript.json")
+clips = trellis.find_clips(segments)          # auto mode; pass topics for topic mode
+trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
+```
+
+`find_clips` takes the same options as the CLI flags, as keyword arguments
+(`block_seconds`, `split_seconds`, `topic_method`, …). Progress goes to the
+`trellis` logger, so nothing is printed unless you configure logging.
+
 ## Notes
 
 - The transcript is sent in ~10-minute windows; a 3B model given a whole long

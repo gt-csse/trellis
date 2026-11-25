@@ -16,7 +16,12 @@ Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`
 
 ## Layout
 
-- `src/trellis/__init__.py`: CLI (`main`), transcript cache, output listing
+- `src/trellis/__init__.py`: public library API (re-exports only; see `__all__`)
+- `src/trellis/pipeline.py`: library entry points: `load_transcript` (with cache),
+  `find_clips` (segmentation + pause snapping), `run` (whole pipeline). No printing or
+  `sys.exit`; progress goes to the `trellis` logger.
+- `src/trellis/cli.py`: argparse `main` (also `python -m trellis`); sets up logging,
+  prints the clip list, then cuts
 - `src/trellis/transcribe.py`: ffmpeg audio decode → faster-whisper → `Segment`s → `Block`s.
   `Segment` (and `Word`) are our own dataclasses mirroring faster-whisper's, keeping all
   of its metadata (`avg_logprob`, `no_speech_prob`, `tokens`, …) without leaking its types.
@@ -25,7 +30,7 @@ Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`
 
 Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcript.json`
 (cache keyed on `CACHE_FORMAT` + media path + mtime + whisper model + language). Bump
-`CACHE_FORMAT` in `__init__.py` whenever the cached segment shape changes.
+`CACHE_FORMAT` in `pipeline.py` whenever the cached segment shape changes.
 
 ## Design decisions and why
 
@@ -199,6 +204,10 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
     clip has its planned length.
   - Planned next: overlapping windows, then validate-and-repair or voting if the numbers still call
     for them.
+
+- 2026-11-25: split into a library (`trellis.run`, `load_transcript`, `find_clips`,
+  `cut`) and a thin CLI. mellea's INFO logs are now off by default for library callers
+  too (`MELLEA_LOGS_LEVEL` defaults to WARNING; `-v` turns them on).
 
 ## Known limitations / next steps
 

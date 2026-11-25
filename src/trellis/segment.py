@@ -17,7 +17,8 @@ a few seconds each.
 
 from __future__ import annotations
 
-import sys
+import logging
+import os
 from dataclasses import dataclass
 
 from pydantic import BaseModel, Field, ValidationError
@@ -355,6 +356,8 @@ class Segmenter:
         self, prompt: str, schema: type[T], max_tokens: int | None = None
     ) -> T | None:
         """One structured call. Returns None if the answer doesn't parse."""
+        # mellea logs every session start at INFO; keep it quiet unless asked (-v).
+        os.environ.setdefault("MELLEA_LOGS_LEVEL", "WARNING")
         from mellea import start_session
         from mellea.backends.model_options import ModelOption
         from mellea.stdlib.context import SimpleContext
@@ -390,7 +393,7 @@ class Segmenter:
 
 
 def _warn(msg: str) -> None:
-    print(f"warning: {msg}", file=sys.stderr)
+    logging.getLogger("trellis").warning(msg)
 
 
 def render(blocks: list[Block]) -> str:
