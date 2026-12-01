@@ -161,6 +161,12 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
     keeps the source's header and reports the wrong duration).
   - When re-encoding, ffmpeg picks the container's default codecs, with `-preset fast`
     only when there's a video stream, so `.mp3`/`.flac` outputs work.
+  - Audio files' cover art is an attached-picture video stream: `V:0` in ffprobe skips
+    it (so it doesn't count as video), and re-encoding passes `-c:v copy` so it isn't
+    dropped.
+  - Every clip gets `-metadata title=<clip title>` and `track=<i>/<n>` and
+    `-map_chapters -1`. Without them each clip kept the source's title (all clips of a
+    podcast looked identical in a player) and a copy of all its chapter marks.
   - `--cut copy` and `--cut encode` force one method. They replace `--accurate`.
 
 ## Status / history
@@ -259,6 +265,26 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   the tag and release with `dist/*`. Nothing goes to PyPI. Because `workflow_run` only
   uses workflow files from the default branch, this can't run from a PR; the first
   release happens on the merge that adds it.
+
+- 2026-11-30: audio support checked on podcasts (Podcasting 2.0 episodes: 90–105 min,
+  96 kbps MP3, PNG cover art, ID3 tags, no chapters). Added per-clip title/track tags,
+  cover art kept on re-encode, chapters dropped (see the `--cut` decision). Episode 269
+  (92 min): 11 min total on CPU (transcription ~10), 1022 segments → 231 blocks → 18
+  chapters, median 2.7 min; stream-copying all 18 clips takes ~2s, each within 0.04s of
+  plan.
+  - Scored against the shows' own `podcast:chapters` files at ±30s (videos: 48% F1):
+    Podcasting 2.0 (free-form chat, 10 episodes) 35%; Talking Real Money (personal
+    finance, 10) 51%; The Intelligence Age (AI interviews, 10) 34%. The user judged
+    the Podcasting 2.0 chat show not representative of course material. A fourth show
+    (Skin Anarchy) was dropped: its chapter marks sit in a speech pause no more often
+    than random times, and spot checks put them mid-sentence.
+  - On Podcasting 2.0, 25 chapters over 7 min hold 89 of 212 missed breaks. The split
+    check split 9 of 59 long chapters: 24 times the model answered "one topic", 22
+    times it named two topics but gave every block the same label, and 4 splits were
+    rejected because only the last block (the "next up…" teaser) got the second label.
+    An earlier run blamed a reverse labeling (second title first) for episode 269's
+    24-min chapter; in this run the model simply said "one topic". The prompts say
+    "video lesson" and "teach", which may not fit conversations (untested).
 
 ## Known limitations / next steps
 

@@ -107,11 +107,21 @@ def cut(media: str | Path, clips: list[Clip], out_dir: str | Path, mode: str = "
             encode = has_video and (j == 0 or c.start - keyframes[j - 1] > COPY_SLACK)
         # When encoding, let ffmpeg pick the container's default codecs (works for
         # .mp3/.flac/.wav outputs too); -preset only applies to the video encoder.
-        codec = (["-preset", "fast"] if has_video else []) if encode else ["-c", "copy"]
+        # Audio files' only "video" is cover art (an attached picture): copy it as is,
+        # or re-encoding drops it.
+        if not encode:
+            codec = ["-c", "copy"]
+        else:
+            codec = ["-preset", "fast"] if has_video else ["-c:v", "copy"]
         cmd = [
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
             "-ss", f"{c.start:.3f}", "-i", str(media), "-t", f"{c.end - c.start:.3f}",
-            *codec, "-avoid_negative_ts", "make_zero", str(dest),
+            *codec,
+            # Other tags (artist, album, cover art) carry over from the source, but each
+            # clip gets its own title and track number, and no chapters: the source's
+            # chapter marks would be copied whole, at the wrong times.
+            "-metadata", f"title={c.title}", "-metadata", f"track={i}/{len(clips)}", "-map_chapters", "-1",
+            "-avoid_negative_ts", "make_zero", str(dest),
         ]  # fmt: skip
         subprocess.run(cmd, check=True)
         paths.append(dest)
