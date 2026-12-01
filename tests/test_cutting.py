@@ -1,5 +1,6 @@
 import json
 import subprocess
+from itertools import pairwise
 from types import SimpleNamespace
 
 import pytest
@@ -107,7 +108,13 @@ def ffmpeg(monkeypatch):
 
 
 def encoded(cmd):
-    return "copy" not in cmd
+    """Re-encoded, i.e. not a whole-file stream copy (`-c copy`)."""
+    return not any(a == "-c" and b == "copy" for a, b in pairwise(cmd))
+
+
+def option(cmd, flag):
+    """Values of every `flag` in an ffmpeg command."""
+    return [b for a, b in pairwise(cmd) if a == flag]
 
 
 CLIPS = [Clip("Intro", 0.0, 10.1), Clip("Near keyframe", 10.1, 15.0), Clip("Mid GOP", 15.0, 30.0)]
@@ -147,6 +154,19 @@ def test_encode_mode(ffmpeg, tmp_path, has_video, preset):
     cut("talk.mp4", CLIPS, tmp_path, mode="encode")
     assert all(encoded(c) for c in ffmpeg.cmds)
     assert all(("-preset" in c) == preset for c in ffmpeg.cmds)
+    # Audio-only: the only "video" is cover art, copied rather than dropped.
+    assert all((option(c, "-c:v") == ["copy"]) == (not has_video) for c in ffmpeg.cmds)
+
+
+@pytest.mark.parametrize("mode", ["auto", "copy", "encode"])
+def test_every_clip_gets_its_own_title_and_track_and_no_chapters(ffmpeg, tmp_path, mode):
+    cut("talk.mp3", CLIPS, tmp_path, mode=mode)
+    assert [option(c, "-metadata") for c in ffmpeg.cmds] == [
+        ["title=Intro", "track=1/3"],
+        ["title=Near keyframe", "track=2/3"],
+        ["title=Mid GOP", "track=3/3"],
+    ]
+    assert all(option(c, "-map_chapters") == ["-1"] for c in ffmpeg.cmds)
 
 
 @pytest.mark.parametrize("mode", ["auto", "copy", "encode"])
@@ -194,6 +214,48 @@ def _duration(path) -> float:
         capture_output=True, text=True, check=True,
     )  # fmt: skip
     return float(out.stdout)
+
+
+@pytest.fixture(scope="module")
+def podcast(tmp_path_factory):
+    """A 6s MP3 like a podcast episode: cover art, an episode title tag, two chapters."""
+    d = tmp_path_factory.mktemp("podcast")
+    meta, cover, mp3 = d / "meta.txt", d / "cover.png", d / "episode.mp3"
+    meta.write_text(
+        ";FFMETADATA1\ntitle=Episode 1\nalbum=The Show\n"
+        "[CHAPTER]\nTIMEBASE=1/1\nSTART=0\nEND=3\ntitle=A\n"
+        "[CHAPTER]\nTIMEBASE=1/1\nSTART=3\nEND=6\ntitle=B\n"
+    )
+    ff = ["ffmpeg", "-loglevel", "error", "-y"]
+    subprocess.run([*ff, "-f", "lavfi", "-i", "color=red:size=32x32", "-frames:v", "1", str(cover)], check=True)
+    subprocess.run(
+        [*ff, "-f", "lavfi", "-i", "sine=frequency=440:duration=6", "-i", str(cover), "-i", str(meta),
+         "-map", "0:a", "-map", "1:v", "-map_metadata", "2", "-map_chapters", "2",
+         "-c:v", "copy", "-disposition:v", "attached_pic", "-id3v2_version", "3", str(mp3)],
+        check=True,
+    )  # fmt: skip
+    return mp3
+
+
+def _probe(path, *args) -> str:
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", *args, "-of", "default=nw=1", str(path)], capture_output=True, text=True, check=True
+    )
+    return out.stdout
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("mode", ["auto", "copy", "encode"])
+def test_real_podcast_clip(podcast, tmp_path, mode):
+    assert "title=A" in _probe(podcast, "-show_chapters")  # the fixture really has chapters
+    assert not cutting._keyframes(podcast) and not cutting._has_video(podcast)  # cover art isn't video
+    _, second = cut(podcast, [Clip("Cold open", 0.0, 2.5), Clip("Main topic", 2.5, 6.0)], tmp_path, mode=mode)
+    tags = _probe(second, "-show_entries", "format_tags=title,album,track")
+    assert "TAG:title=Main topic" in tags and "TAG:track=2/2" in tags
+    assert "TAG:album=The Show" in tags  # other tags carry over
+    assert _probe(second, "-show_chapters") == ""
+    assert "attached_pic=1" in _probe(second, "-show_entries", "stream_disposition=attached_pic")  # cover art kept
+    assert _duration(second) == pytest.approx(3.5, abs=0.1)
 
 
 @pytest.fixture(scope="module")
