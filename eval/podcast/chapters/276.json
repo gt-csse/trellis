@@ -1,0 +1,131 @@
+{
+  "version": "1.2.0",
+  "title": "Podcasting 2.0 — Episode 276: Jackleg Leechers",
+  "podcastName": "Podcasting 2.0",
+  "author": "Adam Curry & Dave Jones",
+  "fileName": "PC20-276-2026-10-23-Final.mp3",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Welcome to the Boardroom — Jackleg Leechers"
+    },
+    {
+      "startTime": 255,
+      "title": "PHPocalypse: What a Week for Sysadmins",
+      "url": "https://www.php.net/archive/2026.php"
+    },
+    {
+      "startTime": 509,
+      "title": "The Jackleg Who Disclosed Early"
+    },
+    {
+      "startTime": 690,
+      "title": "Security Influencers and the Node.js Upgrade"
+    },
+    {
+      "startTime": 772,
+      "title": "Dave's Flawlosophy: Mitigate, Don't Patch"
+    },
+    {
+      "startTime": 1001,
+      "title": "Agents Change the Game — Every PHP Site Goes Dark"
+    },
+    {
+      "startTime": 1119,
+      "title": "Godcaster, the Index API Servers and PodcasterWallet"
+    },
+    {
+      "startTime": 1357,
+      "title": "Claude Code Migrates a Snowflake Server"
+    },
+    {
+      "startTime": 1589,
+      "title": "Freedom Controller Decommissioned — Adam's New OPML Editor"
+    },
+    {
+      "startTime": 1800,
+      "title": "Four Migrations and a $5 Redirect for RSS.com"
+    },
+    {
+      "startTime": 1948,
+      "title": "Don't Patch, Mitigate Is Dead — Ubuntu 12 and an Unmitigatable Bug"
+    },
+    {
+      "startTime": 2110,
+      "title": "Adam's Vibe-Coded Podcast App",
+      "url": "https://podcastindex.social/@adam/117468254555290308"
+    },
+    {
+      "startTime": 2369,
+      "title": "PNWR: The Professor's 73% Video Number",
+      "url": "https://www.buzzsprout.com/1538779/episodes/20007510-podcasting-is-liquid-content-now"
+    },
+    {
+      "startTime": 2540,
+      "title": "PNWR: Sam Sethi on Adam's Demo",
+      "url": "https://www.buzzsprout.com/1538779/episodes/20007510-podcasting-is-liquid-content-now"
+    },
+    {
+      "startTime": 2633,
+      "title": "PNWR: \"The Robot's Getting Smarter… Ten Years Out\"",
+      "url": "https://www.buzzsprout.com/1538779/episodes/20007510-podcasting-is-liquid-content-now"
+    },
+    {
+      "startTime": 2891,
+      "title": "Gene's Mom and the Normies Argument"
+    },
+    {
+      "startTime": 3036,
+      "title": "Ten Months, Not Ten Years — The RSS Feed Is Everything"
+    },
+    {
+      "startTime": 3127,
+      "title": "XSLT Deprecation and Data Control",
+      "url": "https://developer.chrome.com/docs/web-platform/deprecating-xslt#timeline_for_chrome"
+    },
+    {
+      "startTime": 3205,
+      "title": "Dave's Ad Stripper Proxies Every Feed"
+    },
+    {
+      "startTime": 3469,
+      "title": "One Point of Friction and You Lose Them"
+    },
+    {
+      "startTime": 3707,
+      "title": "Model Inconsistency, and Adam's Start9 App"
+    },
+    {
+      "startTime": 3846,
+      "title": "Friction, Consumers and James's Ad-Skipper Stance"
+    },
+    {
+      "startTime": 3990,
+      "title": "Six Years of the Index — 22,000 API Accounts, No Money"
+    },
+    {
+      "startTime": 4132,
+      "title": "Ad Agencies Don't Care About Independent Apps"
+    },
+    {
+      "startTime": 4247,
+      "title": "The Funding Tag Is the Answer"
+    },
+    {
+      "startTime": 4330,
+      "title": "Early Podcasting Wasn't Deep Thinkers"
+    },
+    {
+      "startTime": 4415,
+      "title": "The Revolution Is Here — and Obama in 2012"
+    },
+    {
+      "startTime": 4707,
+      "title": "Boostagrams and Value for Value"
+    },
+    {
+      "startTime": 5173,
+      "title": "22,000 Jackleg Leechers — Sign Off"
+    }
+  ]
+}

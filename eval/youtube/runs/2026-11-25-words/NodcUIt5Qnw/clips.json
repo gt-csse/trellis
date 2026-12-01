@@ -1,0 +1,67 @@
+[
+  {
+    "title": "Introduction and Overview of AI in Work",
+    "start": 0.91,
+    "end": 81.55
+  },
+  {
+    "title": "Effective Prompt Framework (T-C-R-E-I)",
+    "start": 81.55,
+    "end": 150.92000000000002
+  },
+  {
+    "title": "Prompt Components: Task, Context, References",
+    "start": 150.92000000000002,
+    "end": 227.73
+  },
+  {
+    "title": "Evaluation and Iteration in Prompting",
+    "start": 227.73,
+    "end": 265.61
+  },
+  {
+    "title": "Human-in-the-Loop and Responsible Use of GenAI",
+    "start": 265.61,
+    "end": 281.47
+  },
+  {
+    "title": "Applying Prompting to Project Management Tasks",
+    "start": 281.47,
+    "end": 384.23
+  },
+  {
+    "title": "Using GenAI to Build a Project Charter",
+    "start": 384.23,
+    "end": 472.24
+  },
+  {
+    "title": "Iterative Refinement and Best Practices for Project Charter",
+    "start": 472.24,
+    "end": 731.28
+  },
+  {
+    "title": "Integrating Risks into the Project Charter",
+    "start": 731.28,
+    "end": 775.1400000000001
+  },
+  {
+    "title": "Using GNAI to Generate Detailed Risks for a Dog Wellness App",
+    "start": 775.1400000000001,
+    "end": 952.1800000000001
+  },
+  {
+    "title": "Applying GNAI to Improve Meeting Summaries and Retrospective Preparation",
+    "start": 952.1800000000001,
+    "end": 1479.26
+  },
+  {
+    "title": "Introducing Notebook LM and Its Role in Team Knowledge Management",
+    "start": 1479.26,
+    "end": 1512.92
+  },
+  {
+    "title": "Applying Notebook LM: Practical Use Cases and Implementation Tips",
+    "start": 1512.92,
+    "end": 1663.38
+  }
+]

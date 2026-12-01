@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Introduction and Course Overview",
+    "start": 4.41,
+    "end": 169.83
+  },
+  {
+    "title": "Project Execution Phase: Tracking and Measuring Progress",
+    "start": 169.83,
+    "end": 515.73
+  },
+  {
+    "title": "Tracking Methods Overview: Gantt Chart, Roadmap, and Burn-down Chart",
+    "start": 515.73,
+    "end": 864.45
+  },
+  {
+    "title": "Risks, Changes, and Dependency Management",
+    "start": 864.45,
+    "end": 1260.4
+  },
+  {
+    "title": "Dependencies in Project Management",
+    "start": 1260.4,
+    "end": 1524.76
+  },
+  {
+    "title": "Risk Management and Escalation Techniques",
+    "start": 1524.76,
+    "end": 2128.13
+  },
+  {
+    "title": "Communicating Changes and Retrospectives",
+    "start": 2128.13,
+    "end": 2194.67
+  }
+]

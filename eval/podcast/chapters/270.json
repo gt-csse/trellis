@@ -1,0 +1,123 @@
+{
+ "version": "1.2.0",
+ "title": "Podcasting 2.0 — Episode 270: YOLO Guy",
+ "podcastName": "Podcasting 2.0",
+ "author": "Adam Curry & Dave Jones",
+ "fileName": "PC20-270-2026-09-11-Final.mp3",
+ "chapters": [
+  {
+   "startTime": 0,
+   "title": "Show Open — \"YOLO Guy\""
+  },
+  {
+   "startTime": 52,
+   "title": "Omarchy — and how you even say it"
+  },
+  {
+   "startTime": 160,
+   "title": "Paving the podcast rig, and the RODECaster"
+  },
+  {
+   "startTime": 293,
+   "title": "Building kernels for fun, and raw-dogging NixOS"
+  },
+  {
+   "startTime": 590,
+   "title": "Agents, Herder, and the top-secret invite"
+  },
+  {
+   "startTime": 685,
+   "title": "Everybody's stats are down — and nobody believes the numbers"
+  },
+  {
+   "startTime": 765,
+   "title": "Midterms, political ad money, and $100 to fill the car"
+  },
+  {
+   "startTime": 926,
+   "title": "\"The scary stuff\" — into the index"
+  },
+  {
+   "startTime": 1095,
+   "title": "Kill all humans"
+  },
+  {
+   "startTime": 1196,
+   "title": "Anthropic's 10% — and who actually dies"
+  },
+  {
+   "startTime": 1340,
+   "title": "Waving the white flag on agentic coding"
+  },
+  {
+   "startTime": 1474,
+   "title": "The DGX arrives — and the price doubled"
+  },
+  {
+   "startTime": 1676,
+   "title": "Why the refactor had to happen"
+  },
+  {
+   "startTime": 1900,
+   "title": "Do you still know how your own code works?"
+  },
+  {
+   "startTime": 2044,
+   "title": "Wendell Berry, and whether code can be art"
+  },
+  {
+   "startTime": 2523,
+   "title": "The podcasts table, the feeds table and the GUID"
+  },
+  {
+   "startTime": 2670,
+   "title": "Phase two — the ingestion pipeline and merge candidates"
+  },
+  {
+   "startTime": 2816,
+   "title": "Your podcast ID never changes — and feed history"
+  },
+  {
+   "startTime": 2962,
+   "title": "Hijacked feeds, and the merge dashboard"
+  },
+  {
+   "startTime": 3058,
+   "title": "Marked dead — the dark army feed and the missing pub dates"
+  },
+  {
+   "startTime": 3392,
+   "title": "Where the refactor stands, and the part that scares him"
+  },
+  {
+   "startTime": 3753,
+   "title": "\"Because I was always YOLO Guy\" — the title"
+  },
+  {
+   "startTime": 3979,
+   "title": "What comes next — decentralised hash space, and a window into the index"
+  },
+  {
+   "startTime": 4216,
+   "title": "VLC is integrating the Podcast Index",
+   "url": "https://www.videolan.org/"
+  },
+  {
+   "startTime": 4512,
+   "title": "A French nonprofit, and there is no form 990"
+  },
+  {
+   "startTime": 4832,
+   "title": "Value for value — supporting the index",
+   "url": "https://podcastindex.org/"
+  },
+  {
+   "startTime": 5374,
+   "title": "Dana Brunetti on No Agenda, Sunday"
+  },
+  {
+   "startTime": 5578,
+   "title": "Funeral, birthday, and out"
+  }
+ ]
+}

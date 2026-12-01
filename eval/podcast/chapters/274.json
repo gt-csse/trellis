@@ -1,0 +1,98 @@
+{
+ "version": "1.2.0",
+ "title": "Podcasting 2.0 — Episode 274: Vibe Cloning",
+ "podcastName": "Podcasting 2.0",
+ "author": "Adam Curry & Dave Jones",
+ "fileName": "PC20-274-2026-10-09-Final.mp3",
+ "chapters": [
+  {
+   "startTime": 0,
+   "title": "Welcome to the Boardroom — Vibe Cloning"
+  },
+  {
+   "startTime": 45.9,
+   "title": "Nobody Wrote the Terms of Service — A Robot Did",
+   "url": "https://api.podcastindex.org/tos_v2.0.html"
+  },
+  {
+   "startTime": 161.6,
+   "title": "CurryCaster 2 and the Codec"
+  },
+  {
+   "startTime": 492.8,
+   "title": "Sam Sethi's PNWR Interview — and Podcast Robot",
+   "url": "https://podcastindexrobot.com/"
+  },
+  {
+   "startTime": 610.5,
+   "title": "Discovery Is Here, Advertising Is Over"
+  },
+  {
+   "startTime": 984.8,
+   "title": "Party Time: The Aggregator Claude Rewrote"
+  },
+  {
+   "startTime": 1302.1,
+   "title": "Vibe Cloning"
+  },
+  {
+   "startTime": 1395.0,
+   "title": "Cloning Adobe — and Office for 99 Bucks a Seat",
+   "url": "https://petapixel.com/2026/10/07/someone-rebuilt-free-open-source-versions-of-photoshop-premiere-and-lightroom-using-ai/"
+  },
+  {
+   "startTime": 1903.4,
+   "title": "Skip Dynamic Ads — If It Can Happen, It Will",
+   "url": "https://podcastindex.social/@dave/117405077950830505"
+  },
+  {
+   "startTime": 2141.3,
+   "title": "I Just Want a Rachel Maddow App"
+  },
+  {
+   "startTime": 2447.6,
+   "title": "A Dollar a Month — Paying Creators After Ads"
+  },
+  {
+   "startTime": 2794.0,
+   "title": "Your Bot Will Negotiate the Price"
+  },
+  {
+   "startTime": 3071.1,
+   "title": "Live: Robot, Send a Boostagram"
+  },
+  {
+   "startTime": 3671.7,
+   "title": "Working More With AI, Not Less"
+  },
+  {
+   "startTime": 3922.5,
+   "title": "Retiring the Old Node Aggregator"
+  },
+  {
+   "startTime": 4258.7,
+   "title": "Security, Regulation and the Sysadmin"
+  },
+  {
+   "startTime": 4516.8,
+   "title": "A Nation of Tinkerers"
+  },
+  {
+   "startTime": 4882.3,
+   "title": "PC Sales Drop — and Ghost, the 19-Year-Olds' AI Home Box",
+   "url": "https://techcrunch.com/2026/10/05/at-19-ghost-founder-raises-11-million-to-build-a-3499-computer-for-your-personal-ai/"
+  },
+  {
+   "startTime": 5072.5,
+   "title": "Agent Tools: Brave Search and Runtimewire"
+  },
+  {
+   "startTime": 5160.1,
+   "title": "Thanking the Boardroom — Boosts and Boostagrams"
+  },
+  {
+   "startTime": 6020.2,
+   "title": "See You Next Friday"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Board Meeting Introduction and Setting",
+    "start": 0.59,
+    "end": 167.49
+  },
+  {
+    "title": "Show Transition and Stream Change",
+    "start": 167.49,
+    "end": 214.29000000000002
+  },
+  {
+    "title": "Stream Configuration and Technical Details",
+    "start": 214.29000000000002,
+    "end": 278.9
+  },
+  {
+    "title": "Podcast Timing and Release Practices",
+    "start": 278.9,
+    "end": 349.52
+  },
+  {
+    "title": "Studio Environment and Feedback Dynamics",
+    "start": 349.52,
+    "end": 387.46000000000004
+  },
+  {
+    "title": "Robotics and Automation in Content Creation",
+    "start": 387.46000000000004,
+    "end": 528.3
+  },
+  {
+    "title": "AI-Driven Discovery and Podcast Recommendations",
+    "start": 528.3,
+    "end": 811.15
+  },
+  {
+    "title": "Small Claims Court and Restaurant Reservation Examples",
+    "start": 811.15,
+    "end": 990.79
+  },
+  {
+    "title": "Podcast Payment and Subscription Models",
+    "start": 990.79,
+    "end": 1176.88
+  },
+  {
+    "title": "Smart TV Hacking and Blockchain Security",
+    "start": 1176.88,
+    "end": 1371.12
+  },
+  {
+    "title": "Regional Pricing and Payment Models (U.S. Beta)",
+    "start": 1371.12,
+    "end": 1475.38
+  },
+  {
+    "title": "Cloudflare Wallets and Agent Handling",
+    "start": 1475.38,
+    "end": 1515.4
+  },
+  {
+    "title": "Future Integration and Fiat/USDC Banking",
+    "start": 1515.4,
+    "end": 1524.35
+  },
+  {
+    "title": "Strategic App Development and Competitive Response",
+    "start": 1524.35,
+    "end": 1645.0500000000002
+  },
+  {
+    "title": "Market Dynamics and Economic Analysis (Oil, Perpetual Options)",
+    "start": 1645.0500000000002,
+    "end": 1910.98
+  },
+  {
+    "title": "Administrative and Practical Procedures (Passport Renewal)",
+    "start": 1910.98,
+    "end": 2221.85
+  },
+  {
+    "title": "Regulatory Limits on Bank Account Transfers",
+    "start": 2221.85,
+    "end": 2339.5200000000004
+  },
+  {
+    "title": "Podcasting Value Proposition",
+    "start": 2339.5200000000004,
+    "end": 2717.72
+  },
+  {
+    "title": "Ad Revenue and Search Industry Impact",
+    "start": 2717.72,
+    "end": 2865.7
+  },
+  {
+    "title": "Podcast Index ID and Technical Details",
+    "start": 2865.7,
+    "end": 2960.12
+  },
+  {
+    "title": "Podcast Lock Tag, Clone Detection, and Legal Action",
+    "start": 2960.12,
+    "end": 3268.79
+  },
+  {
+    "title": "Automated Clone Detection Using Lookalike Feeds and Confidence Scoring",
+    "start": 3268.79,
+    "end": 3488.1000000000004
+  },
+  {
+    "title": "Advanced Candidate Evaluation and Labeling",
+    "start": 3488.1000000000004,
+    "end": 4133.46
+  },
+  {
+    "title": "Host Migration Trends and Platform Movements",
+    "start": 4133.46,
+    "end": 4262.41
+  },
+  {
+    "title": "Detection and Prevention of Copycat Feeds",
+    "start": 4262.41,
+    "end": 4328.43
+  },
+  {
+    "title": "Implementation of Copycat Detection and Response Strategies",
+    "start": 4328.43,
+    "end": 4579.67
+  },
+  {
+    "title": "Donation and Listener Acknowledgments",
+    "start": 4579.67,
+    "end": 4707.57
+  },
+  {
+    "title": "Technical Troubleshooting (Memory and Docker)",
+    "start": 4707.57,
+    "end": 4956.21
+  },
+  {
+    "title": "Ongoing Technical Issue and Configuration",
+    "start": 4956.21,
+    "end": 5196.71
+  },
+  {
+    "title": "Impact of Removing Memory Limits and Auto-Adjusting Behavior",
+    "start": 5196.71,
+    "end": 5492.56
+  }
+]

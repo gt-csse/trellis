@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Introduction and Overview of the Agile Manifesto",
+    "start": 0.0,
+    "end": 92.82
+  },
+  {
+    "title": "First Agile Value: Individuals and Interactions Over Processes and Tools",
+    "start": 92.82,
+    "end": 157.24
+  },
+  {
+    "title": "Second Agile Value: Working Software Over Comprehensive Documentation",
+    "start": 157.24,
+    "end": 199.74
+  },
+  {
+    "title": "Third Agile Value: Customer Collaboration Over Contract Negotiation",
+    "start": 199.74,
+    "end": 232.72
+  },
+  {
+    "title": "Fourth Agile Value: Responding to Change Over Following a Plan",
+    "start": 232.72,
+    "end": 364.4
+  },
+  {
+    "title": "Agile Principles and Their Four Themes",
+    "start": 364.4,
+    "end": 406.74
+  },
+  {
+    "title": "Value Delivery Theme (continued: Simplicity and Feedback)",
+    "start": 406.74,
+    "end": 501.85
+  },
+  {
+    "title": "Business Collaboration Theme (Principles related to customer and business alignment)",
+    "start": 501.85,
+    "end": 605.37
+  },
+  {
+    "title": "Team Dynamics and Culture Theme (Principles supporting team health and collaboration)",
+    "start": 605.37,
+    "end": 688.77
+  },
+  {
+    "title": "Retrospectives and Continuous Learning",
+    "start": 688.77,
+    "end": 766.65
+  }
+]

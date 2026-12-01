@@ -1,0 +1,126 @@
+{
+ "version": "1.2.0",
+ "title": "Podcasting 2.0 — Episode 271: Foot Terminal",
+ "podcastName": "Podcasting 2.0",
+ "author": "Adam Curry & Dave Jones",
+ "fileName": "PC20-271-2026-09-18-Final.mp3",
+ "chapters": [
+  {
+   "startTime": 0,
+   "title": "Show Open — \"Foot Terminal\""
+  },
+  {
+   "startTime": 64,
+   "title": "The robot wrote the intro — and YOLO Guy was running the index the whole time"
+  },
+  {
+   "startTime": 185,
+   "title": "Omarchy: Dave's workspaces, DHH at eleven, and Network Chuck"
+  },
+  {
+   "startTime": 492,
+   "title": "\"I figured it out\": the labs want to slow down because the models stopped improving — it's the harness"
+  },
+  {
+   "startTime": 632,
+   "title": "Dave's version: hardware prices are the moat — Zitron on Microsoft's two gigawatts"
+  },
+  {
+   "startTime": 759,
+   "title": "AMD buys Taalas — the model baked into the chip, 17,000 tokens a second",
+   "url": "https://www.servethehome.com/amd-to-acquire-taalas-for-model-specific-ai-inference-chips/"
+  },
+  {
+   "startTime": 963,
+   "title": "Peak model: \"it's all about the tools now\" — Karp on CNBC, and why newer models make more mistakes"
+  },
+  {
+   "startTime": 1148,
+   "title": "What runs where: Claude Code, the Spark, the Helix, Pi and Qwen 3.8 Swift"
+  },
+  {
+   "startTime": 1271,
+   "title": "Cloudflare: eight months to register a bot, no reply — but they rebuilt WordPress",
+   "url": "https://blog.cloudflare.com"
+  },
+  {
+   "startTime": 1651,
+   "title": "Podcast Week: Webster's slide — none of the top three is a podcast app; Netflix; Glenday on the platforms",
+   "url": "https://podnews.net/update/podcasts-front-of-store"
+  },
+  {
+   "startTime": 1860,
+   "title": "\"Wherever you get your podcasts\" — Spotify pulling No Agenda episodes, YouTube strikes"
+  },
+  {
+   "startTime": 2087,
+   "title": "A player that censors profanity, and Buzzsprout vibe-coding its own remote recorder"
+  },
+  {
+   "startTime": 2215,
+   "title": "Adam's own play-out system in an afternoon — Descript in the crosshairs, an explosion of software"
+  },
+  {
+   "startTime": 2520,
+   "title": "Pi comes back: five workspaces saved"
+  },
+  {
+   "startTime": 2601,
+   "title": "The scary stuff: edge cases in twos and threes — Mitch, no rewrite needed"
+  },
+  {
+   "startTime": 2843,
+   "title": "The two doors: by-ID and by-URL — the ISBN for podcasts"
+  },
+  {
+   "startTime": 3062,
+   "title": "Why not from day one — \"Adam's On Fire\" and The Incomparable Mothership"
+  },
+  {
+   "startTime": 3221,
+   "title": "Apophatic — the Book of Knowledge defines it"
+  },
+  {
+   "startTime": 3478,
+   "title": "The feed biography script, one endpoint a day, and the drift crons"
+  },
+  {
+   "startTime": 3706,
+   "title": "The feed dashboard: \"this feed is its current feed\"",
+   "url": "https://api.podcastindex.org"
+  },
+  {
+   "startTime": 3927,
+   "title": "Podping not forgotten; low-level irritation; screen time (two hours of Obsidian)"
+  },
+  {
+   "startTime": 4278,
+   "title": "Webster's \"fair trade\" — consumers vs producers, Zitron's six minutes of ads, the skip button, iHeart \"guaranteed human\""
+  },
+  {
+   "startTime": 4611,
+   "title": "Dave was spoiled: a life of donation-supported shows"
+  },
+  {
+   "startTime": 4716,
+   "title": "Grant passes out at fire college — the consumption drill"
+  },
+  {
+   "startTime": 4947,
+   "title": "Support the Index — PayPal, the V4V button, boosts",
+   "url": "https://podcastindex.org"
+  },
+  {
+   "startTime": 5110,
+   "title": "What's a foot terminal? — the Book of Knowledge names the show"
+  },
+  {
+   "startTime": 5203,
+   "title": "PayPal thank-yous and boostagrams — serpentine belts and CSB"
+  },
+  {
+   "startTime": 5483,
+   "title": "Sign-off — see you next Friday"
+  }
+ ]
+}

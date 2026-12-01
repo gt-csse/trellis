@@ -1,0 +1,143 @@
+{
+  "version": "1.2.0",
+  "title": "Podcasting 2.0 — Episode 269: Verbal Pollution",
+  "podcastName": "Podcasting 2.0",
+  "author": "Adam Curry & Dave Jones",
+  "fileName": "PC20-269-2026-08-28-Final.mp3",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Welcome to the Boardroom — \"Verbal Pollution\""
+    },
+    {
+      "startTime": 100,
+      "title": "Show Rituals: Boursin, Hot Honey and a Glass of Rosé"
+    },
+    {
+      "startTime": 253,
+      "title": "Linode's Third Emergency Maintenance This Month",
+      "url": "https://podcastindex.social/@dave/117157794291507402"
+    },
+    {
+      "startTime": 462,
+      "title": "Power Supplies, Oil Rigs and the Dell That Died"
+    },
+    {
+      "startTime": 610,
+      "title": "The Big Schema Refactor Begins",
+      "url": "https://podcastindex.social/@dave/117138373570068891"
+    },
+    {
+      "startTime": 815,
+      "title": "The Back Suck — Where the Schema Came From"
+    },
+    {
+      "startTime": 915,
+      "title": "Schrödinger's Podcast: Is a Podcast Its Feed?"
+    },
+    {
+      "startTime": 1012,
+      "title": "Duplicate Feeds and the \"Duplicate Of\" Dance"
+    },
+    {
+      "startTime": 1278,
+      "title": "An Identity Layer Above the Feed"
+    },
+    {
+      "startTime": 1335,
+      "title": "Spotify Is Not a Distributor — the Education Failure"
+    },
+    {
+      "startTime": 1445,
+      "title": "RSS.com, \"Distribution\" and the Lost Beauty of RSS"
+    },
+    {
+      "startTime": 2337,
+      "title": "Techno-Solutionism: Fly the Arrow, Forget the Stopwatch"
+    },
+    {
+      "startTime": 2604,
+      "title": "The Podcast Table, Explained",
+      "url": "https://podcastindex-org.github.io/docs-api/"
+    },
+    {
+      "startTime": 2763,
+      "title": "Should Dave Fix It, or Should It Break?"
+    },
+    {
+      "startTime": 2967,
+      "title": "PottyBot Talks to the Normie"
+    },
+    {
+      "startTime": 3063,
+      "title": "The Golden Age of Human Speech"
+    },
+    {
+      "startTime": 3167,
+      "title": "Druckenmiller, AI Slop and \"Unintelligiblish\"",
+      "url": "https://www.notus.org/media/stanley-druckenmillers-wsj-op-ed-bessent-ai"
+    },
+    {
+      "startTime": 3382,
+      "title": "A 12-Hour Rabbit Trail: McCulloch and Pitts, 1943"
+    },
+    {
+      "startTime": 3646,
+      "title": "SWEEP: The Agent That Blew Through the Gate"
+    },
+    {
+      "startTime": 3952,
+      "title": "Guardrails, Harnesses and the Helix Box"
+    },
+    {
+      "startTime": 4300,
+      "title": "Value for Value — Six Years of Dave Doing This",
+      "url": "https://podcastindex.org/"
+    },
+    {
+      "startTime": 4400,
+      "title": "The MCP Challenge from Pod News Weekly Review",
+      "url": "https://www.buzzsprout.com/1538779/19714679"
+    },
+    {
+      "startTime": 4452,
+      "title": "\"Are You High?\" — There Will Never Be a Paywall"
+    },
+    {
+      "startTime": 4556,
+      "title": "The MCP Servers That Already Exist"
+    },
+    {
+      "startTime": 4660,
+      "title": "The Node Is Gone — Sizing Up for an MCP Server"
+    },
+    {
+      "startTime": 4711,
+      "title": "The Load-Bearing Handoff"
+    },
+    {
+      "startTime": 4811,
+      "title": "Ben Franklin, Yale and the Robot Workaround"
+    },
+    {
+      "startTime": 4908,
+      "title": "Boostagrams and PayPals"
+    },
+    {
+      "startTime": 5164,
+      "title": "The Failed Keysend — Why the Boost Bounced"
+    },
+    {
+      "startTime": 5265,
+      "title": "Trump, Bitcoin and the Capital Gains Question"
+    },
+    {
+      "startTime": 5420,
+      "title": "Rotterdam, Fire College and Next Week"
+    },
+    {
+      "startTime": 5472,
+      "title": "Go Podcasting — Powered by RSS"
+    }
+  ]
+}
