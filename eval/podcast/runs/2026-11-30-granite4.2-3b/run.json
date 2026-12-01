@@ -1,0 +1,94 @@
+{
+  "items": {
+    "269": {
+      "started": "2026-11-30T21:31:19+00:00",
+      "chapters": 18,
+      "seconds": 75.2
+    },
+    "270": {
+      "started": "2026-11-30T21:32:34+00:00",
+      "chapters": 24,
+      "seconds": 65.8
+    },
+    "271": {
+      "started": "2026-11-30T21:33:40+00:00",
+      "chapters": 22,
+      "seconds": 140.1
+    },
+    "272": {
+      "started": "2026-11-30T21:36:00+00:00",
+      "chapters": 23,
+      "seconds": 108.3
+    },
+    "273": {
+      "started": "2026-11-30T21:37:48+00:00",
+      "chapters": 29,
+      "seconds": 76.9
+    },
+    "274": {
+      "started": "2026-11-30T21:39:05+00:00",
+      "chapters": 32,
+      "seconds": 105.0
+    },
+    "275": {
+      "started": "2026-11-30T21:40:50+00:00",
+      "chapters": 28,
+      "seconds": 98.2
+    },
+    "276": {
+      "started": "2026-11-30T21:42:29+00:00",
+      "chapters": 20,
+      "seconds": 76.1
+    },
+    "277": {
+      "started": "2026-11-30T21:43:45+00:00",
+      "chapters": 30,
+      "seconds": 70.0
+    },
+    "278": {
+      "started": "2026-11-30T21:44:55+00:00",
+      "chapters": 34,
+      "seconds": 91.5
+    }
+  },
+  "set": "podcast",
+  "run": "2026-11-30-granite4.2-3b",
+  "options": {
+    "llm": null,
+    "block_seconds": 20.0,
+    "window_seconds": 600.0,
+    "split_seconds": 300.0,
+    "min_seconds": 30.0
+  },
+  "llm": {
+    "name": "granite4.2:3b",
+    "ollama_version": "0.40.16",
+    "digest": "40577dc168a3a9ad34e9a1234e0c2570be86097fa75a236d4574ae985705d3c4",
+    "details": {
+      "parent_model": "/Users/runner/.ollama/models/blobs/sha256-20e436143017578687f7f848225cc6c6038126c84149192229c7dff6e4e0f427",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "3.7B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    }
+  },
+  "git": {
+    "commit": "2c758603fa86ff8dc56dab0d75808b7a0dab9ed1",
+    "branch": "feat/audio-support",
+    "dirty": true
+  },
+  "versions": {
+    "trellis": "0.1.0",
+    "mellea": "0.9.0",
+    "pydantic": "2.14.4"
+  },
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "finished": "2026-11-30T21:46:26+00:00"
+}

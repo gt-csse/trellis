@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Podcast Index and Board Meeting Introduction",
+    "start": 0.4,
+    "end": 110.95
+  },
+  {
+    "title": "Search Visibility Issue with No Agenda Podcast",
+    "start": 110.95,
+    "end": 216.31
+  },
+  {
+    "title": "Technical Root Cause: Feed Consolidation and Podcast Identity Schema Change",
+    "start": 216.31,
+    "end": 376.59000000000003
+  },
+  {
+    "title": "Search Ranking and Indexing Logic",
+    "start": 376.59000000000003,
+    "end": 443.99
+  },
+  {
+    "title": "Aggregator and Backlog Issues (Ag 7 and 135,000 Shows)",
+    "start": 443.99,
+    "end": 806.3399999999999
+  },
+  {
+    "title": "Memory Overflow and Aggregator Hang Time",
+    "start": 806.3399999999999,
+    "end": 1028.97
+  },
+  {
+    "title": "Aggregator Slicing, Prioritization, and Query Logic",
+    "start": 1028.97,
+    "end": 1380.23
+  },
+  {
+    "title": "Final Optimization and Performance Improvement",
+    "start": 1380.23,
+    "end": 1558.81
+  },
+  {
+    "title": "Guest Introduction and Wine Industry Discussion",
+    "start": 1558.81,
+    "end": 1727.55
+  },
+  {
+    "title": "Publisher Feeds and Network Feeds (Podcast Discovery)",
+    "start": 1727.55,
+    "end": 2171.33
+  },
+  {
+    "title": "Creator Portal and Multi-Content Aggregation",
+    "start": 2171.33,
+    "end": 2429.04
+  },
+  {
+    "title": "Newsletter Functionality and Email Integration",
+    "start": 2429.04,
+    "end": 2659.61
+  },
+  {
+    "title": "Platform Challenges: Substack, Video Hosting, and Technical Limitations",
+    "start": 2659.61,
+    "end": 3626.32
+  },
+  {
+    "title": "Escrow and Serverless App Participation",
+    "start": 3626.32,
+    "end": 4087.48
+  },
+  {
+    "title": "Mo's Location, Travel, and Visa Status",
+    "start": 4087.48,
+    "end": 4376.72
+  },
+  {
+    "title": "Technical Development Process and PWA Strategy",
+    "start": 4376.72,
+    "end": 4440.6
+  },
+  {
+    "title": "App Store Approval Challenges and Native Development Roadmap",
+    "start": 4440.6,
+    "end": 4742.9
+  },
+  {
+    "title": "Economic Concerns and AI Bubble",
+    "start": 4742.9,
+    "end": 4861.07
+  },
+  {
+    "title": "Support and Donations",
+    "start": 4861.07,
+    "end": 4924.36
+  },
+  {
+    "title": "Technical and Server Issues",
+    "start": 4924.36,
+    "end": 5033.82
+  },
+  {
+    "title": "Community and Podcast Infrastructure",
+    "start": 5033.82,
+    "end": 5105.3
+  },
+  {
+    "title": "Boosts, Wallets, and Community Tools",
+    "start": 5105.3,
+    "end": 5465.23
+  },
+  {
+    "title": "Podcasting 2.0 and Community Engagement",
+    "start": 5465.23,
+    "end": 5500.77
+  }
+]

@@ -1,0 +1,3622 @@
+[
+ {
+  "id": "2748",
+  "title": "ManTalks Podcast",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/mantalks-podcast/",
+  "error": "ParseError: no element found: line 29512, column 16"
+ },
+ {
+  "id": "3123",
+  "title": "Law School Admissions Unplugged Podcast: Personal Statements, Application Essays, Scholarships, LSAT Prep, and More\u2026",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://collegeadmissionstoolbox.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5648",
+  "title": "Calmer in 5",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://fiveminutemojo.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "9027",
+  "title": "Going North Podcast",
+  "host": "podetize.com",
+  "pop": "9",
+  "url": "https://feeds.podetize.com/rss/NVHM9NnC7k",
+  "error": "ParseError: unclosed CDATA section: line 2, column 7907533"
+ },
+ {
+  "id": "17529",
+  "title": "Rabbi Yaakov Wolbe Podcast Collection",
+  "host": "jewishpodcast.org",
+  "pop": "9",
+  "url": "http://jewishpodcast.org/index.php/feed/podcast/",
+  "error": "ParseError: unclosed CDATA section: line 33366, column 238"
+ },
+ {
+  "id": "36348",
+  "title": "Elevate Construction",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://elevateconstruction.libsyn.com/rss",
+  "error": "ParseError: unclosed CDATA section: line 57780, column 2087"
+ },
+ {
+  "id": "46913",
+  "title": "Indie Film Hustle\u00ae - A Filmmaking Podcast",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2664729/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "52651",
+  "title": "Something You Should Know",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/WWO9761275037",
+  "error": "ParseError: no element found: line 37389, column 24"
+ },
+ {
+  "id": "53879",
+  "title": "Mike's Daily Podcast",
+  "host": "podcasts.com",
+  "pop": "9",
+  "url": "https://feed.podcasts.com/rss_feed/ea0aaf73bb26e570e340382669488bae",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "55323",
+  "title": "WRFH/Radio Free Hillsdale 101.7 FM",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/wrfh-radio-free-hillsdale-101-7-fm",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "55637",
+  "title": "Equity Mates Investing Podcast",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/8c560a52-84ff-4b06-b819-f4e9bd6e85ef",
+  "error": "ParseError: unclosed CDATA section: line 16586, column 4247"
+ },
+ {
+  "id": "57496",
+  "title": "Master The NEC - PODCAST",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1083733/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "57989",
+  "title": "The Game with Alex Hormozi",
+  "host": "flightcast.com",
+  "pop": "9",
+  "url": "https://rss2.flightcast.com/zz5nwp81tktx53wb8fw6qq7j.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "58765",
+  "title": "The Science of Miracles - The Power of Imagination with Mr Twenty Twenty",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/10bee3c/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "58902",
+  "title": "Inspired Evolution with Amrit Sandhu \ud83d\ude4f\ud83c\udffb",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/5b608ed9bc2100ab332176d0",
+  "error": "ParseError: unclosed CDATA section: line 21387, column 1300"
+ },
+ {
+  "id": "99825",
+  "title": "Live Well ft. Lance Alexander",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/d9486183-3dd4-4ad6-aebe-a4c1008455d5/73efa2f9-26f2-409d-ba07-adcd007143c2/92bb5132-3f3a-4392-a863-adcd0071cb04/podcast.rss",
+  "error": "ParseError: unclosed token: line 46720, column 8"
+ },
+ {
+  "id": "104890",
+  "title": "Gunfighter Life - Survival Guns Ammo Hunting Defense Tactics",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/4187306/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "122842",
+  "title": "Nikkiana Jones, Exploring the Fringe",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6742287/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "159700",
+  "title": "Grammar Girl",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/69c1476c007cdcf83fc0964b",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "172811",
+  "title": "CONSISTENT by Primal Potential",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/consistent-by-primal/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "172936",
+  "title": "She's Talkin' Money",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/GLSS5589020627",
+  "error": "ParseError: unclosed CDATA section: line 75652, column 921"
+ },
+ {
+  "id": "176458",
+  "title": "Inspiring Human Potential",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/dde898/podcast/rss",
+  "error": "ParseError: no element found: line 12336, column 2625"
+ },
+ {
+  "id": "183823",
+  "title": "Mental Toughness by Coach P",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/d8ad754/podcast/rss",
+  "error": "ParseError: no element found: line 89512, column 283"
+ },
+ {
+  "id": "201087",
+  "title": "Talking Real Money - Investing Talk",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2607021.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 12,
+  "sample_titles": [
+   "Welcome to Talking Real Money",
+   "From Warplanes to Money",
+   "Get Your Finances Ready for 2027",
+   "Tax-Loss Harvesting Explained",
+   "Charitable Giving and RMDs"
+  ],
+  "sample_episode": "Ep. 2031: Before the Clock Runs Out"
+ },
+ {
+  "id": "204499",
+  "title": "EconTalk",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/wgl4xEgL",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "216544",
+  "title": "Patriot Radio News Hour",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/5dd48e32-5177-4e66-b9b6-a869017f9d23/3f42c8da-4a8e-46f8-a9d5-a869017f9d27/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "220911",
+  "title": "Hanselminutes with Scott Hanselman",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/gvtxUiIf",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "222473",
+  "title": "Richard Vaughan Live",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f180769_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "224330",
+  "title": "Insights & Perspectives",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://insightsandperspectives.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "225790",
+  "title": "I Am Refocused Radio",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2671113/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "252684",
+  "title": "Finding the Throughline with Kate Hanley",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/betterpersonpod",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "297702",
+  "title": "Parenting Today's Teens",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/parenting-todays-teen/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "310787",
+  "title": "Boundless Life",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e58478bf-2dc2-4cb0-b7e9-afb301219b9a/3e7cc436-2b1b-42c0-9170-afc701069980/5ba357f9-00a2-4cfb-ad41-afc7010699a1/podcast.rss",
+  "error": "ParseError: unclosed CDATA section: line 15223, column 9628"
+ },
+ {
+  "id": "317641",
+  "title": "Dr Taylor Marshall Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/taylormarshall",
+  "error": "ParseError: unclosed CDATA section: line 70743, column 27"
+ },
+ {
+  "id": "326131",
+  "title": "Italian Wine Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/MJS8122694951",
+  "error": "ParseError: unclosed CDATA section: line 102639, column 1907"
+ },
+ {
+  "id": "363417",
+  "title": "Walk With The King Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/976447.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "387952",
+  "title": "HEALTH TALK AMERICA",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2979100/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "391828",
+  "title": "Dentistry Uncensored with Howard Farran",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://dentaltown.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "392423",
+  "title": "Happier with Gretchen Rubin",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/LEME9795629446",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "393651",
+  "title": "Feeling Things with Amy & Kat",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/da2531e9-7a27-4c06-9356-ae320081e071/f4572821-04cd-482a-94f5-ae320081e0a9/podcast.rss",
+  "error": "ParseError: unclosed token: line 29572, column 6"
+ },
+ {
+  "id": "397193",
+  "title": "Change Wired",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/126971.rss",
+  "error": "ParseError: unclosed CDATA section: line 25960, column 300"
+ },
+ {
+  "id": "410317",
+  "title": "TopMedTalk",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://topmedtalk.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "416744",
+  "title": "The Advanced Selling Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2517440.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "421108",
+  "title": "Life Kit",
+  "host": "npr.org",
+  "pop": "9",
+  "url": "https://feeds.npr.org/510338/podcast.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "435348",
+  "title": "Heal Squad x Maria Menounos",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/zXUg5_ig",
+  "error": "ParseError: unclosed CDATA section: line 90330, column 443"
+ },
+ {
+  "id": "437685",
+  "title": "Everything Everywhere Daily: History, Science, Geography & More",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/ADV3162807280",
+  "error": "ParseError: unclosed CDATA section: line 179027, column 2267"
+ },
+ {
+  "id": "448302",
+  "title": "No Excuses",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f1166106_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "449762",
+  "title": "Arsenio's High Performance Coaching",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/165390.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "452147",
+  "title": "Bible Answer Man Podcast with Hank Hanegraaff",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2328676/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "467716",
+  "title": "Reformed Forum",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/n/reformedforum/",
+  "error": "ParseError: unclosed CDATA section: line 14117, column 43"
+ },
+ {
+  "id": "467923",
+  "title": "The Dentalpreneur Podcast w/ Dr. Mark Costes",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://markcostes.libsyn.com/rss",
+  "error": "ParseError: no element found: line 89548, column 0"
+ },
+ {
+  "id": "487342",
+  "title": "Roll With The Punches",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/2fb3740d-3436-44af-8cc0-a91900716aa5/f758fe1f-b81c-4312-98ab-adeb006094d1/4486f7e3-50ca-4109-898a-adeb006094df/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "490279",
+  "title": "Astrology Hub Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2065276.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "491577",
+  "title": "The Chris Voss Show",
+  "host": "podcastmirror.com",
+  "pop": "9",
+  "url": "https://feeds.podcastmirror.com/chris-voss-show",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "494082",
+  "title": "Luke's ENGLISH Podcast - Learn British English with Luke Thompson",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "505901",
+  "title": "School of Podcasting: Expert Tips for Launching and Growing Your Podcast",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/school-of-podcasting/",
+  "error": "ParseError: unclosed CDATA section: line 3053, column 5492"
+ },
+ {
+  "id": "511160",
+  "title": "The Art of Manliness",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/the-art-of-manliness",
+  "error": "ParseError: unclosed CDATA section: line 35901, column 859"
+ },
+ {
+  "id": "520312",
+  "title": "Australian Property Investor",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/b9a8dc87-21d5-5fa4-8f3a-1bbc39ff593a",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "522814",
+  "title": "The Dad Edge Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://gooddadproject.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "526273",
+  "title": "Green and Growing with Ashley Frasca",
+  "host": "streamguys1.com",
+  "pop": "9",
+  "url": "https://rss-cmg.streamguys1.com/atlanta/atl750/green-and-growing-with-ashley-frasca.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "533264",
+  "title": "The Von Haessler Doctrine",
+  "host": "streamguys1.com",
+  "pop": "9",
+  "url": "http://rss-cmg.streamguys1.com/atlanta/atl750/the-eric-von-heassle.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "534524",
+  "title": "IELTS Energy English 7+",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/ALLE4310393056",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "534559",
+  "title": "The Quick Daf",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/815188.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "546263",
+  "title": "The Jordan Harbinger Show",
+  "host": "introcast.io",
+  "pop": "9",
+  "url": "https://rss.introcast.io:443/1344999619/www.podcastone.com/podcast?categoryID2=1237",
+  "error": "ParseError: unclosed CDATA section: line 41388, column 113"
+ },
+ {
+  "id": "548757",
+  "title": "Horse Tip Daily",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/horsetipdaily/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "555423",
+  "title": "The Wellness Mama Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/196948.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "556639",
+  "title": "Mac Geek Gab \u2014 Apple Tips, Tricks, and Troubleshooting",
+  "host": "macgeekgab.com",
+  "pop": "9",
+  "url": "https://www.macgeekgab.com/feed/podcast/",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 25,
+  "sample_titles": [
+   "Mac Geek Gab 1170 for Monday, November 30th, 2026",
+   "Si-QT-Send iPhone screenshots to an iCloud folder with the Action button",
+   "Ben-QT-1163-Apple Watch Ultra Precision Start skips the workout countdown",
+   "Darrin-QT-Tap outside Control Center to dismiss it",
+   "Dave-QT-Use Close To Lock on iPhone Duo"
+  ],
+  "sample_episode": "A Space Before the One"
+ },
+ {
+  "id": "584526",
+  "title": "The Rachel Hollis Podcast",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/j2OmaLnl",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "588746",
+  "title": "TED Talks Daily",
+  "host": "feedburner.com",
+  "pop": "9",
+  "url": "https://feeds.feedburner.com/TEDTalks_video",
+  "error": "ParseError: unclosed CDATA section: line 45618, column 381"
+ },
+ {
+  "id": "598016",
+  "title": "Life Coaching with Christine Hassler",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://overitandonwithit.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "600758",
+  "title": "CANITY",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/24739d5c/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "608224",
+  "title": "Daily Jewish Thought",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/50861.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "608542",
+  "title": "LSAT Unplugged + Law School Admissions Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://lsatunplugged.libsyn.com/rss",
+  "error": "ParseError: unclosed token: line 87594, column 56"
+ },
+ {
+  "id": "632803",
+  "title": "New Heights Show on Education",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/4114185/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "633172",
+  "title": "Counselor Toolbox Podcast with DocSnipes",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/CDSV5990399420",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "634642",
+  "title": "Move Forth With Grace: A Discipleship for Women",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/414478.rss",
+  "error": "ParseError: unclosed CDATA section: line 19093, column 1484"
+ },
+ {
+  "id": "661664",
+  "title": "Jean & Mike Do The New York Times Crossword",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1174559.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "664800",
+  "title": "Forensic Psychology",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/4141752/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "689731",
+  "title": "Money Girl",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/69c148bb1a160b44db9c8fcc",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "699880",
+  "title": "Outlier's Edge Podcast with Niiamah Ashong",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/outliersedge/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "702454",
+  "title": "ChinesePod - Beginner",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/109bf914/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "711489",
+  "title": "The Freight Coach Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://coffeewiththefreightcoach.libsyn.com/rss",
+  "error": "ParseError: unclosed token: line 43436, column 6"
+ },
+ {
+  "id": "720257",
+  "title": "Believer's Voice of Victory Audio Podcast",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/bvov-audio/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "720941",
+  "title": "Fullerton Unfiltered",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://fullertonunfiltered.libsyn.com/rss",
+  "error": "ParseError: no element found: line 30195, column 38"
+ },
+ {
+  "id": "724263",
+  "title": "Divas That Care Network",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2104899.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 10,
+  "sample_titles": [
+   "Welcome To Divas That Care",
+   "Collaboration Over Competition Series",
+   "Meet Author Benedicta Gbarucki",
+   "A Life Changing Car Accident",
+   "Regret And The Weight Of Unforgiveness"
+  ],
+  "sample_episode": "Forgiving Yourself"
+ },
+ {
+  "id": "740173",
+  "title": "The Trauma Therapist",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5739761/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "741322",
+  "title": "Talking Wealth Podcast: Stock Market Trading and Investing Education | Wealth Creation | Expert Share Market Analysis",
+  "host": "wealthwithin.com.au",
+  "pop": "9",
+  "url": "https://www.wealthwithin.com.au/podcast.php?filename=ww.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "741456",
+  "title": "The Hard Way With Joe De Sena",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://spartanuppodcast.libsyn.com/rss?b43d=1590604861",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "741616",
+  "title": "Jay'sAnalysis",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1423846/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743102",
+  "title": "Shameless Leadership",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/WFH8729251056",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743104",
+  "title": "The Bossticks",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://tschimandher.libsyn.com/rss",
+  "error": "ParseError: unclosed CDATA section: line 19912, column 2843"
+ },
+ {
+  "id": "743919",
+  "title": "The Daily Dad",
+  "host": "pdrl.fm",
+  "pop": "9",
+  "url": "https://rss.pdrl.fm/69c4d7/feeds.acast.com/public/shows/6abc23956ffb28f8d6e492f7",
+  "error": "ParseError: unclosed CDATA section: line 33390, column 1736"
+ },
+ {
+  "id": "743931",
+  "title": "The Paper Outpost - The Joy of Junk Journals!",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/113b539c/podcast/rss",
+  "error": "ParseError: unclosed CDATA section: line 93879, column 16"
+ },
+ {
+  "id": "745247",
+  "title": "The Rich Roll Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/the-rich-roll-podcast",
+  "error": "ParseError: unclosed token: line 61912, column 6"
+ },
+ {
+  "id": "745252",
+  "title": "The School of Greatness",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/AAvup9Zz",
+  "error": "ParseError: unclosed CDATA section: line 39585, column 682"
+ },
+ {
+  "id": "745268",
+  "title": "The Stacking Benjamins Show",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/stacking-benjamins",
+  "error": "ParseError: unclosed CDATA section: line 39367, column 1495"
+ },
+ {
+  "id": "745331",
+  "title": "The One You Feed | Personal Growth, Emotional Resilience & Purpose",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/GBLL2287897073",
+  "error": "ParseError: no element found: line 94332, column 14"
+ },
+ {
+  "id": "745332",
+  "title": "The James Altucher Show",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/the-james-altucher-pod",
+  "error": "ParseError: unclosed token: line 31967, column 25"
+ },
+ {
+  "id": "756579",
+  "title": "Travis Makes Money",
+  "host": "introcast.io",
+  "pop": "9",
+  "url": "https://rss.introcast.io/1268488944/feeds.megaphone.fm/TNM3316229403",
+  "error": "ParseError: no element found: line 186148, column 39"
+ },
+ {
+  "id": "757648",
+  "title": "Jill on Money with Jill Schlesinger",
+  "host": "amperwave.net",
+  "pop": "9",
+  "url": "https://rss.amperwave.net/v2/feed/audacynetwork/jill-on-money",
+  "error": "ParseError: unclosed CDATA section: line 17576, column 554"
+ },
+ {
+  "id": "765837",
+  "title": "WW2 Pod: We Have Ways of Making You Talk",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/GLT8434431415",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "771813",
+  "title": "StarTalk with Neil deGrasse Tyson",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/4T39_jAj",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "773313",
+  "title": "Becoming Financially Confident",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/ask-ralph-podcast/",
+  "error": "ParseError: unclosed CDATA section: line 61, column 7927610"
+ },
+ {
+  "id": "793331",
+  "title": "The Investor's Podcast (We Study Billionaires)  - The Investor\u2019s Podcast Network",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/PPLLC8974708240",
+  "error": "ParseError: no element found: line 79443, column 95"
+ },
+ {
+  "id": "793427",
+  "title": "Reading With Your Kids Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://readingwithyourkids.libsyn.com/rss",
+  "error": "ParseError: unclosed CDATA section: line 95479, column 156"
+ },
+ {
+  "id": "831937",
+  "title": "Viewpoints Radio",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/FyyZ_YTq",
+  "error": "ParseError: unclosed token: line 33816, column 81"
+ },
+ {
+  "id": "835450",
+  "title": "10 Minute Teacher Podcast with Cool Cat Teacher",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://10minuteteacher.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "851872",
+  "title": "How to Money",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/63841C13-0D18-43DA-80AF-AE320005B8A3/AC04F6C2-CAA5-49C7-9E23-AE320005B8AD/podcast.rss",
+  "error": "ParseError: no element found: line 29455, column 34"
+ },
+ {
+  "id": "867992",
+  "title": "Moments with Marianne",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2575654/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "879853",
+  "title": "SHE Gets It Pod",
+  "host": "redcircle.com",
+  "pop": "9",
+  "url": "https://feeds.redcircle.com/e293ec14-4970-4620-8845-f27557e19c9b",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "890757",
+  "title": "Jewish History with Rabbi Dr. Dovid Katz",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/38c2aa0/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "896994",
+  "title": "Enthusiasm is the bomb!",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/9abc288/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "899344",
+  "title": "Dental A Team Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://rss.libsyn.com/shows/166040/destinations/1103258.xml",
+  "error": "ParseError: unclosed CDATA section: line 4011, column 20008"
+ },
+ {
+  "id": "909366",
+  "title": "Lifetime Cash Flow Through Real Estate Investing",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://lifetimecashflowpodcast.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "935403",
+  "title": "During the Break with Clint Powell",
+  "host": "zencast.fm",
+  "pop": "9",
+  "url": "https://media.zencast.fm/during-the-break/rss",
+  "error": "ParseError: no element found: line 92818, column 32"
+ },
+ {
+  "id": "945715",
+  "title": "Pharmacy Podcast Network",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/pharmacypodcastnetwork/feed.xml",
+  "error": "ParseError: no element found: line 75525, column 47"
+ },
+ {
+  "id": "954501",
+  "title": "NEO420 Talks",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/193142.rss",
+  "error": "ParseError: unclosed token: line 17518, column 4"
+ },
+ {
+  "id": "955196",
+  "title": "BiggerPockets Real Estate Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/BIGPOC7198720365",
+  "error": "ParseError: no element found: line 57063, column 784"
+ },
+ {
+  "id": "956179",
+  "title": "All Ears English Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/allearsenglish",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "956232",
+  "title": "How to Be Awesome at Your Job",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/how-to-be-awesome-at-your-job",
+  "error": "ParseError: unclosed CDATA section: line 15632, column 51"
+ },
+ {
+  "id": "963599",
+  "title": "Good Life Project",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/61de0665cc27c20014ea15cf",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "974861",
+  "title": "Radical Personal Finance",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://radicalpersonalfinance.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "977160",
+  "title": "Paul's Security Weekly (Video)",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://pswvideoonly.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "979119",
+  "title": "Daf Yomi with R\u2019 Eli Stefansky (MDY)",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/12958564/podcast/rss",
+  "error": "ParseError: no element found: line 111585, column 43"
+ },
+ {
+  "id": "986228",
+  "title": "Broadway church of Christ's Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/54018.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "989505",
+  "title": "Law School",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/1a19a1a8/podcast/rss",
+  "error": "ParseError: unclosed CDATA section: line 33412, column 2"
+ },
+ {
+  "id": "991829",
+  "title": "Money Making Conversations Master Class",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/b1db7263-d1a3-4d00-8976-af62012aab44/35a10561-3e1b-4d05-a529-af62012aab6a/podcast.rss",
+  "error": "ParseError: unclosed token: line 17658, column 6"
+ },
+ {
+  "id": "996863",
+  "title": "Ron Ananian The Car Doctor",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/23b3ebcc-d509-4d04-8003-ae32006cd9bb/6079d671-6a0e-4c7c-bb47-ae32006cd9c9/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1009663",
+  "title": "Designing Your Life Today",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://designingyourlifetoday.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1010612",
+  "title": "Business Innovators Radio",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1428565/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1012452",
+  "title": "Ever Forward Radio with Chase Chewning",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://everforwardradio.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1025631",
+  "title": "The Brain Candy Podcast",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/brain-candy-podcast",
+  "error": "ParseError: unclosed CDATA section: line 16551, column 2061"
+ },
+ {
+  "id": "1031629",
+  "title": "The Human Upgrade: Biohacking for Longevity & Performance",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/human-upgrade",
+  "error": "ParseError: no element found: line 11718, column 84"
+ },
+ {
+  "id": "1037747",
+  "title": "Trap Talk Reptile Network",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/940735.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1041322",
+  "title": "The Town Church / Fort Collins",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/20263.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1055686",
+  "title": "SISTERHOOD OF SWEAT - Motivation, Inspiration, Health, Wealth, Fitness, Authenticity, Confidence and Empowerment",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://sisterhodofsweat.libsyn.com/rss",
+  "error": "ParseError: unclosed CDATA section: line 36444, column 4642"
+ },
+ {
+  "id": "1057606",
+  "title": "Money Guy Show",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/moneyguyshow",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1062641",
+  "title": "Drive Time",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f117145_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1065381",
+  "title": "The Capital Radio 604 Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://capitalradio604.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1066460",
+  "title": "The Kevin Miller Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/GLSS8058688303",
+  "error": "ParseError: unclosed token: line 41689, column 6"
+ },
+ {
+  "id": "1066744",
+  "title": "The Art of Charm | Communication, Confidence & Influence",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/TAOC1506947885",
+  "error": "ParseError: unclosed CDATA section: line 97686, column 1781"
+ },
+ {
+  "id": "1074755",
+  "title": "The Cigar Authority",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://thecigarauthority.podbean.com/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1075754",
+  "title": "Fire Engineering Podcast",
+  "host": "riverside.com",
+  "pop": "9",
+  "url": "https://api.riverside.com/hosting/VoZkWDCs.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1076834",
+  "title": "The Joyful Intuitive Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/themariemanuchehripodcast",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1080255",
+  "title": "The Show With no Name",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f117685_filtro_1.xml",
+  "error": "ParseError: unclosed token: line 106542, column 348"
+ },
+ {
+  "id": "1084526",
+  "title": "The Property Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/PROPERTYHUB3835789273",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1088316",
+  "title": "The Moneywise Guys",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://moneywiseguys.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1094208",
+  "title": "The Archaeology Podcast Network Feed",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/QNDcZ_dQ",
+  "error": "ParseError: unclosed CDATA section: line 50991, column 1423"
+ },
+ {
+  "id": "1099910",
+  "title": "The Mindset Mentor",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/rpKQEwel",
+  "error": "ParseError: unclosed CDATA section: line 55075, column 133"
+ },
+ {
+  "id": "1100720",
+  "title": "Trader Mindset",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://martinkronicle.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1101746",
+  "title": "The Urban Farm Podcast with Greg Peterson",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/the-urban-farm-podcast-with-greg-peterson/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1103596",
+  "title": "Disruptors",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/USVL8600012849",
+  "error": "ParseError: no element found: line 64509, column 423"
+ },
+ {
+  "id": "1104330",
+  "title": "In Your Right Mind with Monique Rhodes",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://the10minutemind.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1106621",
+  "title": "The Lead Pedal Podcast for Truck Drivers",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://theleadpedalpodcast.libsyn.com/rss",
+  "error": "ParseError: unclosed CDATA section: line 28254, column 232"
+ },
+ {
+  "id": "1107869",
+  "title": "The Salad",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f158716_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1109195",
+  "title": "The Generations Radio Program",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2520780.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1117762",
+  "title": "Next Level University",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/742955.rss",
+  "error": "ParseError: unclosed CDATA section: line 23705, column 1997"
+ },
+ {
+  "id": "1121640",
+  "title": "The Pool Guy Podcast Show",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/110832.rss",
+  "error": "ParseError: unclosed CDATA section: line 22888, column 353"
+ },
+ {
+  "id": "1132014",
+  "title": "The You Project",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/2fb3740d-3436-44af-8cc0-a91900716aa5/926cbb63-5722-4784-9a2b-ae16004a1612/50dbf8ce-be61-4be0-a163-ae16004a162e/podcast.rss",
+  "error": "ParseError: unclosed CDATA section: line 48060, column 421"
+ },
+ {
+  "id": "1152758",
+  "title": "The Powerful Man Show",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://thepowerfulman.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1154318",
+  "title": "\u901a\u52e4\u5b78\u82f1\u8a9e 15Mins Today",
+  "host": "firstory.me",
+  "pop": "9",
+  "url": "https://feed.firstory.me/rss/user/cl81kivnk00dn01wffhwxdg2s",
+  "error": "ParseError: unclosed CDATA section: line 1, column 5974416"
+ },
+ {
+  "id": "1158341",
+  "title": "The Dragon's Lair Motorcycle Chaos",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/3267493/episodes/feed",
+  "error": "ParseError: unclosed token: line 1402, column 10"
+ },
+ {
+  "id": "1159674",
+  "title": "Prepper Broadcasting Network",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/3295097/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1160992",
+  "title": "The Daily Mastermind",
+  "host": "podetize.com",
+  "pop": "9",
+  "url": "https://feeds.podetize.com/rss/pqysOwkmh",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1162946",
+  "title": "The Dr. Asa Show",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://aaaudio.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1209711",
+  "title": "The EdUp Experience",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/12307e1c/podcast/rss",
+  "error": "ParseError: no element found: line 35910, column 232"
+ },
+ {
+  "id": "1225670",
+  "title": "The Produce Industry Podcast w/ Patrick Kelly",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/theproduceindustrypodcast/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1242442",
+  "title": "The Counter Culture Mom Show with Tina Griffin",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/L9hWueg9",
+  "error": "ParseError: no element found: line 38544, column 12"
+ },
+ {
+  "id": "1333659",
+  "title": "\u82f1\u8a9e\u3067\u96d1\u8ac7\uff01Kevin\u2019s English Room Podcast",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/260e5c24/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1438023",
+  "title": "Jabulujule 9 -12",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/8f7208d2-db6e-4bfa-85b5-ad3d00776f1f/6bb96ccf-8978-4739-871a-ad4b012e634d/5c9357da-ef78-4f9d-bf6f-ad4b012e6357/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1499552",
+  "title": "Dreamvisions 7 Radio & TV Network",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1274444/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1613311",
+  "title": "Law of Attraction Radio Network - for Conscious Creators",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1595897/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2172643",
+  "title": "ACB Community",
+  "host": "pinecast.com",
+  "pop": "9",
+  "url": "https://pinecast.com/feed/acb-community",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2508029",
+  "title": "The Neil Haley Show",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/1a7a49cc/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2893242",
+  "title": "The Transformation Network\u2122",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/1077762/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2976207",
+  "title": "The Ron Edwards American Experience V2",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2367941/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3244617",
+  "title": "Ribble FM",
+  "host": "autopod.xyz",
+  "pop": "9",
+  "url": "https://rss.autopod.xyz/ribble-fm.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3360363",
+  "title": "Dr. Gallagher's Podcast",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/3b14a948/podcast/rss",
+  "error": "ParseError: no element found: line 49148, column 92"
+ },
+ {
+  "id": "3513494",
+  "title": "Rainer on Leadership",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/4794763/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3548045",
+  "title": "Podcast Business News Network Platinum",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/lRry_7qp",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3597762",
+  "title": "The MATTER Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/SHC5158492479",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3609415",
+  "title": "Neville Goddard Daily",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5027732/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3715585",
+  "title": "1-Min Riddles: Puzzles & Brain Teasers",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/ADME2039733039",
+  "error": "ParseError: unclosed CDATA section: line 79590, column 1447"
+ },
+ {
+  "id": "3889256",
+  "title": "Talking Pools Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1752133.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3892250",
+  "title": "Weather With Enthusiasm !",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/4911017/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3924485",
+  "title": "The Bible Journey Daily Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1728449.rss",
+  "error": "ParseError: unclosed CDATA section: line 17107, column 1796"
+ },
+ {
+  "id": "4126324",
+  "title": "Neville Goddard Lectures",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5034494/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4241641",
+  "title": "The Occult Rejects",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5427634/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4245652",
+  "title": "The Elisha Show: Purpose Driven Life & Mastery",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/6a4be13fd555352bfa5b89f9",
+  "error": "ParseError: unclosed CDATA section: line 20734, column 1616"
+ },
+ {
+  "id": "4348145",
+  "title": "Legal Talk Network - Law News and Legal Topics",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/LTN4393127819",
+  "error": "ParseError: unclosed CDATA section: line 79166, column 182"
+ },
+ {
+  "id": "4511769",
+  "title": "InfosecTrain",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/4fb8f048/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4610199",
+  "title": "Gresham College Lectures",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1904814.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4662206",
+  "title": "A WORD for This Day",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1910821.rss",
+  "error": "ParseError: unclosed CDATA section: line 15758, column 417"
+ },
+ {
+  "id": "4732814",
+  "title": "Great Audiobooks",
+  "host": "redcircle.com",
+  "pop": "9",
+  "url": "https://feeds.redcircle.com/389f1077-b933-4dc4-bf1a-238417adcd45",
+  "error": "ParseError: unclosed CDATA section: line 57787, column 1042"
+ },
+ {
+  "id": "5260223",
+  "title": "Mufti Tariq Masood Podcast",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/64d6430346c01600111e9928",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5499474",
+  "title": "Asian Star Radio",
+  "host": "autopod.xyz",
+  "pop": "9",
+  "url": "https://rss.autopod.xyz/asian-star-radio.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5541514",
+  "title": "The Motivation Congregation: Torah, Mussar & Jewish Life",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2006958.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 9,
+  "sample_titles": [
+   "The Phone Call That Drops You",
+   "Yaakov Faces Esav And 400 Men",
+   "Two Fears That Both Matter",
+   "Gifts Prayer And Readiness To Fight",
+   "Ramban\u2019s Guide For Jewish Survival"
+  ],
+  "sample_episode": "Parshas Vayishlach: If You Really Trust Hashem, Why Are You Still Worried?!"
+ },
+ {
+  "id": "5555966",
+  "title": "Aussie English",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2011718.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5695730",
+  "title": "The Lunchtime Show",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f11291222_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5702196",
+  "title": "Bible in a Year with Jack Graham",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/37dc7680-6659-42bf-91de-b4d5012823dc/d6047d2e-966c-460a-99d5-b4d5012823e3/podcast.rss",
+  "error": "ParseError: no element found: line 24121, column 2"
+ },
+ {
+  "id": "5720104",
+  "title": "The Advisor with Stacey Chillemi",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/CICLL6982658428",
+  "error": "ParseError: no element found: line 99265, column 606"
+ },
+ {
+  "id": "5725167",
+  "title": "Let\u00b4s get random",
+  "host": "ivoox.com",
+  "pop": "9",
+  "url": "https://feeds.ivoox.com/feed_fg_f11534871_filtro_1.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5730075",
+  "title": "Mac Geek Gab",
+  "host": "macgeekgab.com",
+  "pop": "9",
+  "url": "https://www.macgeekgab.com/feed/",
+  "error": "ParseError: XML or text declaration not at start of entity: line 2, column 0"
+ },
+ {
+  "id": "5844366",
+  "title": "Big Swings Only",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/LI9239874689",
+  "error": "ParseError: no element found: line 82479, column 27"
+ },
+ {
+  "id": "5943897",
+  "title": "KJV Cafe",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/kjv-cafe/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5953235",
+  "title": "Daf Yomi Shiur",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/daf-yomi-shiur",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6010596",
+  "title": "Am I the Genius?",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/amithegenius",
+  "error": "ParseError: unclosed CDATA section: line 213904, column 5"
+ },
+ {
+  "id": "6017114",
+  "title": "Gemara Markings Daf Yomi",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/gemara-markings-daf-yomi",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6049968",
+  "title": "Millionaire University",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/MILAR2087814454",
+  "error": "ParseError: no element found: line 69276, column 8"
+ },
+ {
+  "id": "6059472",
+  "title": "Rabbi Aryeh Wolbe Podcast Collection",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection",
+  "error": "ParseError: unclosed CDATA section: line 17704, column 3167"
+ },
+ {
+  "id": "6074697",
+  "title": "Cosmic Reality Podcast",
+  "host": "castos.com",
+  "pop": "9",
+  "url": "https://feeds.castos.com/2nvjg",
+  "error": "ParseError: no element found: line 116510, column 1"
+ },
+ {
+  "id": "6092662",
+  "title": "Hillsdale College Podcast Network Superfeed",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/0c7e618e-d306-498b-89ea-af55014957fe/e917b144-9f7d-40c4-a719-af5c0186b659/d07439d3-1acd-439f-9a9d-afb9015effb4/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6193872",
+  "title": "Clothed with the Son",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2143954.rss",
+  "items": 10,
+  "with_chapters": 3,
+  "sample_chapters": 1,
+  "sample_titles": [
+   "Introduction"
+  ],
+  "sample_episode": "The Importance of Tithing with Pastor AJ"
+ },
+ {
+  "id": "6215362",
+  "title": "DA CREW Podcast",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5763835/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6241916",
+  "title": "Daf From RBS",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/daf-from-rbs",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6319945",
+  "title": "Manifest with Neville Goddard | Official Lectures, Law of Assumption, Manifestation",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/neville",
+  "error": "ParseError: unclosed CDATA section: line 9450, column 4751"
+ },
+ {
+  "id": "6325522",
+  "title": "AI Unraveled: Enterprise Strategy, Agentic Systems, Daily AI News, ChatGPT, Gemini, Claude, DeepSeek",
+  "host": "rss.com",
+  "pop": "9",
+  "url": "https://media.rss.com/djamgatech/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6345319",
+  "title": "Daf Yomi By Chazaras HaDaf",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/e03a7eac/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6394419",
+  "title": "The Ruth Institute Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://feeds.libsyn.com/20124/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6565517",
+  "title": "Brushwood Media Network",
+  "host": "pod.co",
+  "pop": "9",
+  "url": "https://feed.pod.co/brushwood-media-network",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6590458",
+  "title": "Good Sleep: Positive Affirmations",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/goodsleep",
+  "error": "ParseError: unclosed CDATA section: line 77149, column 924"
+ },
+ {
+  "id": "6598501",
+  "title": "Tommy's PodCast",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5932796/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6614421",
+  "title": "Human Capital Leadership",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/hcl",
+  "error": "ParseError: no element found: line 58503, column 336"
+ },
+ {
+  "id": "6614946",
+  "title": "20 Minute Books",
+  "host": "20minutebooks.com",
+  "pop": "9",
+  "url": "https://www.20minutebooks.com/rss/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6668954",
+  "title": "Life Hacks DIY & More - Transform Your Everyday With Simple Tricks and DIY Magic!",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5995484/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6823476",
+  "title": "Bishop TD Jakes Sermons",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5842437/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6842515",
+  "title": "Wantrepreneur to Entrepreneur | Start and Grow Your Own Business",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2333485.rss",
+  "error": "ParseError: unclosed token: line 20243, column 66"
+ },
+ {
+  "id": "6856552",
+  "title": "\u771f\u7231\u9a7b\u6211\u5bb6",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/febccm-tltl",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6857497",
+  "title": "\u559c\u4e50\u7075\u7a0b",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/febccm-tljd",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6894508",
+  "title": "The Appraiser Coach Podcast",
+  "host": "kajabi.com",
+  "pop": "9",
+  "url": "https://app.kajabi.com/podcasts/2147743775/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6964734",
+  "title": "Book Shelter",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6232236/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7032198",
+  "title": "Dialogue Works",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/66ee295c5eb59bbcaeb51e6d",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7034049",
+  "title": "Pensieve - Benjamin Ross",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6317861/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7036268",
+  "title": "CR101 Radio - Podcast Network",
+  "host": "pod.co",
+  "pop": "9",
+  "url": "https://feed.pod.co/cr101-radio-network-1",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7040176",
+  "title": "CyberSecurity Summary",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6335570/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7042835",
+  "title": "Birkas Shiur",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6250696/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7052278",
+  "title": "Answers For Elders Radio Network",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/answers-for-elders/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7073193",
+  "title": "truthunedited",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6376549/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7104485",
+  "title": "WarEagle+ | Auburn Sports Network",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://feeds.libsyn.com/554012/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7121827",
+  "title": "Writers Talk",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6431961/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7144694",
+  "title": "Close Up Radio",
+  "host": "blubrry.com",
+  "pop": "9",
+  "url": "https://feeds.blubrry.com/feeds/3830099.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7311214",
+  "title": "M365.FM | Microsoft 365, Azure Cloud, Power Platform & AI",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6704921/episodes/feed",
+  "error": "ParseError: unclosed CDATA section: line 1523, column 2293"
+ },
+ {
+  "id": "7359773",
+  "title": "Ha Hack",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/hahack",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7519426",
+  "title": "Real Estate Investing for Cash Flow with Kevin Bupp",
+  "host": "flightcast.com",
+  "pop": "9",
+  "url": "https://feeds.flightcast.com/rnx4iti3zmap03hsghsys84v.xml",
+  "error": "ParseError: no element found: line 7718, column 6838868"
+ },
+ {
+  "id": "7596260",
+  "title": "Sermon Brainwave from Working Preacher",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/sermon-brainwave-from-working-preacher/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7604447",
+  "title": "Own Your Choices Own Your Life",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/own-your-choices-own/",
+  "error": "ParseError: unclosed CDATA section: line 2537, column 285692"
+ },
+ {
+  "id": "7616487",
+  "title": "Ensombl Advice Australia",
+  "host": "flightcast.com",
+  "pop": "9",
+  "url": "https://feeds.flightcast.com/v85ewgy1g6fn0o9hkcwdfbla.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7647034",
+  "title": "Mindset Reloaded - Brian Tracy Motivation Daily",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/VG7475094075",
+  "error": "ParseError: no element found: line 94418, column 1002"
+ },
+ {
+  "id": "7704035",
+  "title": "Crisis in Perception",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/10cfbe14c/podcast/rss",
+  "error": "ParseError: no element found: line 23652, column 1342"
+ },
+ {
+  "id": "7782864",
+  "title": "INSIGHT FOR LIVING: Biblical Wisdom For Everyday Living",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6926883/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8026346",
+  "title": "CrashCourse",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/crashcourse",
+  "error": "ParseError: unclosed CDATA section: line 20377, column 1980"
+ },
+ {
+  "id": "8027524",
+  "title": "Aswath Damodaran",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/aswath-damodaran",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8050146",
+  "title": "MIT OpenCourseWare",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/mit-opencourseware",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8055239",
+  "title": "Benjamin Cowen - Bitcoin & Crypto Market Analysis",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/benjamin-cowen",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8057538",
+  "title": "MIT OpenCourseWare: Free Courses from the institute",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/mit-opencourseware-free-courses-from-the-institute",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8072684",
+  "title": "Chris Norlund",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/chris-norlund",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8110342",
+  "title": "Achievers Motivational Therapy",
+  "host": "redcircle.com",
+  "pop": "9",
+  "url": "https://feeds.redcircle.com/21bbd222-1563-4823-8e75-eba980b7bc8b",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "176202",
+  "title": "English ESL",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://speakingenglish.podbean.com/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "446979",
+  "title": "The Tom Ferry Podcast Experience",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://tomferry.podbean.com/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "506406",
+  "title": "Rosie on the House",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://rosieonthehouse.podbean.com/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "548843",
+  "title": "Led By Truth Podcast",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/ledbytruth/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "923757",
+  "title": "Canada\u2019s Entrepreneur",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/canadasentrepreneur/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1150902",
+  "title": "Teachers Talk Radio",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/teacherstalkradio/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1307259",
+  "title": "Man Within Podcast",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/sathiyaf/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3432496",
+  "title": "Daf Yomi with Rabbi Phil Karesh",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/philkaresh/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5988609",
+  "title": "The Next Big Idea Daily",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/LI6195939129",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "556577",
+  "title": "Narrate Church",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/495604.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "47961",
+  "title": "SunCast",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/suncast/",
+  "error": "ParseError: unclosed CDATA section: line 99, column 136954"
+ },
+ {
+  "id": "407553",
+  "title": "Keeping It Real: Conversations with Jillian Michaels",
+  "host": "speakeasystudio.ai",
+  "pop": "9",
+  "url": "https://feeds.speakeasystudio.ai/feeds/YUYoUqHhqy4vqXTG/feed.xml?1785784371",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743237",
+  "title": "A Way with Words - language, linguistics, and callers from all over",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/awww",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "562220",
+  "title": "Holiness for the Working Day",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://fathersearby.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "620595",
+  "title": "DIY Money | Personal Finance, Budgeting, Debt, Savings, Investing",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/DVnmjB7M",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2665741",
+  "title": "Jewish Philosophy with Rabbi Dr. Dovid Gottlieb",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://rabbidrdovidgottliebjewishphilosophy.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "932320",
+  "title": "Abba Ministries Christian Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/491.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7091240",
+  "title": "Explaining History",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/55836c0e-56ef-4a51-a7cc-9055cd2a39c7",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "393318",
+  "title": "Irish Talkers",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/1d81520/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1260817",
+  "title": "THE MAG BITTER TRUTH PODCAST",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/14dd30ec/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1055657",
+  "title": "HVAC School - For Techs, By Techs",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://hvacschool.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "750207",
+  "title": "Raising Private Money with Jay Conner",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2025961.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1007086",
+  "title": "This Naked Mind Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/YAP6428289906",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6199128",
+  "title": "Charles Stanley Sermons",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/5725249/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "785053",
+  "title": "Ones Ready",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/680894.rss",
+  "error": "ParseError: unclosed CDATA section: line 15135, column 1444"
+ },
+ {
+  "id": "271432",
+  "title": "The Recalibration",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/853180.rss",
+  "items": 10,
+  "with_chapters": 9,
+  "sample_chapters": 13,
+  "sample_titles": [
+   "Is this pace something I chose, or is it choosing me?",
+   "Welcome and a quick refresh from Episodes 11 and 12",
+   "A Black Friday invitation",
+   "How do I know if I'm in a sprint I chose or a pattern?",
+   "Why do the goalposts keep moving?"
+  ],
+  "sample_episode": "EP13-S5 How Do I Know When to Push and When to Rest?"
+ },
+ {
+  "id": "77589",
+  "title": "217 Recovery",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/3284553/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6917225",
+  "title": "Urban Odyssey",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/f58b2568/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "8030224",
+  "title": "The Proper British History Podcast: Kings, Queens, Wars, Empire, Politics, Revolutions, Royalty and the Historical Great Britain",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/the-proper-british-history-podcast",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "737679",
+  "title": "Redeemer Presbyterian Church",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/3182.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "482544",
+  "title": "Speak English with Tiffani Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/136050.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5632169",
+  "title": "The L.A.M. Podcast",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://jihad.podbean.com/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1384425",
+  "title": "Don't Wait For Your Wake Up Call!",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/dont-wait-for-your-wake-up-call/",
+  "error": "ParseError: unclosed CDATA section: line 45, column 104451"
+ },
+ {
+  "id": "4549731",
+  "title": "Deep Marine Scenes",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/65b99b3138122d00175a4907",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6510761",
+  "title": "Marsh Chapel Sunday Services",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2221453.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1089501",
+  "title": "The Bible as Literature",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/the-bible-as-literature",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1089732",
+  "title": "The Grow From Your Heart Podcast - Hosted by Rasta Jeff of Irie Genetics",
+  "host": "iriegenetics.com",
+  "pop": "9",
+  "url": "https://www.iriegenetics.com/feed/podcast/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "201207",
+  "title": "WP-Tonic | WordPress | SaaS  | Bootstrap SaaS | Startups",
+  "host": "castos.com",
+  "pop": "9",
+  "url": "https://feeds.castos.com/3grxp",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1065482",
+  "title": "A VerySpatial Podcast | Discussions on Geography and Geospatial Technologies",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://rss.libsyn.com/shows/18582/destinations/13060.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "53422",
+  "title": "Live Inspired Podcast with John O'Leary",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://johnoleary.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "227674",
+  "title": "Plain English",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/plain-english/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "5686921",
+  "title": "The Niche Is You",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/the-niche-is-you/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6275734",
+  "title": "The You World Order Showcase Podcast",
+  "host": "substack.com",
+  "pop": "9",
+  "url": "https://api.substack.com/feed/podcast/1474719.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6943104",
+  "title": "Daily Neville Goddard",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6207272/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "252907",
+  "title": "Jesus House UK Podcast",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/jesushouseuk/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3902204",
+  "title": "Keep The Change",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/65cc11f58f6b18001654b39e",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "409100",
+  "title": "My Worst Investment Ever Podcast",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/myworstinvestmentever/",
+  "error": "ParseError: unclosed CDATA section: line 14, column 1212194"
+ },
+ {
+  "id": "3624619",
+  "title": "Follow Your Dream - Music And Much More!",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/u9PHxVpK",
+  "error": "ParseError: unclosed CDATA section: line 19664, column 5384"
+ },
+ {
+  "id": "499394",
+  "title": "The Diary Of A CEO with Steven Bartlett",
+  "host": "flightcast.com",
+  "pop": "9",
+  "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6415464",
+  "title": "Restart Hope",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2199831.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1334386",
+  "title": "Slam the Gavel",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1364944.rss",
+  "items": 10,
+  "with_chapters": 9,
+  "sample_chapters": 0,
+  "sample_titles": [],
+  "sample_episode": "Attorney Jay White Continues To Put Kids In Harms Way; With Amy Palacios"
+ },
+ {
+  "id": "3491593",
+  "title": "Ditch Decade Diets Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1719090.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "869389",
+  "title": "Almost 30",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/ADV1241235105",
+  "error": "ParseError: no element found: line 140119, column 79"
+ },
+ {
+  "id": "6335008",
+  "title": "Mishna Berura Shiur With The Dirshu Program",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/mishna-berura-shiur-with-the-dirshu-program",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "504825",
+  "title": "Cozy Womb",
+  "host": "redcircle.com",
+  "pop": "9",
+  "url": "https://feeds.redcircle.com/f30f0da2-a6cf-4642-8664-2aeb617984bd",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "357121",
+  "title": "Ajahn Amaro Podcast by Amaravati",
+  "host": "amaravati.org",
+  "pop": "9",
+  "url": "https://amaravati.org/speakers/ajahn-amaro/feed/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1264714",
+  "title": "edWebcasts",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1181414.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1024093",
+  "title": "The KAJ Masterclass LIVE",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/2b5e2024/podcast/rss",
+  "error": "ParseError: no element found: line 39146, column 221"
+ },
+ {
+  "id": "1310076",
+  "title": "Andy Wells",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1279346.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "561863",
+  "title": "Attention Talk Radio",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6403326/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3523122",
+  "title": "American Education FM",
+  "host": "podbean.com",
+  "pop": "9",
+  "url": "https://feed.podbean.com/seanb81/feed.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "828668",
+  "title": "Transformative Principal",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/transformative-principal",
+  "error": "ParseError: no element found: line 37977, column 123"
+ },
+ {
+  "id": "3073130",
+  "title": "Rav Leuchter Last Vaadim  \u05d4\u05e8\u05d1 \u05dc\u05d5\u05d9\u05db\u05d8\u05e8 \u05e9\u05d9\u05e2\u05d5\u05e8\u05d9\u05dd \u05d0\u05d7\u05e8\u05d5\u05e0\u05d9\u05dd",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/recent-vaadim-and-shiurim",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "47680",
+  "title": "Brown Ambition",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4b894cc7-34cc-4155-8d9e-b2aa01086686/09b4fe67-f731-4362-8519-b2aa010866a1/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "94625",
+  "title": "Stop Struggling Now - We help Improve your Personal and Business Wealth Mindset",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/619930.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1063193",
+  "title": "Around the House with Eric G\u00ae: Home Improvement Remodeling & DIY",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/around-the-house-with-e/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "924670",
+  "title": "This Sustainable Life",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/5a481aca95dfbf9d13d4dc6f",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7620995",
+  "title": "Pints With Aquinas",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/BVDWV3128780668",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "977971",
+  "title": "The Dr. Phil Podcast",
+  "host": "pdrl.fm",
+  "pop": "9",
+  "url": "https://rss.pdrl.fm/220f64/rss.art19.com/the-dr-phil-podcast",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1058231",
+  "title": "Under The Hood show",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://underthehoodshow.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "647573",
+  "title": "Financial Safari with Coach Pete",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/2bfe2d30-2756-4510-8b2d-adff010aaaac/2955905b-cce8-4d15-acd9-ae04010af643/f972e677-3fdf-4afc-807a-ae04010af656/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "963762",
+  "title": "The VIBE with Kelly Cardenas",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/1f43b60/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "172008",
+  "title": "Organize 365 Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://organize365.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1117566",
+  "title": "The Product Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/90361.rss",
+  "items": 10,
+  "with_chapters": 9,
+  "sample_chapters": 26,
+  "sample_titles": [
+   "Trailer",
+   "Intro: Carlos welcomes Wade Foster, CEO of Zapier",
+   "Welcome, and why Zapier keeps staying alive",
+   "Fully remote and profitable",
+   "The repositioning: baking AI into the core product"
+  ],
+  "sample_episode": "Zapier CEO on Rebuilding Products to Be Agent-First | Wade Foster"
+ },
+ {
+  "id": "3476428",
+  "title": "Astro Kisses with Annie Botticelli ~ The Astrology NOW Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1532428.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6946207",
+  "title": "Relax & sleep hypnosis daily (Jason Newland)",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6212769/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "623458",
+  "title": "The Financial Coconut Podcast",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/62ff408997021c0012935e59",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "219101",
+  "title": "Multidimensional with Christina The Channel",
+  "host": "redcircle.com",
+  "pop": "9",
+  "url": "https://feeds.redcircle.com/6deca9d6-b5be-40b9-bc2d-565c73b0bf78",
+  "error": "ParseError: no element found: line 17155, column 2030"
+ },
+ {
+  "id": "387025",
+  "title": "Springhouse Church Sermons",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/springhouse/",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 9,
+  "sample_titles": [
+   "Why Are You Here Today?",
+   "Advent Begins Hope\u2019s Story",
+   "When \u201cHope\u201d Feels Uncertain",
+   "Four Words for Hope",
+   "Hope First Broken, Then Promised"
+  ],
+  "sample_episode": "Let There Be Light: Hope"
+ },
+ {
+  "id": "411738",
+  "title": "ProjectME with Tiffany Carter \u2013 Entrepreneurship & Millionaire Mindset",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://projectme.libsyn.com/rss",
+  "error": "ParseError: no element found: line 27927, column 42"
+ },
+ {
+  "id": "1062735",
+  "title": "Zen Community of Oregon Dharma Talks",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/zen-community-of-oregon-dharma-talks",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7851784",
+  "title": "Dr. John Campbell",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/VG9554039150",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "232124",
+  "title": "The Intelligence Age",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1796418.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 7,
+  "sample_titles": [
+   "Introduction to Greg Duncum and his background",
+   "Greg's journey from jazz musician to CIO",
+   "The tech project with Google to create a Maori voice model",
+   "Technical insights into speech synthesis and language mapping",
+   "Community feedback and cultural significance of the Maori voice model"
+  ],
+  "sample_episode": "The AI Voice of New Zealand"
+ },
+ {
+  "id": "1393015",
+  "title": "A View from the Bunker",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/2764873/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7114031",
+  "title": "\u0410\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u0438\u0439 \u0441\u043e \u0421\u0442\u0430\u043d\u0438\u0441\u043b\u0430\u0432\u043e\u043c \u041a\u043e\u043d\u0434\u0440\u0430\u0448\u043e\u0432\u044b\u043c",
+  "host": "podster.fm",
+  "pop": "9",
+  "url": "https://podster.fm/rss.xml?pid=92715",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "487644",
+  "title": "The Confidence Chronicles",
+  "host": "flightcast.com",
+  "pop": "9",
+  "url": "https://feeds.flightcast.com/nhcsouogqgjo72w2iflqyso3.xml",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "494077",
+  "title": "Dear Venus",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://dearvenus.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "554583",
+  "title": "Into The Parabnormal",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6384880/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "542380",
+  "title": "Feel Good Podcast with Kimberly Snyder",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/feel-good-podcast-with-kimberly-snyder",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1153940",
+  "title": "Growers Daily",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://notillmarketgardenpodcast.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1063157",
+  "title": "Harvesting Happiness",
+  "host": "riverside.com",
+  "pop": "9",
+  "url": "https://api.riverside.com/hosting/3JH2LdGC.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6836608",
+  "title": "Personal Development Trailblazers Podcast",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/f306be38/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4460535",
+  "title": "Coaching In Session | Mastering Mindset and Personal Growth",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1882580.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "87078",
+  "title": "Talk to Prince Show - Solving World's Problems",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/3567848/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "535849",
+  "title": "Explain It to Me",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/theweeds",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4615140",
+  "title": "ON AIR WITH SANJAY SILWAL GUPTA",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/54c6466c/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "696977",
+  "title": "Magnetize Your Man with Brody & Antia",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1198922.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "793498",
+  "title": "BiggerPockets Money",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/biggerpockets-money",
+  "error": "ParseError: no element found: line 23874, column 76"
+ },
+ {
+  "id": "478841",
+  "title": "Powerhouse Women",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://powerhousewomen.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743353",
+  "title": "The Embodiment Coaching Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://embodimentpodcast.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "4858892",
+  "title": "Living The Next Chapter: Candid Conversations with Authors and Writers for Readers Searching for a New Read",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1927756.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "783241",
+  "title": "TheThinkingAtheist",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/3270347/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "761498",
+  "title": "Dog Training Q&A What Would Jeff Do?",
+  "host": "hubhopper.com",
+  "pop": "9",
+  "url": "https://feeds.hubhopper.com/9a41a77424c9df54f59653f2d92cc0e2.rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1025401",
+  "title": "The Cliff Ravenscraft Show",
+  "host": "kajabi.com",
+  "pop": "9",
+  "url": "https://app.kajabi.com/podcasts/2147496122/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "934163",
+  "title": "Skin Anarchy",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2427156.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 9,
+  "sample_titles": [
+   "Welcome And Why Sun Safety Matters",
+   "From Family Melanoma To Nonprofit",
+   "Classroom Tools That Make SPF Stick",
+   "Myths That Keep People Unprotected",
+   "Product Ideas That Boost Reapplication"
+  ],
+  "sample_episode": "Sun Protection Should Start in Childhood featuring Pasha Selig"
+ },
+ {
+  "id": "6469339",
+  "title": "K'hal Mevakshei Hashem #2",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/kmh2/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1163565",
+  "title": "Australian Finance Podcast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/RRKKR5925883975",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1057441",
+  "title": "TV Guidance Counselor",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://tvguidancecounselor.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "896321",
+  "title": "Really Riley",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/riley",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "357883",
+  "title": "Real Estate Rookie",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/BIGPOC2551091725",
+  "error": "ParseError: no element found: line 57100, column 140"
+ },
+ {
+  "id": "1055024",
+  "title": "Sensitivity Is Your Superpower Podcast",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/light-warrior-radio-with-dr-karen-kan",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1096593",
+  "title": "Business Brain \u2013 The Entrepreneurs\u2019 Podcast",
+  "host": "businessbrain.show",
+  "pop": "9",
+  "url": "https://businessbrain.show/feed/podcast/",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 6,
+  "sample_titles": [
+   "Business Brain \u2013 The Entrepreneurs\u2019 Podcast #809 for Casual FridAI, November 27th, 2026",
+   "David Dawson-Does vibe-coding make you software support department?",
+   "SPONSOR: NordLayer AI Scout helps organizations understand, govern, and protect AI usage by making AI activity visible across the entire workforce - web and desktop. https://nordlayer.com/ai-scout/businessbrain",
+   "SPONSOR: Shopify: Own your customer relationships. Own your revenue. Start with a free trial at Shopify.com/BusinessBrain.",
+   "Build Yourself a Dashboard with Systems"
+  ],
+  "sample_episode": "FridAI - Supporting What You Create"
+ },
+ {
+  "id": "921030",
+  "title": "Mere Mortals Conversations",
+  "host": "podhome.fm",
+  "pop": "9",
+  "url": "https://serve.podhome.fm/rss/c3e89eb0-73d9-597d-9188-9ba5285c28c4",
+  "items": 10,
+  "with_chapters": 5,
+  "sample_chapters": 10,
+  "sample_titles": [
+   "Intro",
+   "November goals review and hybrid training reset",
+   "Yoga teaching progress and monthly wins",
+   "BTC timing, training alone, and old workout memories",
+   "Moonbound launch, gear spending, and auction bargains"
+  ],
+  "sample_episode": "Monthly Goals | December 2026"
+ },
+ {
+  "id": "786362",
+  "title": "The Intrinsic Value Podcast - The Investor\u2019s Podcast Network",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/PPLLC9062165992",
+  "error": "ParseError: unclosed CDATA section: line 73564, column 2931"
+ },
+ {
+  "id": "6854281",
+  "title": "Liv Lighter with Gina",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/65fc46bb20f30d0016e6c7a7",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6751488",
+  "title": "Last Week in AI",
+  "host": "art19.com",
+  "pop": "9",
+  "url": "https://rss.art19.com/last-week-in-ai-podcast",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "64898",
+  "title": "Hacks and Hobbies with Junaid Ahmed",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/W87HT8Rz",
+  "error": "ParseError: unclosed token: line 102792, column 6"
+ },
+ {
+  "id": "319823",
+  "title": "Fit 2 Love Podcast with JJ Flizanes for Wellness, Confidence & Relationships",
+  "host": "captivate.fm",
+  "pop": "9",
+  "url": "https://feeds.captivate.fm/fit2love/",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "424825",
+  "title": "The Kara Goldin Show",
+  "host": "simplecast.com",
+  "pop": "9",
+  "url": "https://feeds.simplecast.com/wtQSfmGG",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1692007",
+  "title": "The Confidence Podcast: Mindset Coaching and Tips to Overcome Self-Limiting Beliefs, Self-Doubt, Perfectionism, Overthinking, Impostor Syndrome and Insecurity",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://fromtheinsideout.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "2854068",
+  "title": "Life Around \"The Fire\"",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/1747843.rss",
+  "items": 10,
+  "with_chapters": 10,
+  "sample_chapters": 6,
+  "sample_titles": [
+   "A Spiritual Shift And A Heads Up",
+   "Returning To 1 Samuel And David",
+   "Saul\u2019s Fear Built Kingdom Meets Goliath",
+   "When Family Can\u2019t See The Anointing",
+   "Rejecting Saul\u2019s Armor For Proven Faith"
+  ],
+  "sample_episode": "God Prepares You In Secret For Public Demonstrations Of His Power"
+ },
+ {
+  "id": "516742",
+  "title": "Meditation with Raphael",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/10412884c/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "1201298",
+  "title": "Tax Relief with Logan Allec, CPA",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/775577.rss",
+  "items": 10,
+  "with_chapters": 9,
+  "sample_chapters": 9,
+  "sample_titles": [
+   "IRS Notice LT24: Your payment plan is not finished",
+   "Why the IRS sends LT24",
+   "A real LT24 notice, line by line",
+   "Billing summary and payment deadlines",
+   "Levy protection and ignoring LT24"
+  ],
+  "sample_episode": "IRS Notice LT24: Your Payment Plan Is NOT Approved Yet"
+ },
+ {
+  "id": "6739106",
+  "title": "The Daily Vedantic",
+  "host": "anchor.fm",
+  "pop": "9",
+  "url": "https://anchor.fm/s/e579f08c/podcast/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7021718",
+  "title": "Australian Daily Tanya with R' Yossi Paltiel",
+  "host": "transistor.fm",
+  "pop": "9",
+  "url": "https://feeds.transistor.fm/australian-daily-tanya-with-r-yossi-paltiel",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743152",
+  "title": "The Fine Homebuilding Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://finehomebuilding-podcast.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "784862",
+  "title": "Narcissist Apocalypse: Patterns of Abuse",
+  "host": "pdrl.fm",
+  "pop": "9",
+  "url": "https://rss.pdrl.fm/6ca8c5/feeds.simplecast.com/QeCCJS__",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "563572",
+  "title": "Tests and the Rest: College Admissions Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://testsandtherest.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "45381",
+  "title": "Personality Hacker Podcast",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://personalityhacker.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "174226",
+  "title": "Joyful Courage for Parenting Teens",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/WFH1761316716",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "6666316",
+  "title": "Breslov Torah - R' Nasan Maimon",
+  "host": "jewishpodcasts.fm",
+  "pop": "9",
+  "url": "https://rss.jewishpodcasts.fm:443/rss/645",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "348278",
+  "title": "Serious Angler Bass Fishing Podcast",
+  "host": "buzzsprout.com",
+  "pop": "9",
+  "url": "https://rss.buzzsprout.com/2109808.rss",
+  "items": 10,
+  "with_chapters": 8,
+  "sample_chapters": 0,
+  "sample_titles": [],
+  "sample_episode": "Who Are the Best Bass Anglers Out West Right Now?"
+ },
+ {
+  "id": "440515",
+  "title": "HerMoney with Jean Chatzky",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/HER1179591041",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "994601",
+  "title": "Author U Your Guide to Book Publishing",
+  "host": "toginet.com",
+  "pop": "9",
+  "url": "https://toginet.com/rss/itunes/authoruyourguidetobookpublishing",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "839512",
+  "title": "Alcohol-Free Lifestyle",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://alcohol-freelifestyle.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "3606303",
+  "title": "The Greatness Machine",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/YAP1220320475",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "439113",
+  "title": "The Unapologetic Man Podcast: How to Meet, Attract, and Date More Women",
+  "host": "libsyn.com",
+  "pop": "9",
+  "url": "https://unapologeticmanpodcast.libsyn.com/rss",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "522614",
+  "title": "SpyCast",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/spycast",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "743212",
+  "title": "The Melissa Ambrosini Show",
+  "host": "acast.com",
+  "pop": "9",
+  "url": "https://feeds.acast.com/public/shows/06b81cea-50f9-4510-80bc-38d1ea2a27f0",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "745272",
+  "title": "The Side Hustle Show",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/YAP9195874886",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "7387381",
+  "title": "Rain Sounds - Timeless Radio",
+  "host": "spreaker.com",
+  "pop": "9",
+  "url": "https://www.spreaker.com/show/6664756/episodes/feed",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "513819",
+  "title": "Trending In Ed with Mike Palmer",
+  "host": "megaphone.fm",
+  "pop": "9",
+  "url": "https://feeds.megaphone.fm/KAP3710732955",
+  "items": 10,
+  "with_chapters": 0
+ },
+ {
+  "id": "960132",
+  "title": "How I Work",
+  "host": "omnycontent.com",
+  "pop": "9",
+  "url": "https://www.omnycontent.com/d/playlist/fa326977-3de5-4283-9b8b-af3500c58607/190bd54e-82e6-43fb-8f6a-af46001792de/71f0c47d-eac4-4e42-b713-af46001792ec/podcast.rss",
+  "items": 10,
+  "with_chapters": 0
+ }
+]

@@ -34,6 +34,11 @@ Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`
   overrides `Segmenter._ask` with a function of (prompt, schema); `_ask` itself is
   tested against a fake `mellea.start_session`. Whisper and ffmpeg are monkeypatched,
   except one test that cuts a generated clip with the real ffmpeg (skipped without it).
+- `eval/`: chapter benchmarks, everything but the media: reference chapters, Whisper
+  transcripts (`.json.gz`), `run.py` (segmentation from transcripts, any `--llm`),
+  `score.py`, and saved runs with a `run.json` manifest (options, Ollama digest, git
+  commit). Sets: `youtube` (49 lectures), `podcast` (Podcasting 2.0 chat show),
+  `talking-real-money`, `intelligence-age`. See `eval/README.md`. Not packaged.
 
 Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcript.json`
 (cache keyed on `CACHE_FORMAT` + media path + mtime + whisper model + language). Bump
@@ -82,8 +87,8 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   YouTube chapters (fetched as metadata with `yt-dlp --skip-download`; 20 of them look
   auto-generated because the description has no timestamps). The score is the share of
   chapter starts matched within ±30s. YouTube's own timestamps are often 10–20s off the
-  spoken transition, so ±15s is too strict. The fetched data and the scoring script live
-  only in the session scratchpad and can be re-fetched.
+  spoken transition, so ±15s is too strict. The data, transcripts, runner and scorer are
+  in `eval/`; a change to chapter finding should be scored there before and after.
 - **Split check for long chapters (auto mode, `--split-seconds`, default 300).** The
   coarse pass's main error is merging neighbouring topics. For each chapter over the
   threshold, the model first answers "one topic or two?" and gives a title for each.

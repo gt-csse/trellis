@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Introduction and Overview of AI in the Intelligence Age",
+    "start": 5.2,
+    "end": 93.79
+  },
+  {
+    "title": "Co-Work and Microsoft AI Tools (Co-Pilot, Co-Work, Skills)",
+    "start": 93.79,
+    "end": 286.15
+  },
+  {
+    "title": "Technical and Provider Considerations (Anthropic, OpenAI, Azure, AWS)",
+    "start": 286.15,
+    "end": 298.33
+  },
+  {
+    "title": "Model Selection and Task-Based Use (Maya, OpenAI Codex, Chinese Models)",
+    "start": 298.33,
+    "end": 530.2
+  },
+  {
+    "title": "Markdown as a Portable, Transparent Skill and IP Format",
+    "start": 530.2,
+    "end": 644.28
+  },
+  {
+    "title": "Cross-Platform Data Portability and Cleanup Using AI (Outlook, GitHub, Obsidian)",
+    "start": 644.28,
+    "end": 835.01
+  },
+  {
+    "title": "Tool Preferences and Integration Experiences",
+    "start": 835.01,
+    "end": 973.61
+  },
+  {
+    "title": "Vendor Lock-In and Cross-Platform Data Portability",
+    "start": 973.61,
+    "end": 1123.69
+  },
+  {
+    "title": "Vendor Lock-In and Emerging Ecosystems",
+    "start": 1123.69,
+    "end": 1301.6799999999998
+  },
+  {
+    "title": "Local AI and On-Premise Deployment",
+    "start": 1301.6799999999998,
+    "end": 1489.78
+  },
+  {
+    "title": "Apple Ecosystem and AI Limitations",
+    "start": 1489.78,
+    "end": 1575.05
+  },
+  {
+    "title": "Why Apple\u2019s AI (Apple Intelligence) Struggles Compared to Other Platforms",
+    "start": 1575.05,
+    "end": 1823.54
+  },
+  {
+    "title": "Apple Intelligence and Voice Accessibility",
+    "start": 1823.54,
+    "end": 2068.08
+  },
+  {
+    "title": "Home Assistant Integration and AI Automation",
+    "start": 2068.08,
+    "end": 2219.26
+  },
+  {
+    "title": "Real-World Automation and Edge Cases",
+    "start": 2219.26,
+    "end": 2292.69
+  },
+  {
+    "title": "Network and Device Troubleshooting",
+    "start": 2292.69,
+    "end": 2378.3599999999997
+  },
+  {
+    "title": "AI and API Subscriptions Overview",
+    "start": 2378.3599999999997,
+    "end": 2665.48
+  },
+  {
+    "title": "Exploration of Microsoft's routing tool and its potential as a large-scale solution",
+    "start": 2665.48,
+    "end": 2805.45
+  }
+]

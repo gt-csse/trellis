@@ -1,0 +1,121 @@
+{
+  "version": "1.2.0",
+  "title": "Podcasting 2.0 — Episode 275: Off The Rails",
+  "podcastName": "Podcasting 2.0",
+  "author": "Adam Curry & Dave Jones",
+  "fileName": "PC20-275-2026-10-16-Final.mp3",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Welcome to the Board Meeting — Off the Rails"
+    },
+    {
+      "startTime": 44.1,
+      "title": "\"Why You Roughing?\" and AI Agent Scope Creep"
+    },
+    {
+      "startTime": 186.2,
+      "title": "Debriefing Adam's Podnews Weekly Review Interview"
+    },
+    {
+      "startTime": 418.1,
+      "title": "\"Normal People Won't Do This\" — The Robot's Podcast Suggestions"
+    },
+    {
+      "startTime": 708.7,
+      "title": "Mental Separation: Why Dave Wants a Podcast App"
+    },
+    {
+      "startTime": 891.7,
+      "title": "Podcast Apps as a Layer on Top of the Agent"
+    },
+    {
+      "startTime": 1032.9,
+      "title": "Better Offline and the Poarch Creek Ads"
+    },
+    {
+      "startTime": 1454.3,
+      "title": "Adam: A Future Without Apps"
+    },
+    {
+      "startTime": 1546.7,
+      "title": "Connectors: Wire Your App to the User's Robot"
+    },
+    {
+      "startTime": 1829.0,
+      "title": "Getting Apps Paid: Donations Routed Back Through the Robot"
+    },
+    {
+      "startTime": 1911.2,
+      "title": "Dave's Sadness for the App Developers"
+    },
+    {
+      "startTime": 2066.9,
+      "title": "Dave's 2014 Cloud Career Crisis"
+    },
+    {
+      "startTime": 2493.2,
+      "title": "Agentic Features Inside Apps — Daniel J. Lewis's Chapters API"
+    },
+    {
+      "startTime": 2633.6,
+      "title": "How Robots Connect: ChatGPT, Gmail and Sonos"
+    },
+    {
+      "startTime": 3349.0,
+      "title": "\"I'm Done With the Boardroom\""
+    },
+    {
+      "startTime": 3440.6,
+      "title": "Indie App Usage Is Falling — Time to Grab Land"
+    },
+    {
+      "startTime": 3727.0,
+      "title": "Tags, Ask Engine Optimization and Native ActivityPub Types"
+    },
+    {
+      "startTime": 3966.9,
+      "title": "Newsletters Delivered Through the Podcast App"
+    },
+    {
+      "startTime": 4153.6,
+      "title": "Transcripts Went On-Device — What Indie Apps Can Do Now"
+    },
+    {
+      "startTime": 4292.4,
+      "title": "Dave's LND Migration and the Mic Gremlin — \"We're Off the Rails!\""
+    },
+    {
+      "startTime": 4529.9,
+      "title": "Pod Roll Pick: The Dick and Paul Show"
+    },
+    {
+      "startTime": 4577.2,
+      "title": "Are We Doing Enough? Podping Side Topics and Spam Feeds"
+    },
+    {
+      "startTime": 4860.9,
+      "title": "Adam's Last No Agenda on the 29th, and Godcaster Customers"
+    },
+    {
+      "startTime": 5001.3,
+      "title": "Liquid Studios and Inception Point"
+    },
+    {
+      "startTime": 5099.1,
+      "title": "Boosts and PayPal"
+    },
+    {
+      "startTime": 5288.4,
+      "title": "Server Costs and the $200 Fediverse Instance"
+    },
+    {
+      "startTime": 5478.4,
+      "title": "Podfriend V3 on TestFlight and More Boosts"
+    },
+    {
+      "startTime": 5903.9,
+      "title": "Close — The Index Runs by Your Grace"
+    }
+  ]
+}

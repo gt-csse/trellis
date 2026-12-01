@@ -1,0 +1,8 @@
+{
+  "set": "youtube",
+  "run": "2026-11-25-words",
+  "note": "Recovered from the clips.json trellis left next to each video after the 2026-11-25 CLI batch (trellis <video> --dry-run, auto mode). It predates eval/run.py, so there are no per-item timings. Code: 78c8279 plus the then-uncommitted word-timestamp, 2-block-lookback and --cut changes (committed as f9dfcc0, before its zero-gap pause fix). Transcripts: the same ones as youtube/transcripts/.",
+  "options": {"llm": null, "block_seconds": 20.0, "window_seconds": 600.0, "split_seconds": 300.0, "min_seconds": 30.0},
+  "llm": {"name": "granite4.2:3b"},
+  "git": {"commit": "78c8279", "dirty": true}
+}
