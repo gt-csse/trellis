@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Prompt Framework Overview (T-C-R-E-I)",
+    "start": 0.91,
+    "end": 78.88
+  },
+  {
+    "title": "Detailed Prompt Components (Task, Context, References)",
+    "start": 78.88,
+    "end": 142.82
+  },
+  {
+    "title": "Prompt Evaluation and Iteration",
+    "start": 142.82,
+    "end": 281.47
+  },
+  {
+    "title": "Human-in-the-Loop and Responsible Use",
+    "start": 281.47,
+    "end": 354.09000000000003
+  },
+  {
+    "title": "Practical Project Charter Example",
+    "start": 354.09000000000003,
+    "end": 451.43
+  },
+  {
+    "title": "Using GenAI (like Gemini) to create a project charter",
+    "start": 451.43,
+    "end": 731.28
+  },
+  {
+    "title": "Identifying and managing project risks with GenAI",
+    "start": 731.28,
+    "end": 828.315
+  },
+  {
+    "title": "Using Gemini to identify project risks",
+    "start": 828.315,
+    "end": 946.14
+  },
+  {
+    "title": "Using Gemini for project communication and stakeholder management",
+    "start": 946.14,
+    "end": 1109.25
+  },
+  {
+    "title": "Using Gemini for meeting summaries and action items",
+    "start": 1109.25,
+    "end": 1259.34
+  },
+  {
+    "title": "Using Gemini for sprint retrospectives",
+    "start": 1259.34,
+    "end": 1387.15
+  },
+  {
+    "title": "Using Gen AI for project work",
+    "start": 1387.15,
+    "end": 1663.38
+  }
+]

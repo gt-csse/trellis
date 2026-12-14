@@ -1,0 +1,187 @@
+[
+  {
+    "title": "Podcast Index Search Issue - No Agenda Disappearance",
+    "start": 0.4,
+    "end": 77.99
+  },
+  {
+    "title": "Root Cause Analysis: Podcast Identity Layer Schema Change",
+    "start": 77.99,
+    "end": 289.92999999999995
+  },
+  {
+    "title": "Search Ranking Behavior & Pod.link Positioning",
+    "start": 289.92999999999995,
+    "end": 430.1
+  },
+  {
+    "title": "Pod.link Top 10 Limit & Humorous Descriptions",
+    "start": 430.1,
+    "end": 688.51
+  },
+  {
+    "title": "Aggregator Backlog & Rabbit Hole Discussion",
+    "start": 688.51,
+    "end": 766.36
+  },
+  {
+    "title": "Debugging the 5-minute hang during feed polling cycles",
+    "start": 766.36,
+    "end": 910.24
+  },
+  {
+    "title": "SQL query issues and need for visual syntax assistance",
+    "start": 910.24,
+    "end": 1028.97
+  },
+  {
+    "title": "Aggregator design: slice-based feed assignment with priority logic",
+    "start": 1028.97,
+    "end": 1200.96
+  },
+  {
+    "title": "Missing priority ordering for 'last check' column (no index)",
+    "start": 1200.96,
+    "end": 1301.15
+  },
+  {
+    "title": "Fix implementation and performance improvement (65% DB load reduction)",
+    "start": 1301.15,
+    "end": 1514.31
+  },
+  {
+    "title": "Troubleshooting and Refactoring Queries",
+    "start": 1514.31,
+    "end": 1602.23
+  },
+  {
+    "title": "Wine Business Trends and Personal Anecdote",
+    "start": 1602.23,
+    "end": 1880.77
+  },
+  {
+    "title": "Publisher vs. Network Feeds (Podcast Feeds Discussion)",
+    "start": 1880.77,
+    "end": 2100.9
+  },
+  {
+    "title": "Defining the Network/Collective/Co-op Model",
+    "start": 2100.9,
+    "end": 2269.07
+  },
+  {
+    "title": "Recording Issue & Podcast Hosting Evolution",
+    "start": 2269.07,
+    "end": 2318.15
+  },
+  {
+    "title": "Creator Portal Concept & Newsletter Importance",
+    "start": 2318.15,
+    "end": 2484.35
+  },
+  {
+    "title": "Substack Critique & Value-for-Value Model",
+    "start": 2484.35,
+    "end": 2608.89
+  },
+  {
+    "title": "Creator Network Challenges & UI/UX Concerns",
+    "start": 2608.89,
+    "end": 2789.71
+  },
+  {
+    "title": "Podcast hosting evolution: horizontal vs vertical",
+    "start": 2789.71,
+    "end": 2891.64
+  },
+  {
+    "title": "Confusion around podcast features and UI",
+    "start": 2891.64,
+    "end": 3017.95
+  },
+  {
+    "title": "Video integration challenges with Apple/Spotify/YouTube",
+    "start": 3017.95,
+    "end": 3030.05
+  },
+  {
+    "title": "HLS streaming strategy",
+    "start": 3030.05,
+    "end": 3162.33
+  },
+  {
+    "title": "User agent spoofing",
+    "start": 3162.33,
+    "end": 3419.85
+  },
+  {
+    "title": "Getting Mega-Corps to Act (Pain Point & Realism)",
+    "start": 3419.85,
+    "end": 3676.82
+  },
+  {
+    "title": "User Agent / HTTP Signing Proposal",
+    "start": 3676.82,
+    "end": 3780.1800000000003
+  },
+  {
+    "title": "Impersonation Problem & Escrow Solution",
+    "start": 3780.1800000000003,
+    "end": 4078.6
+  },
+  {
+    "title": "UK Investment Scheme (EIS) and Money Hold",
+    "start": 4078.6,
+    "end": 4288.24
+  },
+  {
+    "title": "Podcasting Tech Challenges & Refactoring",
+    "start": 4288.24,
+    "end": 4526.18
+  },
+  {
+    "title": "Podcast App Classification & Google Store Issues",
+    "start": 4526.18,
+    "end": 4678.14
+  },
+  {
+    "title": "Premium content, micro payments, and AI bubble concerns",
+    "start": 4678.14,
+    "end": 4775.74
+  },
+  {
+    "title": "AI debt markets competing with Treasury markets",
+    "start": 4775.74,
+    "end": 4820.38
+  },
+  {
+    "title": "Debt as stablecoin gambit, CIA extraction story, gratitude to Sam",
+    "start": 4820.38,
+    "end": 4915.98
+  },
+  {
+    "title": "Podcast support, donations, lightning invoice",
+    "start": 4915.98,
+    "end": 4938.74
+  },
+  {
+    "title": "Community mentions, park run, anonymous boosts",
+    "start": 4938.74,
+    "end": 5092.14
+  },
+  {
+    "title": "Boostsmebitch.com, TARD box, marketing concerns",
+    "start": 5092.14,
+    "end": 5149.2
+  },
+  {
+    "title": "Wallet switch/splitting, comixer blogger support",
+    "start": 5149.2,
+    "end": 5329.54
+  },
+  {
+    "title": "Solving the Problem / Life is a Mess",
+    "start": 5329.54,
+    "end": 5500.77
+  }
+]

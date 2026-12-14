@@ -116,3 +116,7 @@ a local MP3 of the same byte size is the file the chapters were timed against.
 | `podcast/runs/2026-11-30-granite4.2-3b` | 32% / 40% / 35% | default options; ~15 min for 10 episodes |
 | `talking-real-money/runs/2026-11-30-granite4.2-3b` | 53% / 48% / 51% | default options |
 | `intelligence-age/runs/2026-11-30-granite4.2-3b` | 30% / 39% / 34% | default options |
+| `youtube/runs/2026-12-14-granite4.2-8b` | 63% / 37% / 46% | `--llm granite4.2:8b`; 469 chapters vs 288 for 3B; ~39 min |
+| `podcast/runs/2026-12-14-granite4.2-8b` | 42% / 38% / 40% | `--llm granite4.2:8b`; ~29 min |
+| `talking-real-money/runs/2026-12-14-granite4.2-8b` | 64% / 41% / 50% | `--llm granite4.2:8b`; ~10 min |
+| `intelligence-age/runs/2026-12-14-granite4.2-8b` | 48% / 39% / 43% | `--llm granite4.2:8b`; ~12 min |

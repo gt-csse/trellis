@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Scrum Basics and Origin",
+    "start": 0.0,
+    "end": 142.8
+  },
+  {
+    "title": "Scrum Roles and Characteristics",
+    "start": 142.8,
+    "end": 225.81
+  },
+  {
+    "title": "Scrum Applicability and Non-Software Use",
+    "start": 225.81,
+    "end": 284.78
+  },
+  {
+    "title": "Introduction to Kanban",
+    "start": 284.78,
+    "end": 291.27
+  },
+  {
+    "title": "Kanban Principles and Limits",
+    "start": 291.27,
+    "end": 332.6
+  },
+  {
+    "title": "Introduction to XP",
+    "start": 332.6,
+    "end": 422.39
+  },
+  {
+    "title": "XP Practices (Design, Coding, Testing, Listening)",
+    "start": 422.39,
+    "end": 610.11
+  },
+  {
+    "title": "XP Additional Practices (Pair Programming, CI/CF, Avoid Big Design Up Front, Write Tests Not Requirements)",
+    "start": 610.11,
+    "end": 787.06
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "items": {
+    "2026-09-29": {
+      "started": "2026-12-14T21:02:46+00:00",
+      "chapters": 18,
+      "seconds": 75.8
+    },
+    "2026-10-06": {
+      "started": "2026-12-14T21:04:02+00:00",
+      "chapters": 17,
+      "seconds": 55.6
+    },
+    "2026-10-13": {
+      "started": "2026-12-14T21:04:58+00:00",
+      "chapters": 25,
+      "seconds": 65.5
+    },
+    "2026-10-20": {
+      "started": "2026-12-14T21:06:03+00:00",
+      "chapters": 25,
+      "seconds": 105.0
+    },
+    "2026-10-27": {
+      "started": "2026-12-14T21:07:48+00:00",
+      "chapters": 18,
+      "seconds": 55.9
+    },
+    "2026-11-03": {
+      "started": "2026-12-14T21:08:44+00:00",
+      "chapters": 15,
+      "seconds": 49.5
+    },
+    "2026-11-10": {
+      "started": "2026-12-14T21:09:34+00:00",
+      "chapters": 16,
+      "seconds": 78.8
+    },
+    "2026-11-17": {
+      "started": "2026-12-14T21:10:53+00:00",
+      "chapters": 20,
+      "seconds": 77.7
+    },
+    "2026-11-24": {
+      "started": "2026-12-14T21:12:10+00:00",
+      "chapters": 17,
+      "seconds": 80.4
+    },
+    "2026-12-01": {
+      "started": "2026-12-14T21:13:31+00:00",
+      "chapters": 18,
+      "seconds": 55.1
+    }
+  },
+  "set": "intelligence-age",
+  "run": "2026-12-14-granite4.2-8b",
+  "options": {
+    "llm": "granite4.2:8b",
+    "block_seconds": 20.0,
+    "window_seconds": 600.0,
+    "split_seconds": 300.0,
+    "min_seconds": 30.0
+  },
+  "llm": {
+    "name": "granite4.2:8b",
+    "ollama_version": "0.40.16",
+    "digest": "f586c02fdecdf151b656207c339aa003997345774a41768bac1fd6d2fb85913b",
+    "details": {
+      "parent_model": "/Users/runner/.ollama/models/blobs/sha256-16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "8.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "git": {
+    "commit": "9100002224144229ba786d43df1ccb3aa5d863e2",
+    "branch": "main",
+    "dirty": false
+  },
+  "versions": {
+    "trellis": "0.1.0",
+    "mellea": "0.9.0",
+    "pydantic": "2.14.4"
+  },
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "finished": "2026-12-14T21:14:26+00:00"
+}

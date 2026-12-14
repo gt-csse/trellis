@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Project Foundations Overview",
+    "start": 4.88,
+    "end": 48.010000000000005
+  },
+  {
+    "title": "Introduction to Agile",
+    "start": 48.010000000000005,
+    "end": 166.14999999999998
+  },
+  {
+    "title": "Agile vs Waterfall Comparison",
+    "start": 166.14999999999998,
+    "end": 275.13
+  },
+  {
+    "title": "Agile History and Broader Application",
+    "start": 275.13,
+    "end": 377.53999999999996
+  },
+  {
+    "title": "Agile Principles and Waste Reduction",
+    "start": 377.53999999999996,
+    "end": 481.47
+  },
+  {
+    "title": "Detailed Waterfall vs Agile Comparison",
+    "start": 481.47,
+    "end": 594.06
+  },
+  {
+    "title": "Iterative Delivery and Release Cadence",
+    "start": 594.06,
+    "end": 724.46
+  },
+  {
+    "title": "Agile Manifesto introduction",
+    "start": 724.46,
+    "end": 780.66
+  },
+  {
+    "title": "Detailed explanation of the four values",
+    "start": 780.66,
+    "end": 948.52
+  },
+  {
+    "title": "Four Agile values summary",
+    "start": 948.52,
+    "end": 1111.1799999999998
+  },
+  {
+    "title": "Agile principles themes",
+    "start": 1111.1799999999998,
+    "end": 1161.8600000000001
+  },
+  {
+    "title": "Value delivery theme examples",
+    "start": 1161.8600000000001,
+    "end": 1359.5
+  },
+  {
+    "title": "Team Dynamics and Culture",
+    "start": 1359.5,
+    "end": 1537.38
+  },
+  {
+    "title": "VUCA and its components (volatility, uncertainty, complexity, ambiguity)",
+    "start": 1537.38,
+    "end": 1988.3400000000001
+  },
+  {
+    "title": "Scrum basics (definition, origin from rugby, core practices like backlog, daily standup)",
+    "start": 1988.3400000000001,
+    "end": 2080.68
+  },
+  {
+    "title": "Scrum Details and Suitability",
+    "start": 2080.68,
+    "end": 2199.8
+  },
+  {
+    "title": "Comparison with Other Agile Methods",
+    "start": 2199.8,
+    "end": 2286.59
+  },
+  {
+    "title": "Kanban Overview",
+    "start": 2286.59,
+    "end": 2388.75
+  },
+  {
+    "title": "XP Overview",
+    "start": 2388.75,
+    "end": 2595.04
+  },
+  {
+    "title": "Lean Methodology",
+    "start": 2595.04,
+    "end": 2764.67
+  },
+  {
+    "title": "Lean and Agile Relationship Overview",
+    "start": 2764.67,
+    "end": 2965.5699999999997
+  },
+  {
+    "title": "Blending Agile and Waterfall",
+    "start": 2965.5699999999997,
+    "end": 3034.23
+  },
+  {
+    "title": "Application to Office Green / Project Start-up",
+    "start": 3034.23,
+    "end": 3136.93
+  }
+]

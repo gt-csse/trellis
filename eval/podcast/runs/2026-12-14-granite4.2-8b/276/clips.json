@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Audio Setup Issue",
+    "start": 0.94,
+    "end": 113.74000000000001
+  },
+  {
+    "title": "CIS Administrators & Server Management",
+    "start": 113.74000000000001,
+    "end": 252.97
+  },
+  {
+    "title": "PHP Security Vulnerability & Responsible Disclosure",
+    "start": 252.97,
+    "end": 727.19
+  },
+  {
+    "title": "Patching Philosophy and Historical Upgrade Challenges",
+    "start": 727.19,
+    "end": 853.89
+  },
+  {
+    "title": "Mitigation-First Approach for Vulnerabilities",
+    "start": 853.89,
+    "end": 975.47
+  },
+  {
+    "title": "Impact of AI Agent Stuff on Patching Strategy",
+    "start": 975.47,
+    "end": 1022.38
+  },
+  {
+    "title": "Server Off-Switching in Response to Exploit Attempts",
+    "start": 1022.38,
+    "end": 1164.52
+  },
+  {
+    "title": "Practical Server Upgrade Execution (with troubleshooting)",
+    "start": 1164.52,
+    "end": 1333.11
+  },
+  {
+    "title": "Side Work While Handling Day Job and Complex Configuration Decision",
+    "start": 1333.11,
+    "end": 1483.93
+  },
+  {
+    "title": "Profiling and Discovery of Complex Configuration",
+    "start": 1483.93,
+    "end": 1621.54
+  },
+  {
+    "title": "Migration Experience and Lessons Learned",
+    "start": 1621.54,
+    "end": 1874.9
+  },
+  {
+    "title": "Security Challenges with Old Ubuntu and PHP",
+    "start": 1874.9,
+    "end": 2125.67
+  },
+  {
+    "title": "Vibe coded podcast app development with Muse robot bridge",
+    "start": 2125.67,
+    "end": 2254.19
+  },
+  {
+    "title": "App functionality and podcast discovery examples",
+    "start": 2254.19,
+    "end": 2372.99
+  },
+  {
+    "title": "Discussion of video as podcast funnel and clip economy",
+    "start": 2372.99,
+    "end": 2566.97
+  },
+  {
+    "title": "Future of podcasting with personalized apps (Adam Curry discussion)",
+    "start": 2566.97,
+    "end": 2672.97
+  },
+  {
+    "title": "Consumer friction and normative user experience",
+    "start": 2672.97,
+    "end": 2832.09
+  },
+  {
+    "title": "Impact on Everyday Users (Jean's Mom Analogy)",
+    "start": 2832.09,
+    "end": 2971.33
+  },
+  {
+    "title": "Podcasting Ecosystem Shift & RSS Importance",
+    "start": 2971.33,
+    "end": 3180.59
+  },
+  {
+    "title": "Ad Stripping Project (Technical Details)",
+    "start": 3180.59,
+    "end": 3341.66
+  },
+  {
+    "title": "Friction Points and User Experience Risks",
+    "start": 3341.66,
+    "end": 3542.3
+  },
+  {
+    "title": "Technical Struggles with Basic RSS Functionality",
+    "start": 3542.3,
+    "end": 3662.65
+  },
+  {
+    "title": "Model Behavior Instability (Temporary Stupidness)",
+    "start": 3662.65,
+    "end": 3794.91
+  },
+  {
+    "title": "Integration with Gemini & App Ecosystem Concerns",
+    "start": 3794.91,
+    "end": 3833.27
+  },
+  {
+    "title": "Friction in Interfaces & Consumer Behavior",
+    "start": 3833.27,
+    "end": 3927.56
+  },
+  {
+    "title": "Advertising Industry Attitudes & Independent Podcast Apps",
+    "start": 3927.56,
+    "end": 4876.15
+  },
+  {
+    "title": "Split Kit upgrades and OSC/NDI explanation",
+    "start": 4876.15,
+    "end": 5090.5
+  },
+  {
+    "title": "Social media follow recommendation and podcast index mention",
+    "start": 5090.5,
+    "end": 5198.4
+  },
+  {
+    "title": "Sleep schedule discussion",
+    "start": 5198.4,
+    "end": 5280.02
+  },
+  {
+    "title": "Volunteer work and closing remarks",
+    "start": 5280.02,
+    "end": 5334.43
+  }
+]
