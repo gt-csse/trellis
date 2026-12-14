@@ -23,8 +23,10 @@ Needs `ffmpeg` and `ffprobe` on PATH (the CLI checks for both) and a local Ollam
 - `src/trellis/pipeline.py`: library entry points: `load_transcript` (with cache),
   `find_clips` (segmentation + pause snapping), `run` (whole pipeline). No printing or
   `sys.exit`; progress goes to the `trellis` logger.
-- `src/trellis/cli.py`: argparse `main` (also `python -m trellis`); sets up logging,
-  prints the clip list, then cuts
+- `src/trellis/cli.py`: Typer app with one command; `main(argv)` runs it (also
+  `python -m trellis`), returning normally on success and `--help`, raising
+  `SystemExit` (code 2 for usage errors) otherwise. Sets up logging, prints the clip
+  list, then cuts
 - `src/trellis/transcribe.py`: ffmpeg audio decode → faster-whisper → `Segment`s → `Block`s.
   `Segment` (and `Word`) are our own dataclasses mirroring faster-whisper's, keeping all
   of its metadata (`avg_logprob`, `no_speech_prob`, `tokens`, …) without leaking its types.
@@ -296,6 +298,11 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   four sets. ±30s F1: youtube 48%, podcast 35%, talking-real-money 51%,
   intelligence-age 34%. `eval/discovery/` records how the educational podcasts were
   found in the Podcast Index catalog.
+- 2026-12-14: CLI moved from argparse to Typer, by request. Same flags and defaults;
+  `--cut` and `--topic-method` choices come from `CUT_MODES` / `TOPIC_METHODS` as
+  `Literal` types; switches are single flags (no `--no-…` forms). Differences: Typer's
+  help and error format, and `main()` returns instead of exiting 0 after `--help`.
+  Adds typer (plus rich, shellingham) as dependencies.
 
 ## Known limitations / next steps
 

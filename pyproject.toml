@@ -12,6 +12,7 @@ dependencies = [
     "mellea>=0.9.0",
     "numpy>=2.5.5",
     "pydantic>=2.14.4",
+    "typer>=0.29.3",
 ]
 
 [project.scripts]
