@@ -15,7 +15,7 @@ uv run pytest                              # unit tests + coverage (add --cov-re
 uv run ruff check . && uv run ruff format .  # lint + format (line length 120)
 ```
 
-Needs `ffmpeg` on PATH and a local Ollama server. Python 3.14, managed with `uv`.
+Needs `ffmpeg` and `ffprobe` on PATH (the CLI checks for both) and a local Ollama server. Python 3.14, managed with `uv`.
 
 ## Layout
 
@@ -48,7 +48,7 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
 
 - **Small owned codebase over a clipping package.** ClipsAI is effectively unmaintained
   and pins a fragile WhisperX/pyannote/torch stack; FunClip drags in FunASR/ModelScope.
-  The goal is to depend only on well-maintained pieces and own ~300 readable lines.
+  The goal is to depend only on well-maintained pieces and own a small, readable codebase (about 1,000 lines in `src/trellis/` as of 2026-12).
 - **mellea + its default Granite model (`granite4.2:3b` via Ollama)**, not a vendor
   LLM SDK. Picked by the user to stay vendor-neutral and local. Mellea auto-pulls the
   model. Swap models with `--llm <ollama tag>`.
@@ -64,8 +64,9 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   plus a fragment), and it drops span's false positive on a passing "ethical trade"
   mention. Costs: ~24s vs ~9s on that video (more output tokens); bridging pulled a
   procurement recap (blocks 134–136) into "budget"; ethics starts ~40s late because the
-  intro line sits two blocks before the first labeled block and refinement only looks
-  one block back.
+  intro line sits two blocks before the first labeled block and refinement then looked
+  only one block back (since 2026-11-25 it looks back `LOOKBACK_BLOCKS` = 2; not
+  re-measured).
 - **Intro/outro filtering (topic mode) is in, but ineffective on granite4.2:3b.** "intro"
   and "outro" are offered as extra block labels with broad definitions (outro includes
   recaps, "next up" previews and calls to action, not just sign-offs); `--keep-intro-outro`
@@ -134,7 +135,7 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
   10-minute windows 3 of 5 calls spent 8K tokens reasoning without answering (~6 min
   total). Off is fast and always answers; the cost is lower recall in topic mode.
 - **Output is capped**: `maxItems: 12` sections per window in the JSON schema (stops
-  repetition loops) and `MAX_NEW_TOKENS` 1024. An unparseable window is skipped with a
+  repetition loops) and `MAX_ANSWER_TOKENS` 1024 (passed as `ModelOption.MAX_NEW_TOKENS`). An unparseable window is skipped with a
   warning rather than failing the run.
 - **Ollama context window is set explicitly** (`ModelOption.CONTEXT_WINDOW`, sized
   from prompt length, max 128K). Ollama's default is small and would silently truncate
@@ -290,6 +291,11 @@ Output goes to `<media>_clips/`: numbered clip files, `clips.json`, and `transcr
     An earlier run blamed a reverse labeling (second title first) for episode 269's
     24-min chapter; in this run the model simply said "one topic". The prompts say
     "video lesson" and "teach", which may not fit conversations (untested).
+- 2026-12-01: `eval/` added (PR #5, release v2026.12.1): reference chapters, gzipped
+  Whisper transcripts, runner, scorer and the 2026-11-30 granite4.2:3b baselines for
+  four sets. ±30s F1: youtube 48%, podcast 35%, talking-real-money 51%,
+  intelligence-age 34%. `eval/discovery/` records how the educational podcasts were
+  found in the Podcast Index catalog.
 
 ## Known limitations / next steps
 

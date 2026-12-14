@@ -29,6 +29,9 @@ eval/
     feed_items.py
     transcripts/        <episode>.json.gz
     runs/<run>/
+  talking-real-money/   chapters/<date>.json, transcripts/<date>.json.gz, runs/<run>/
+  intelligence-age/     same layout; items are named by publication date
+  discovery/            how these two podcasts were found, and download.py for their media
 ```
 
 ## Reproduce or experiment
@@ -86,7 +89,8 @@ A matching trellis transcript cache (`<media>_clips/transcript.json`, or
 `--cache-dir DIR/<item>/transcript.json`) is reused instead of re-transcribing. A new
 transcript changes results (the coarse pass is sensitive to small transcript changes),
 so treat re-transcribing as starting a new baseline. Transcribing everything takes
-roughly 2 h for the videos and 2 h for the podcasts on an Apple Silicon CPU.
+roughly 2 h for the videos, 2 h for `podcast` and about 40 min each for
+`talking-real-money` and `intelligence-age` on an Apple Silicon CPU.
 
 ## Reference chapters
 
@@ -95,7 +99,11 @@ eval/youtube/fetch_metadata.sh      # skips videos already fetched; delete info/
 eval/podcast/fetch_chapters.sh      # EPISODES="279 280" to fetch others
 ```
 
-Both are snapshots: YouTube chapters and podcast chapter files can be edited later, so
+`talking-real-money` and `intelligence-age` have no fetch script: their chapter files
+were downloaded with the media (`discovery/download.py`, which fetches the episodes
+whose dates match `chapters/`) and copied in as `chapters/<date>.json`.
+
+All are snapshots: YouTube chapters and podcast chapter files can be edited later, so
 refresh them only deliberately. `podcast/items.json` has each episode's enclosure size;
 a local MP3 of the same byte size is the file the chapters were timed against.
 
