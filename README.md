@@ -13,7 +13,7 @@ video ──ffmpeg──▶ 16 kHz audio ──faster-whisper──▶ sentences
 
 ## Requirements
 
-- `ffmpeg` on `PATH`
+- `ffmpeg` and `ffprobe` on `PATH` (they normally come together; the CLI checks for both)
 - [Ollama](https://ollama.com) running locally. On first use mellea pulls its default
   model (currently `granite4.2:3b`) automatically.
 
@@ -44,7 +44,7 @@ Useful options:
 
 | Flag | Default | Notes |
 |---|---|---|
-| `--llm` | mellea default (`granite4.2:3b`) | Any Ollama tag, e.g. `granite4.2:8b`, which is more reliable on long videos |
+| `--llm` | mellea default (`granite4.2:3b`) | Any Ollama tag, e.g. `granite4.2:8b`. Larger models are not yet benchmarked; see `eval/` |
 | `--whisper-model` | `small` | `medium` / `large-v3` for better accuracy, `base.en` for speed |
 | `--language` | auto-detect | e.g. `en`; skips detection |
 | `--block-seconds` | `20` | Granularity of the first pass |
@@ -53,7 +53,7 @@ Useful options:
 | `--keep-intro-outro` | off | Topic mode: let agenda, recap and sign-off blocks count toward topics (filtering is only reliable with an 8B+ model) |
 | `--split-seconds` | `300` | In auto mode, chapters longer than this are checked for a second topic and split if found (`0` turns it off) |
 | `--min-seconds` | `30` | In auto mode, shorter sections are merged into a neighbour |
-| `--cut` | `auto` | `auto` stream-copies a clip when a keyframe sits at its start and re-encodes it otherwise; `copy` is fastest but video clips start at the previous keyframe (often seconds early); `encode` always re-encodes |
+| `--cut` | `auto` | `auto` stream-copies a video clip when a keyframe sits at its start and re-encodes it otherwise; audio clips are always copied, except lossless `.wav`/`.flac`/`.aiff`, which are re-encoded; `copy` is fastest but video clips start at the previous keyframe (often seconds early); `encode` always re-encodes |
 
 ## As a library
 
@@ -75,6 +75,22 @@ trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
 (`block_seconds`, `split_seconds`, `topic_method`, …). Progress goes to the
 `trellis` logger, so nothing is printed unless you configure logging.
 
+## Evaluation
+
+`eval/` benchmarks chapter finding against human or publisher chapter marks: 49
+YouTube lectures and three podcast sets, with reference chapters, Whisper transcripts,
+a runner, a scorer and saved runs, everything except the media itself. Chapters come
+from the transcript alone, so any run can be repeated, or another Ollama model tried,
+without the media:
+
+```bash
+uv run python eval/run.py youtube my-run --llm granite4.2:8b
+python3 eval/score.py eval/youtube/runs/my-run eval/youtube/info
+```
+
+Current baselines (granite4.2:3b, ±30 s boundary F1): YouTube lectures 48%, podcasts
+34–51%. See [`eval/README.md`](eval/README.md).
+
 ## Tests
 
 ```bash
@@ -95,7 +111,7 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 |---|---|---|
 | `ruff` | yes | `ruff check` and `ruff format --check` |
 | `pytest` | yes | the test suite, with ffmpeg installed |
-| `build` | yes | `uv build` (sdist, then the wheel from the sdist), installs the wheel in a clean environment and runs `trellis --help`; the built files are attached to the run as the `dist` artifact |
+| `build` | yes | `uv build` (sdist, then the wheel from the sdist), installs the wheel in a clean environment and runs `trellis --help`, `python -m trellis` and `import trellis`; the built files are attached to the run as the `dist` artifact |
 | `coverage (informational)` | no | tests with coverage; the HTML and XML reports are attached to the run as the `coverage-report` artifact (kept 14 days), and a summary table goes on the run page. Nothing is uploaded to a coverage service. |
 
 To make `ruff`, `pytest` and `build` block merges, mark them as required status checks in the
