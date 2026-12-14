@@ -1,86 +1,139 @@
-"""Command-line interface: `trellis <media> [-t topic ...]`."""
+"""Command-line interface: `trellis <media> [-t topic ...]`, built with Typer."""
 
 from __future__ import annotations
 
-import argparse
 import logging
 import shutil
 import sys
 from pathlib import Path
+from typing import Annotated, Literal
+
+import typer
 
 from .cutting import CUT_MODES, cut
 from .pipeline import log, run
 from .segment import TOPIC_METHODS
 
+# Choices come from the library's own tuples, so the CLI can't drift from them.
+CutMode = Literal[CUT_MODES]
+TopicMethod = Literal[TOPIC_METHODS]
 
-def main(argv: list[str] | None = None) -> None:
-    p = argparse.ArgumentParser(
-        prog="trellis",
-        description="Split a long video into topic clips based on its transcript.",
-    )
-    p.add_argument("media", type=Path, help="input video or audio file")
-    p.add_argument("-o", "--out", type=Path, help="output dir (default: <media>_clips/)")
-    p.add_argument(
-        "-t", "--topic", action="append", dest="topics",
-        help="extract passages about this topic (repeatable); omit to split the whole video by topic",
-    )  # fmt: skip
-    p.add_argument("--whisper-model", default="small", help="faster-whisper model size (default: small)")
-    p.add_argument("--language", help="spoken language code, e.g. en (default: auto-detect)")
-    p.add_argument("--llm", help="model id for mellea's Ollama backend (default: mellea's default Granite)")
-    p.add_argument("--block-seconds", type=_positive, default=20.0, help="transcript block size (default: 20)")
-    p.add_argument(
-        "--window-seconds", type=_positive, default=600.0,
-        help="transcript sent to the LLM per request (default: 600); small models degrade on long inputs",
-    )  # fmt: skip
-    p.add_argument(
-        "--topic-method", choices=TOPIC_METHODS, default="label",
-        help="topic mode: label each block (default) or ask for start/end spans",
-    )  # fmt: skip
-    p.add_argument(
-        "--keep-intro-outro", action="store_true",
-        help="topic mode: let agenda, recap and sign-off blocks count toward topics",
-    )  # fmt: skip
-    p.add_argument(
-        "--split-seconds", type=_non_negative, default=300.0,
-        help="auto mode: ask whether chapters longer than this cover two topics (default: 300; 0 = off)",
-    )  # fmt: skip
-    p.add_argument(
-        "--min-seconds", type=_non_negative, default=30.0, help="shortest section in auto mode (default: 30)"
-    )
-    p.add_argument(
-        "--cut", choices=CUT_MODES, default="auto",
-        help="auto (default): stream-copy a clip only if a keyframe sits at its start, else re-encode;"
-        " copy: always stream-copy (fast, but video clips start at the previous keyframe); encode: always re-encode",
-    )  # fmt: skip
-    p.add_argument("--dry-run", action="store_true", help="write the clip list but don't cut")
-    p.add_argument("-v", "--verbose", action="store_true", help="show mellea's INFO logs")
-    args = p.parse_args(argv)
-    if args.verbose:  # mellea keeps a level already set on its logger
+
+def _positive(value: float) -> float:
+    if value <= 0:
+        raise typer.BadParameter(f"must be positive, not {value:g}")
+    return value
+
+
+def _non_negative(value: float) -> float:
+    if value < 0:
+        raise typer.BadParameter(f"must not be negative, not {value:g}")
+    return value
+
+
+app = typer.Typer(add_completion=False, pretty_exceptions_enable=False)
+
+
+@app.command(help="Split a long video or audio file into topic clips based on its transcript.")
+def trellis(
+    media: Annotated[
+        Path, typer.Argument(exists=True, dir_okay=False, show_default=False, help="input video or audio file")
+    ],
+    out: Annotated[
+        Path | None, typer.Option("-o", "--out", show_default=False, help="output dir (default: <media>_clips/)")
+    ] = None,
+    topics: Annotated[
+        list[str] | None,
+        typer.Option(
+            "-t",
+            "--topic",
+            metavar="TOPIC",
+            show_default=False,
+            help="extract passages about this topic (repeatable); omit to split the whole video by topic",
+        ),
+    ] = None,
+    whisper_model: Annotated[str, typer.Option(help="faster-whisper model size")] = "small",
+    language: Annotated[
+        str | None, typer.Option(show_default=False, help="spoken language code, e.g. en (default: auto-detect)")
+    ] = None,
+    llm: Annotated[
+        str | None,
+        typer.Option(
+            show_default=False, help="model id for mellea's Ollama backend (default: mellea's default Granite)"
+        ),
+    ] = None,
+    block_seconds: Annotated[float, typer.Option(callback=_positive, help="transcript block size")] = 20.0,
+    window_seconds: Annotated[
+        float,
+        typer.Option(
+            callback=_positive, help="transcript sent to the LLM per request; small models degrade on long inputs"
+        ),
+    ] = 600.0,
+    topic_method: Annotated[
+        TopicMethod, typer.Option(help="topic mode: label each block, or ask for start/end spans")
+    ] = "label",
+    keep_intro_outro: Annotated[
+        bool,
+        typer.Option(
+            "--keep-intro-outro", help="topic mode: let agenda, recap and sign-off blocks count toward topics"
+        ),
+    ] = False,
+    split_seconds: Annotated[
+        float,
+        typer.Option(
+            callback=_non_negative, help="auto mode: ask whether chapters longer than this cover two topics (0 = off)"
+        ),
+    ] = 300.0,
+    min_seconds: Annotated[float, typer.Option(callback=_non_negative, help="shortest section in auto mode")] = 30.0,
+    cut_mode: Annotated[
+        CutMode,
+        typer.Option(
+            "--cut",
+            help="auto: stream-copy a clip only if a keyframe sits at its start, else re-encode;"
+            " copy: always stream-copy (fast, but video clips start at the previous keyframe); encode: always re-encode",
+        ),
+    ] = "auto",
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="write the clip list but don't cut")] = False,
+    verbose: Annotated[bool, typer.Option("-v", "--verbose", help="show mellea's INFO logs")] = False,
+) -> None:
+    if verbose:  # mellea keeps a level already set on its logger
         logging.getLogger("mellea").setLevel(logging.INFO)
     _setup_logging()
 
-    if not args.media.is_file():
-        p.error(f"no such file: {args.media}")
     # ffmpeg decodes the audio for Whisper and cuts; ffprobe finds keyframes (--cut auto).
     for tool in ("ffmpeg", "ffprobe"):
         if shutil.which(tool) is None:
-            p.error(f"{tool} not found on PATH")
+            typer.echo(f"Error: {tool} not found on PATH", err=True)
+            raise typer.Exit(2)
 
     # Cut separately so the clip list is printed before the slow part.
     result = run(
-        args.media, args.topics, args.out, dry_run=True,
-        whisper_model=args.whisper_model, language=args.language, llm=args.llm,
-        block_seconds=args.block_seconds, window_seconds=args.window_seconds,
-        topic_method=args.topic_method, keep_intro_outro=args.keep_intro_outro,
-        split_seconds=args.split_seconds, min_seconds=args.min_seconds,
+        media, topics, out, dry_run=True,
+        whisper_model=whisper_model, language=language, llm=llm,
+        block_seconds=block_seconds, window_seconds=window_seconds,
+        topic_method=topic_method, keep_intro_outro=keep_intro_outro,
+        split_seconds=split_seconds, min_seconds=min_seconds,
     )  # fmt: skip
     if not result.clips:
         sys.exit("no matching passages found")
     for i, c in enumerate(result.clips, 1):
         print(f"{i:2d}. {_ts(c.start)}–{_ts(c.end)}  {c.title}")
-    if not args.dry_run:
-        paths = cut(args.media, result.clips, result.out_dir, mode=args.cut)
+    if not dry_run:
+        paths = cut(media, result.clips, result.out_dir, mode=cut_mode)
         log.info(f"wrote {len(paths)} clips to {result.out_dir}/")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run the CLI on `argv` (default: sys.argv[1:]).
+
+    Returns normally on success (and after --help); raises SystemExit with a non-zero
+    code on errors, so it can be called repeatedly in one process.
+    """
+    try:
+        app(args=argv, prog_name="trellis")
+    except SystemExit as e:
+        if e.code not in (0, None):
+            raise
 
 
 class _Formatter(logging.Formatter):
@@ -99,20 +152,6 @@ def _setup_logging() -> None:
     handler.trellis_cli = True
     log.addHandler(handler)
     log.setLevel(logging.INFO)
-
-
-def _positive(text: str) -> float:
-    value = float(text)
-    if value <= 0:
-        raise argparse.ArgumentTypeError(f"must be positive, not {text}")
-    return value
-
-
-def _non_negative(text: str) -> float:
-    value = float(text)
-    if value < 0:
-        raise argparse.ArgumentTypeError(f"must not be negative, not {text}")
-    return value
 
 
 def _ts(t: float) -> str:
