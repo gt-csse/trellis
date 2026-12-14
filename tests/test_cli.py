@@ -1,4 +1,5 @@
 import logging
+import re
 import runpy
 from types import SimpleNamespace
 
@@ -7,6 +8,11 @@ import pytest
 from trellis import cli
 from trellis.pipeline import Result
 from trellis.segment import Clip
+
+
+def plain(text: str) -> str:
+    """Typer's output without ANSI styling (rich adds it on CI, e.g. on GitHub Actions)."""
+    return re.sub(r"\x1b\[[0-9;]*m", "", text)
 
 
 @pytest.fixture
@@ -83,7 +89,7 @@ def test_repeated_main_calls_log_each_line_once(media, fake, capsys):
 def test_rejects_bad_durations(media, fake, capsys, arg, why):
     with pytest.raises(SystemExit) as e:
         cli.main([str(media), arg])
-    err = capsys.readouterr().err
+    err = plain(capsys.readouterr().err)
     assert e.value.code == 2 and f"Invalid value for '{arg.split('=')[0]}'" in err and why in err
     assert not fake.run_calls
 
@@ -103,7 +109,7 @@ def test_no_clips_exits(media, fake):
 def test_missing_file(fake, capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["/no/such/file.mp4"])
-    assert e.value.code == 2 and "does not exist" in capsys.readouterr().err
+    assert e.value.code == 2 and "does not exist" in plain(capsys.readouterr().err)
 
 
 @pytest.mark.parametrize("missing", ["ffmpeg", "ffprobe"])
@@ -111,7 +117,7 @@ def test_missing_ffmpeg_or_ffprobe(media, fake, monkeypatch, capsys, missing):
     monkeypatch.setattr(cli.shutil, "which", lambda name: None if name == missing else f"/usr/bin/{name}")
     with pytest.raises(SystemExit) as e:
         cli.main([str(media)])
-    assert e.value.code == 2 and f"{missing} not found on PATH" in capsys.readouterr().err
+    assert e.value.code == 2 and f"{missing} not found on PATH" in plain(capsys.readouterr().err)
     assert not fake.run_calls  # checked before any slow work
 
 
@@ -126,14 +132,14 @@ def test_log_format(media, fake, capsys):
 def test_python_dash_m(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["trellis", "--help"])
     runpy.run_module("trellis", run_name="__main__")  # --help returns normally (exit status 0)
-    assert "Usage: trellis" in capsys.readouterr().out
+    assert "Usage: trellis" in plain(capsys.readouterr().out)
 
 
 @pytest.mark.parametrize("arg", ["--cut=bogus", "--topic-method=other"])
 def test_rejects_unknown_choices(media, fake, capsys, arg):
     with pytest.raises(SystemExit) as e:
         cli.main([str(media), arg])
-    assert e.value.code == 2 and arg.split("=")[1] in capsys.readouterr().err
+    assert e.value.code == 2 and arg.split("=")[1] in plain(capsys.readouterr().err)
     assert not fake.run_calls
 
 
