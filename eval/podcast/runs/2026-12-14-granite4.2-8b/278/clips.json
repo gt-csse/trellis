@@ -1,0 +1,217 @@
+[
+  {
+    "title": "Introductory remarks and setting the stage",
+    "start": 0.53,
+    "end": 58.6
+  },
+  {
+    "title": "Podcasting workflow and technical details (mute button usage, ISO bot, automation ideas)",
+    "start": 58.6,
+    "end": 146.39999999999998
+  },
+  {
+    "title": "Curry-caster product overview and pricing model",
+    "start": 146.39999999999998,
+    "end": 268.38
+  },
+  {
+    "title": "Curry-caster features (guest rooms, processing, surprise clips, scrubbing)",
+    "start": 268.38,
+    "end": 410.93
+  },
+  {
+    "title": "Design philosophy and UX improvements (remembering guests by name, persistent cookies)",
+    "start": 410.93,
+    "end": 520.72
+  },
+  {
+    "title": "Curry-caster deployment and user experience (Linux build, browser warnings)",
+    "start": 520.72,
+    "end": 543.56
+  },
+  {
+    "title": "Promotional efforts and disappointment about press coverage",
+    "start": 543.56,
+    "end": 713.31
+  },
+  {
+    "title": "Guest room feature and Clean Feed interaction",
+    "start": 713.31,
+    "end": 857.71
+  },
+  {
+    "title": "Automatic mixer detection and setup simplicity",
+    "start": 857.71,
+    "end": 944.26
+  },
+  {
+    "title": "Podcasting 2.0 branding and user experience",
+    "start": 944.26,
+    "end": 981.13
+  },
+  {
+    "title": "Multi-track recording and podcasting workflow",
+    "start": 981.13,
+    "end": 1153.3
+  },
+  {
+    "title": "MIDI controller integration and feature requests",
+    "start": 1153.3,
+    "end": 1252.69
+  },
+  {
+    "title": "Brave X402 payments announcement",
+    "start": 1252.69,
+    "end": 1313.49
+  },
+  {
+    "title": "Reference to 'Dude Named Ben' Inside Joke",
+    "start": 1313.49,
+    "end": 1440.77
+  },
+  {
+    "title": "Lifeboat Agent Concept and Testing",
+    "start": 1440.77,
+    "end": 1568.23
+  },
+  {
+    "title": "Setting Up USDC Wallet and Value-for-Value Payment System with Brave Searches",
+    "start": 1568.23,
+    "end": 1809.4099999999999
+  },
+  {
+    "title": "Discussion of Brave's Scraper Redirects and USDC Fee Structure",
+    "start": 1809.4099999999999,
+    "end": 1951.82
+  },
+  {
+    "title": "System Design and Developer Responsibilities",
+    "start": 1951.82,
+    "end": 2161.81
+  },
+  {
+    "title": "Clarifying USDC Transport and Network Choice",
+    "start": 2161.81,
+    "end": 2300.8
+  },
+  {
+    "title": "Practical Listener Experience and Fee Structure",
+    "start": 2300.8,
+    "end": 2474.4300000000003
+  },
+  {
+    "title": "Podcaster Workflow and App Integration",
+    "start": 2474.4300000000003,
+    "end": 2704.16
+  },
+  {
+    "title": "Technical Details of Value Block",
+    "start": 2704.16,
+    "end": 2790.95
+  },
+  {
+    "title": "Vision for Podcast Index and Brave's Approach",
+    "start": 2790.95,
+    "end": 2999.96
+  },
+  {
+    "title": "Challenges with Scrapers and Monetary Transaction Requirement",
+    "start": 2999.96,
+    "end": 3028.61
+  },
+  {
+    "title": "Micropayments and API Key Discussion",
+    "start": 3028.61,
+    "end": 3164.6800000000003
+  },
+  {
+    "title": "Building a New Podcast App and Usage Stats",
+    "start": 3164.6800000000003,
+    "end": 3354.0150000000003
+  },
+  {
+    "title": "Flipping the Podcast Industrial Complex",
+    "start": 3354.0150000000003,
+    "end": 3626.59
+  },
+  {
+    "title": "Future Vision: Decentralized Rebuild",
+    "start": 3626.59,
+    "end": 3695.49
+  },
+  {
+    "title": "Micro-payments for API access",
+    "start": 3695.49,
+    "end": 4183.82
+  },
+  {
+    "title": "Open discussion process for future decisions",
+    "start": 4183.82,
+    "end": 4257.01
+  },
+  {
+    "title": "Committee-Based Decision Making",
+    "start": 4257.01,
+    "end": 4482.54
+  },
+  {
+    "title": "Token Economy and Proof-of-Work in AI Compute",
+    "start": 4482.54,
+    "end": 4710.26
+  },
+  {
+    "title": "Advertising Model Critique & Scarcity",
+    "start": 4710.26,
+    "end": 4865.87
+  },
+  {
+    "title": "Podcast Industrial Complex & Scraping",
+    "start": 4865.87,
+    "end": 5102.65
+  },
+  {
+    "title": "Transition, Excitement & Lifeboat",
+    "start": 5102.65,
+    "end": 5381.79
+  },
+  {
+    "title": "NVIDIA's Business Model and Export Restrictions",
+    "start": 5381.79,
+    "end": 5478.79
+  },
+  {
+    "title": "Apple and Local Model Execution",
+    "start": 5478.79,
+    "end": 5526.38
+  },
+  {
+    "title": "Future of Models Baked into Chips and Hobbyists",
+    "start": 5526.38,
+    "end": 5592.2
+  },
+  {
+    "title": "Muse AI and Robot-to-Robot Interactions",
+    "start": 5592.2,
+    "end": 5683.92
+  },
+  {
+    "title": "Podcast Indexing, Payments (X402), and Guest Logistics",
+    "start": 5683.92,
+    "end": 5795.83
+  },
+  {
+    "title": "Podcast Platform Issues (Podverse) and Closing Remarks",
+    "start": 5795.83,
+    "end": 6089.58
+  },
+  {
+    "title": "Comic strip blogger mention and request",
+    "start": 6089.58,
+    "end": 6133.78
+  },
+  {
+    "title": "Comic strip blogger AI arch wizard and views",
+    "start": 6133.78,
+    "end": 6291.96
+  }
+]

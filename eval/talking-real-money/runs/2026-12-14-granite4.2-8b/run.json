@@ -1,0 +1,94 @@
+{
+  "items": {
+    "2026-11-16": {
+      "started": "2026-12-14T20:53:12+00:00",
+      "chapters": 16,
+      "seconds": 57.1
+    },
+    "2026-11-17": {
+      "started": "2026-12-14T20:54:09+00:00",
+      "chapters": 15,
+      "seconds": 80.2
+    },
+    "2026-11-18": {
+      "started": "2026-12-14T20:55:29+00:00",
+      "chapters": 12,
+      "seconds": 55.0
+    },
+    "2026-11-19": {
+      "started": "2026-12-14T20:56:24+00:00",
+      "chapters": 18,
+      "seconds": 56.1
+    },
+    "2026-11-20": {
+      "started": "2026-12-14T20:57:20+00:00",
+      "chapters": 12,
+      "seconds": 40.5
+    },
+    "2026-11-23": {
+      "started": "2026-12-14T20:58:00+00:00",
+      "chapters": 11,
+      "seconds": 53.1
+    },
+    "2026-11-24": {
+      "started": "2026-12-14T20:58:54+00:00",
+      "chapters": 16,
+      "seconds": 49.2
+    },
+    "2026-11-25": {
+      "started": "2026-12-14T20:59:43+00:00",
+      "chapters": 18,
+      "seconds": 68.7
+    },
+    "2026-11-27": {
+      "started": "2026-12-14T21:00:51+00:00",
+      "chapters": 14,
+      "seconds": 51.4
+    },
+    "2026-11-30": {
+      "started": "2026-12-14T21:01:43+00:00",
+      "chapters": 9,
+      "seconds": 63.3
+    }
+  },
+  "set": "talking-real-money",
+  "run": "2026-12-14-granite4.2-8b",
+  "options": {
+    "llm": "granite4.2:8b",
+    "block_seconds": 20.0,
+    "window_seconds": 600.0,
+    "split_seconds": 300.0,
+    "min_seconds": 30.0
+  },
+  "llm": {
+    "name": "granite4.2:8b",
+    "ollama_version": "0.40.16",
+    "digest": "f586c02fdecdf151b656207c339aa003997345774a41768bac1fd6d2fb85913b",
+    "details": {
+      "parent_model": "/Users/runner/.ollama/models/blobs/sha256-16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "8.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "git": {
+    "commit": "9100002224144229ba786d43df1ccb3aa5d863e2",
+    "branch": "main",
+    "dirty": false
+  },
+  "versions": {
+    "trellis": "0.1.0",
+    "mellea": "0.9.0",
+    "pydantic": "2.14.4"
+  },
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "finished": "2026-12-14T21:02:46+00:00"
+}

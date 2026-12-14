@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Project uniqueness and example",
+    "start": 4.27,
+    "end": 185.04000000000002
+  },
+  {
+    "title": "Close phase importance",
+    "start": 185.04000000000002,
+    "end": 216.67000000000002
+  },
+  {
+    "title": "Project completion variations",
+    "start": 216.67000000000002,
+    "end": 352.98
+  },
+  {
+    "title": "Reviewing lifecycle phases",
+    "start": 352.98,
+    "end": 538.98
+  },
+  {
+    "title": "Exploring tasks for initiating and planning phases",
+    "start": 538.98,
+    "end": 721.89
+  },
+  {
+    "title": "Project Closure & Acceptance",
+    "start": 721.89,
+    "end": 753.09
+  },
+  {
+    "title": "Project Documentation & Stakeholders",
+    "start": 753.09,
+    "end": 860.1800000000001
+  },
+  {
+    "title": "Celebration & Team Recognition",
+    "start": 860.1800000000001,
+    "end": 908.87
+  },
+  {
+    "title": "Project Manager Role & Impact",
+    "start": 908.87,
+    "end": 970.78
+  },
+  {
+    "title": "Linear vs Iterative Project Approaches",
+    "start": 970.78,
+    "end": 1178.33
+  },
+  {
+    "title": "Hybrid Approach & Method Selection",
+    "start": 1178.33,
+    "end": 1205.1599999999999
+  },
+  {
+    "title": "Waterfall & Agile Overview",
+    "start": 1205.1599999999999,
+    "end": 1415.9099999999999
+  },
+  {
+    "title": "Agile methodology overview and suitability",
+    "start": 1415.9099999999999,
+    "end": 1453.04
+  },
+  {
+    "title": "Agile methodology overview",
+    "start": 1453.04,
+    "end": 1663.815
+  },
+  {
+    "title": "Lean Six Sigma methodology overview",
+    "start": 1663.815,
+    "end": 1931.44
+  },
+  {
+    "title": "Comparison and integration of methodologies",
+    "start": 1931.44,
+    "end": 2092.8
+  }
+]

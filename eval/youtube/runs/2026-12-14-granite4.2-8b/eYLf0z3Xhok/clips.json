@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Product Backlog Definition and Key Characteristics",
+    "start": 3.57,
+    "end": 89.69
+  },
+  {
+    "title": "Best Practices and Fields for Backlog Items (Description, Value, Estimate, Order)",
+    "start": 89.69,
+    "end": 218.52
+  },
+  {
+    "title": "Prioritization Example with Bonsai vs Orchids",
+    "start": 218.52,
+    "end": 319.27
+  },
+  {
+    "title": "INVEST Criteria for User Stories and Team Responsibilities",
+    "start": 319.27,
+    "end": 517.64
+  },
+  {
+    "title": "Epics, Sample User Story, and Acceptance Criteria",
+    "start": 517.64,
+    "end": 561.78
+  },
+  {
+    "title": "Acceptance Criteria, Backlog Detail Level, and Collaboration",
+    "start": 561.78,
+    "end": 704.68
+  },
+  {
+    "title": "Relative Estimation Methods (T-shirt sizes vs Story points)",
+    "start": 704.68,
+    "end": 941.37
+  },
+  {
+    "title": "Story Points vs T-shirt Sizes (Comparison & Team Practice)",
+    "start": 941.37,
+    "end": 1071.32
+  },
+  {
+    "title": "Sprint Planning Overview",
+    "start": 1071.32,
+    "end": 1322.51
+  },
+  {
+    "title": "Definition of Done and Sprint Backlog",
+    "start": 1322.51,
+    "end": 1514.88
+  },
+  {
+    "title": "Daily Scrum",
+    "start": 1514.88,
+    "end": 1650.9499999999998
+  },
+  {
+    "title": "Sprint Review Example and Product Increment",
+    "start": 1650.9499999999998,
+    "end": 1788.055
+  },
+  {
+    "title": "Sprint Retrospective",
+    "start": 1788.055,
+    "end": 1954.8600000000001
+  },
+  {
+    "title": "Burn Down Charts & Velocity",
+    "start": 1954.8600000000001,
+    "end": 2270.76
+  },
+  {
+    "title": "Kanban/Scrum Board & Predictability",
+    "start": 2270.76,
+    "end": 2491.26
+  },
+  {
+    "title": "Scrum Tools & Software Products",
+    "start": 2491.26,
+    "end": 2554.75
+  },
+  {
+    "title": "Backlog and sprint management tools (JIRA, Trello, ASANA)",
+    "start": 2554.75,
+    "end": 2641.3199999999997
+  },
+  {
+    "title": "Additional tools for documentation, collaboration, and productivity",
+    "start": 2641.3199999999997,
+    "end": 2661.13
+  },
+  {
+    "title": "Collaboration and communication tools for Scrum teams",
+    "start": 2661.13,
+    "end": 2729.51
+  },
+  {
+    "title": "Course completion and call to action",
+    "start": 2729.51,
+    "end": 2749.52
+  }
+]

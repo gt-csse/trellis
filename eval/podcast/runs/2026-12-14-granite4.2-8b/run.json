@@ -1,0 +1,94 @@
+{
+  "items": {
+    "269": {
+      "started": "2026-12-14T21:14:26+00:00",
+      "chapters": 33,
+      "seconds": 161.8
+    },
+    "270": {
+      "started": "2026-12-14T21:17:08+00:00",
+      "chapters": 32,
+      "seconds": 195.7
+    },
+    "271": {
+      "started": "2026-12-14T21:20:24+00:00",
+      "chapters": 31,
+      "seconds": 158.5
+    },
+    "272": {
+      "started": "2026-12-14T21:23:02+00:00",
+      "chapters": 37,
+      "seconds": 158.7
+    },
+    "273": {
+      "started": "2026-12-14T21:25:41+00:00",
+      "chapters": 37,
+      "seconds": 164.6
+    },
+    "274": {
+      "started": "2026-12-14T21:28:26+00:00",
+      "chapters": 40,
+      "seconds": 207.4
+    },
+    "275": {
+      "started": "2026-12-14T21:31:53+00:00",
+      "chapters": 37,
+      "seconds": 172.8
+    },
+    "276": {
+      "started": "2026-12-14T21:34:46+00:00",
+      "chapters": 30,
+      "seconds": 157.2
+    },
+    "277": {
+      "started": "2026-12-14T21:37:23+00:00",
+      "chapters": 38,
+      "seconds": 183.9
+    },
+    "278": {
+      "started": "2026-12-14T21:40:27+00:00",
+      "chapters": 43,
+      "seconds": 205.6
+    }
+  },
+  "set": "podcast",
+  "run": "2026-12-14-granite4.2-8b",
+  "options": {
+    "llm": "granite4.2:8b",
+    "block_seconds": 20.0,
+    "window_seconds": 600.0,
+    "split_seconds": 300.0,
+    "min_seconds": 30.0
+  },
+  "llm": {
+    "name": "granite4.2:8b",
+    "ollama_version": "0.40.16",
+    "digest": "f586c02fdecdf151b656207c339aa003997345774a41768bac1fd6d2fb85913b",
+    "details": {
+      "parent_model": "/Users/runner/.ollama/models/blobs/sha256-16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "8.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "git": {
+    "commit": "9100002224144229ba786d43df1ccb3aa5d863e2",
+    "branch": "main",
+    "dirty": false
+  },
+  "versions": {
+    "trellis": "0.1.0",
+    "mellea": "0.9.0",
+    "pydantic": "2.14.4"
+  },
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "finished": "2026-12-14T21:43:53+00:00"
+}

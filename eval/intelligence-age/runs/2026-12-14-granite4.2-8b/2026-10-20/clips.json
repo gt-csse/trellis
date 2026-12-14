@@ -1,0 +1,127 @@
+[
+  {
+    "title": "Top of Mind: Early Year Coding Agents and Transition to Non-Coding Tasks",
+    "start": 5.2,
+    "end": 93.79
+  },
+  {
+    "title": "Co-Work Transition and Productivity Shift",
+    "start": 93.79,
+    "end": 94.79
+  },
+  {
+    "title": "Personal Workflow: Ad-Hoc Use of Coding Agents and Co-Work",
+    "start": 93.79,
+    "end": 213.73000000000002
+  },
+  {
+    "title": "Co-Work Evolution: Microsoft First-Class Product vs Anthropic Integration",
+    "start": 213.73000000000002,
+    "end": 286.15
+  },
+  {
+    "title": "Model Agnosticism and Preference for Local/Default Behavior",
+    "start": 286.15,
+    "end": 377.84000000000003
+  },
+  {
+    "title": "Model Evolution and Preference for Neutrality",
+    "start": 377.84000000000003,
+    "end": 419.73
+  },
+  {
+    "title": "Task-Based Model Selection and Data Ownership",
+    "start": 419.73,
+    "end": 510.21000000000004
+  },
+  {
+    "title": "Skills as Transferable IP",
+    "start": 510.21000000000004,
+    "end": 530.2
+  },
+  {
+    "title": "Preference for Lightweight Note-Taking (OneNote vs Obsidian)",
+    "start": 530.2,
+    "end": 581.54
+  },
+  {
+    "title": "Closing Remarks and Call to Action",
+    "start": 581.54,
+    "end": 749.54
+  },
+  {
+    "title": "Data Cleanup and Minimalism",
+    "start": 749.54,
+    "end": 880.02
+  },
+  {
+    "title": "Loop Limitations and API Concerns",
+    "start": 880.02,
+    "end": 934.8
+  },
+  {
+    "title": "Vendor Lock-in and Ecosystem Concerns",
+    "start": 934.8,
+    "end": 1066.27
+  },
+  {
+    "title": "Open Standards for Data Structure (MD/YAML)",
+    "start": 1066.27,
+    "end": 1121.33
+  },
+  {
+    "title": "Cloud vs On-Prem for AI (Vendor Lock-in, SaaS Apocalypse, Local AI Adoption)",
+    "start": 1121.33,
+    "end": 1365.33
+  },
+  {
+    "title": "Value of VRAM over Speed; Apple Ecosystem Critique",
+    "start": 1365.33,
+    "end": 1477.6799999999998
+  },
+  {
+    "title": "Apple Intelligence Failure and Market Risk Aversion",
+    "start": 1477.6799999999998,
+    "end": 1638.26
+  },
+  {
+    "title": "Apple Jumped the Gun on AI; Frustration with Voice/Automation",
+    "start": 1638.26,
+    "end": 1747.3899999999999
+  },
+  {
+    "title": "Reliability Expectations and Accessibility Issues",
+    "start": 1747.3899999999999,
+    "end": 1912.19
+  },
+  {
+    "title": "Concrete Everyday Use Cases and Final Thoughts",
+    "start": 1912.19,
+    "end": 1995.48
+  },
+  {
+    "title": "Home Assistant integration with AI and automation",
+    "start": 1995.48,
+    "end": 2206.56
+  },
+  {
+    "title": "Robotic lawn mower incident and workaround using Home Assistant + Codex",
+    "start": 2206.56,
+    "end": 2349.23
+  },
+  {
+    "title": "AI Subscriptions Landscape and Personal Usage Patterns",
+    "start": 2349.23,
+    "end": 2573.91
+  },
+  {
+    "title": "GitHub Enterprise Requirement and Tooling Concerns",
+    "start": 2573.91,
+    "end": 2665.48
+  },
+  {
+    "title": "Microsoft building internal claw-ish tool and routing opportunity",
+    "start": 2665.48,
+    "end": 2805.45
+  }
+]

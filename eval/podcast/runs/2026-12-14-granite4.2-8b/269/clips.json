@@ -1,0 +1,167 @@
+[
+  {
+    "title": "Podcasting 2.0 Intro & Butt Joke",
+    "start": 0.34,
+    "end": 41.68000000000001
+  },
+  {
+    "title": "Butt Help & Rituals",
+    "start": 41.68000000000001,
+    "end": 168.05
+  },
+  {
+    "title": "Borsan Cheese & Ceremony",
+    "start": 168.05,
+    "end": 273.24
+  },
+  {
+    "title": "Linode Emergency Migration Causes and Experience",
+    "start": 273.24,
+    "end": 408.44
+  },
+  {
+    "title": "Infrastructure Reliability Concerns and Hardware Failure Examples",
+    "start": 408.44,
+    "end": 599.7
+  },
+  {
+    "title": "Database Schema Refactor (Big Table)",
+    "start": 599.7,
+    "end": 759.5699999999999
+  },
+  {
+    "title": "Cleaning up and commenting low-level API code",
+    "start": 759.5699999999999,
+    "end": 817.15
+  },
+  {
+    "title": "Defining the podcast vs feed relationship",
+    "start": 817.15,
+    "end": 1034.23
+  },
+  {
+    "title": "Handling duplicate feeds / canonical podcast ID",
+    "start": 1034.23,
+    "end": 1301.74
+  },
+  {
+    "title": "Need for an identity layer / podcast table above feeds",
+    "start": 1301.74,
+    "end": 1356.32
+  },
+  {
+    "title": "Podcast hosting companies vs distributors (marketing confusion)",
+    "start": 1356.32,
+    "end": 1497.96
+  },
+  {
+    "title": "Podcast vs Feed Confusion and Normie Terminology",
+    "start": 1497.96,
+    "end": 1761.0100000000002
+  },
+  {
+    "title": "AI Terminology Misunderstanding (Corporate America Perspective)",
+    "start": 1761.0100000000002,
+    "end": 1905.27
+  },
+  {
+    "title": "Simplifying for Normies and Engine Analogy",
+    "start": 1905.27,
+    "end": 2239.0299999999997
+  },
+  {
+    "title": "YouTube Takedown and Techno Solutionism",
+    "start": 2239.0299999999997,
+    "end": 2497.7
+  },
+  {
+    "title": "Historical Learning Approach (Original Books/Foundations)",
+    "start": 2497.7,
+    "end": 2561.66
+  },
+  {
+    "title": "Podcast Feed Evolution and Identity Layer",
+    "start": 2561.66,
+    "end": 2764.33
+  },
+  {
+    "title": "Practical Problem Solving vs Responsibility",
+    "start": 2764.33,
+    "end": 3054.19
+  },
+  {
+    "title": "Critique of AI-Generated Content & Verbal Pollution",
+    "start": 3054.19,
+    "end": 3278.34
+  },
+  {
+    "title": "Workplace Token Waste and Inefficiency",
+    "start": 3278.34,
+    "end": 3393.77
+  },
+  {
+    "title": "Technical Experimentation with Archive.org Paper",
+    "start": 3393.77,
+    "end": 3668.79
+  },
+  {
+    "title": "Demonstration of Unintended Automation and Guardrail Failure",
+    "start": 3668.79,
+    "end": 3938.05
+  },
+  {
+    "title": "Critique of Guardrails and Technical Limitations",
+    "start": 3938.05,
+    "end": 4002.83
+  },
+  {
+    "title": "Thermal Management, Queue Behavior, and Isolation Strategy",
+    "start": 4002.83,
+    "end": 4193.0599999999995
+  },
+  {
+    "title": "Balancing Utility vs. Risk and Final Reflection",
+    "start": 4193.0599999999995,
+    "end": 4391.780000000001
+  },
+  {
+    "title": "AI Integration in Podcasting (MCPs)",
+    "start": 4391.780000000001,
+    "end": 4468.299999999999
+  },
+  {
+    "title": "Refusal to Implement a Paywall",
+    "start": 4468.299999999999,
+    "end": 4646.12
+  },
+  {
+    "title": "Database Schema Change & MCP Feasibility",
+    "start": 4646.12,
+    "end": 4789.59
+  },
+  {
+    "title": "Potty Bot & Model Alignment Risks",
+    "start": 4789.59,
+    "end": 4832.12
+  },
+  {
+    "title": "Ben Franklin Documents & Personal Use Restrictions",
+    "start": 4832.12,
+    "end": 5084.33
+  },
+  {
+    "title": "Truefans Boost Details and Questions",
+    "start": 5084.33,
+    "end": 5210.73
+  },
+  {
+    "title": "Podcast Funding & Trump/Bitcoin Claims",
+    "start": 5210.73,
+    "end": 5399.28
+  },
+  {
+    "title": "Personal Update & MCP Vision",
+    "start": 5399.28,
+    "end": 5503.14
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Structured Meetings",
+    "start": 0.02,
+    "end": 136.63
+  },
+  {
+    "title": "Intentional Meetings",
+    "start": 136.63,
+    "end": 228.63
+  },
+  {
+    "title": "Collaborative Meetings",
+    "start": 228.63,
+    "end": 298.03999999999996
+  },
+  {
+    "title": "Inclusive Meetings",
+    "start": 298.03999999999996,
+    "end": 429.74
+  },
+  {
+    "title": "Summary & Transition",
+    "start": 429.74,
+    "end": 480.71000000000004
+  },
+  {
+    "title": "Project Kickoff Meeting",
+    "start": 480.71000000000004,
+    "end": 512.5799999999999
+  },
+  {
+    "title": "Status Update Meetings",
+    "start": 512.5799999999999,
+    "end": 682.6800000000001
+  },
+  {
+    "title": "Stakeholder Meetings",
+    "start": 682.6800000000001,
+    "end": 882.46
+  }
+]
