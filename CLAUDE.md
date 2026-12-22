@@ -9,6 +9,7 @@ copy would start at the wrong place (see `--cut`).
 ```bash
 uv run trellis <media>                     # auto mode: split whole video by topic
 uv run trellis <media> -t "topic" -t ...   # topic mode: extract passages about given topics
+uv run trellis <media> --clips clips.json   # cut an existing (e.g. corrected) list; no Whisper or LLM
 uv run trellis <media> --dry-run -v        # list clips only, show mellea logs
 uv build                                   # sdist + wheel in dist/ (uv_build backend)
 uv run pytest                              # unit tests + coverage (add --cov-report=html)
@@ -21,7 +22,8 @@ Needs `ffmpeg` and `ffprobe` on PATH (the CLI checks for both) and a local Ollam
 
 - `src/trellis/__init__.py`: public library API (re-exports only; see `__all__`)
 - `src/trellis/pipeline.py`: library entry points: `load_transcript` (with cache),
-  `find_clips` (segmentation + pause snapping), `run` (whole pipeline). No printing or
+  `find_clips` (segmentation + pause snapping), `load_clips` (read a clips.json), `run`
+  (whole pipeline). No printing or
   `sys.exit`; progress goes to the `trellis` logger.
 - `src/trellis/cli.py`: Typer app with one command; `main(argv)` runs it (also
   `python -m trellis`), returning normally on success and `--help`, raising

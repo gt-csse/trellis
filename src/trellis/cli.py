@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 import typer
 
 from .cutting import CUT_MODES, cut
-from .pipeline import log, run
+from .pipeline import Result, load_clips, log, run
 from .segment import TOPIC_METHODS
 
 # Choices come from the library's own tuples, so the CLI can't drift from them.
@@ -40,7 +40,13 @@ def trellis(
         Path, typer.Argument(exists=True, dir_okay=False, show_default=False, help="input video or audio file")
     ],
     out: Annotated[
-        Path | None, typer.Option("-o", "--out", show_default=False, help="output dir (default: <media>_clips/)")
+        Path | None,
+        typer.Option(
+            "-o",
+            "--out",
+            show_default=False,
+            help="output dir (default: <media>_clips/, or with --clips the folder that file is in)",
+        ),
     ] = None,
     topics: Annotated[
         list[str] | None,
@@ -50,6 +56,18 @@ def trellis(
             metavar="TOPIC",
             show_default=False,
             help="extract passages about this topic (repeatable); omit to split the whole video by topic",
+        ),
+    ] = None,
+    clips: Annotated[
+        Path | None,
+        typer.Option(
+            "--clips",
+            metavar="FILE",
+            exists=True,
+            dir_okay=False,
+            show_default=False,
+            help="cut the clips listed in this clips.json (e.g. a corrected one) instead of finding them;"
+            " only --out, --cut and --dry-run apply",
         ),
     ] = None,
     whisper_model: Annotated[str, typer.Option(help="faster-whisper model size")] = "small",
@@ -96,6 +114,8 @@ def trellis(
     dry_run: Annotated[bool, typer.Option("--dry-run", help="write the clip list but don't cut")] = False,
     verbose: Annotated[bool, typer.Option("-v", "--verbose", help="show mellea's INFO logs")] = False,
 ) -> None:
+    if clips and topics:
+        raise typer.BadParameter("can't be combined with --topic", param_hint="'--clips'")
     if verbose:  # mellea keeps a level already set on its logger
         logging.getLogger("mellea").setLevel(logging.INFO)
     _setup_logging()
@@ -107,15 +127,21 @@ def trellis(
             raise typer.Exit(2)
 
     # Cut separately so the clip list is printed before the slow part.
-    result = run(
-        media, topics, out, dry_run=True,
-        whisper_model=whisper_model, language=language, llm=llm,
-        block_seconds=block_seconds, window_seconds=window_seconds,
-        topic_method=topic_method, keep_intro_outro=keep_intro_outro,
-        split_seconds=split_seconds, min_seconds=min_seconds,
-    )  # fmt: skip
+    if clips:
+        try:
+            result = Result(out or clips.parent, load_clips(clips))
+        except ValueError as e:
+            raise typer.BadParameter(str(e), param_hint="'--clips'") from e
+    else:
+        result = run(
+            media, topics, out, dry_run=True,
+            whisper_model=whisper_model, language=language, llm=llm,
+            block_seconds=block_seconds, window_seconds=window_seconds,
+            topic_method=topic_method, keep_intro_outro=keep_intro_outro,
+            split_seconds=split_seconds, min_seconds=min_seconds,
+        )  # fmt: skip
     if not result.clips:
-        sys.exit("no matching passages found")
+        sys.exit(f"no clips in {clips}" if clips else "no matching passages found")
     for i, c in enumerate(result.clips, 1):
         print(f"{i:2d}. {_ts(c.start)}–{_ts(c.end)}  {c.title}")
     if not dry_run:

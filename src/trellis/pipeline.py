@@ -118,6 +118,22 @@ def find_clips(
     return snap_to_pauses(clips, segments)
 
 
+def load_clips(path: str | Path) -> list[Clip]:
+    """Read a clip list in the shape of clips.json: `[{"title", "start", "end"}, …]`, times in seconds.
+
+    Other keys are ignored. Raises ValueError if the file isn't such a list.
+    """
+    try:
+        rows = json.loads(Path(path).read_text(encoding="utf-8"))
+        clips = [Clip(str(r["title"]), float(r["start"]), float(r["end"])) for r in rows]
+    except (ValueError, KeyError, TypeError) as e:
+        raise ValueError(f"{path} is not a clip list ({e.__class__.__name__}: {e})") from e
+    for i, c in enumerate(clips, 1):
+        if not 0 <= c.start < c.end < float("inf"):
+            raise ValueError(f"{path}: clip {i} ({c.title!r}) can't run from {c.start:g} to {c.end:g}")
+    return clips
+
+
 def run(
     media: str | Path,
     topics: list[str] | None = None,

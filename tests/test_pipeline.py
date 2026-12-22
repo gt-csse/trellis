@@ -197,3 +197,34 @@ def test_find_clips_rejects_bad_options(segmenter, options):
     with pytest.raises(ValueError):
         trellis.find_clips(segs_every(3), **options)
     assert not segmenter
+
+
+def test_load_clips_reads_what_run_wrote(media, whisper, segmenter, cutter):
+    result = trellis.run(media, dry_run=True)
+    assert trellis.load_clips(result.out_dir / "clips.json") == result.clips
+
+
+def test_load_clips_ignores_other_keys_and_reads_utf8(tmp_path):
+    p = tmp_path / "clips.json"
+    p.write_text('[{"title": "Café", "start": 1, "end": 2, "reviewed": true}]', encoding="utf-8")
+    assert trellis.load_clips(p) == [Clip("Café", 1.0, 2.0)]
+
+
+@pytest.mark.parametrize(
+    "content, why",
+    [
+        ("{", "is not a clip list"),
+        ('{"chapters": []}', "is not a clip list"),
+        ("3", "is not a clip list"),
+        ('[{"title": "A", "start": 1}]', "is not a clip list"),
+        ('[{"title": "A", "start": "x", "end": 2}]', "is not a clip list"),
+        ('[{"title": "A", "start": 5, "end": 5}]', "clip 1 .'A'. can't run from 5 to 5"),
+        ('[{"title": "A", "start": -1, "end": 5}]', "can't run from -1 to 5"),
+        ('[{"title": "A", "start": NaN, "end": 5}]', "can't run from nan to 5"),
+    ],
+)
+def test_load_clips_rejects_bad_lists(tmp_path, content, why):
+    p = tmp_path / "clips.json"
+    p.write_text(content)
+    with pytest.raises(ValueError, match=why):
+        trellis.load_clips(p)
