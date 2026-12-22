@@ -17,7 +17,7 @@ Progress goes to the "trellis" logger; nothing is printed unless you configure i
 
 from .cli import main
 from .cutting import CUT_MODES, cut
-from .pipeline import CACHE_FORMAT, Result, default_out_dir, find_clips, load_transcript, run
+from .pipeline import CACHE_FORMAT, Result, default_out_dir, find_clips, load_clips, load_transcript, run
 from .segment import Clip
 from .transcribe import Segment, Word
 
@@ -31,6 +31,7 @@ __all__ = [
     "cut",
     "default_out_dir",
     "find_clips",
+    "load_clips",
     "load_transcript",
     "main",
     "run",

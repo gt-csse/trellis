@@ -28,11 +28,19 @@ uv run trellis talk.mp4 -t "pricing" -t "hiring plans"
 
 # Just list the clips (writes clips.json, no cutting)
 uv run trellis talk.mp4 --dry-run
+
+# Cut from a clip list you already have, such as a corrected one
+uv run trellis talk.mp4 --clips "talk reviewed/clips.json"
 ```
 
 Output goes to `<name>_clips/` next to the input (override with `-o`):
 `01-<title>.mp4`, `02-…`, `clips.json`, and `transcript.json`. The transcript is
 cached, so later runs with different topics or models skip transcription.
+
+With `--clips`, nothing is transcribed and no model is used: the listed clips are cut as
+they are, into the folder the list is in (override with `-o`). The list itself is not
+changed. Don't use `-o` on its own to point at a folder holding a corrected list: without
+`--clips`, trellis finds the clips again and overwrites that folder's `clips.json`.
 
 Audio files (podcasts, lectures: `.mp3`, `.m4a`, `.wav`, `.flac`, …) work the same way
 and give clips in the same format. Each clip is tagged with its own title and track
@@ -44,6 +52,7 @@ Useful options:
 
 | Flag | Default | Notes |
 |---|---|---|
+| `--clips` | | Cut the clips in this `clips.json` instead of finding them; only `--out`, `--cut` and `--dry-run` apply |
 | `--llm` | mellea default (`granite4.2:3b`) | Any Ollama tag, e.g. `granite4.2:8b`. Larger models are not yet benchmarked; see `eval/` |
 | `--whisper-model` | `small` | `medium` / `large-v3` for better accuracy, `base.en` for speed |
 | `--language` | auto-detect | e.g. `en`; skips detection |
@@ -69,6 +78,9 @@ result.files  # cut clip paths ([] with dry_run=True)
 segments = trellis.load_transcript("talk.mp4", cache="talk_clips/transcript.json")
 clips = trellis.find_clips(segments)  # auto mode; pass topics for topic mode
 trellis.cut("talk.mp4", clips, "talk_clips", mode="encode")
+
+# Or cut from an existing list
+trellis.cut("talk.mp4", trellis.load_clips("talk reviewed/clips.json"), "talk reviewed")
 ```
 
 `find_clips` takes the same options as the CLI flags, as keyword arguments

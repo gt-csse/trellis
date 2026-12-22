@@ -156,3 +156,49 @@ def test_switches_have_no_negative_form(media, fake):
     with pytest.raises(SystemExit) as e:
         cli.main([str(media), "--no-dry-run"])
     assert e.value.code == 2
+
+
+@pytest.fixture
+def clip_list(tmp_path):
+    p = tmp_path / "reviewed" / "clips.json"
+    p.parent.mkdir()
+    p.write_text('[{"title": "Kept", "start": 5, "end": 65.5}]')
+    return p
+
+
+def test_clips_are_cut_from_a_list_without_finding_them(media, fake, capsys, clip_list):
+    before = clip_list.read_bytes()
+    cli.main([str(media), "--clips", str(clip_list), "--cut", "encode"])
+    assert capsys.readouterr().out.splitlines() == [" 1. 0:00:05–0:01:05  Kept"]
+    assert not fake.run_calls
+    assert fake.cut_calls == [((media, [Clip("Kept", 5.0, 65.5)], clip_list.parent), {"mode": "encode"})]
+    assert clip_list.read_bytes() == before
+
+
+def test_clips_with_out_dir_and_dry_run(media, fake, clip_list, tmp_path):
+    cli.main([str(media), "--clips", str(clip_list), "-o", str(tmp_path / "elsewhere")])
+    assert fake.cut_calls[0][0][2] == tmp_path / "elsewhere"
+    cli.main([str(media), "--clips", str(clip_list), "--dry-run"])
+    assert len(fake.cut_calls) == 1
+
+
+@pytest.mark.parametrize(
+    ("content", "args", "why"),
+    [
+        ("[]", ["-t", "budget"], "can't be combined with --topic"),
+        ("not json", [], "is not a clip list"),
+    ],
+)
+def test_clips_rejects(media, fake, capsys, clip_list, content, args, why):
+    clip_list.write_text(content)
+    with pytest.raises(SystemExit) as e:
+        cli.main([str(media), "--clips", str(clip_list), *args])
+    err = " ".join(plain(capsys.readouterr().err).replace("│", " ").split())
+    assert e.value.code == 2 and "Invalid value for '--clips'" in err and why in err
+    assert not fake.run_calls and not fake.cut_calls
+
+
+def test_empty_clip_list_exits(media, fake, clip_list):
+    clip_list.write_text("[]")
+    with pytest.raises(SystemExit, match="no clips in"):
+        cli.main([str(media), "--clips", str(clip_list)])
