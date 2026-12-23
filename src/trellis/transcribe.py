@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -62,15 +63,29 @@ class Block:
     segments: list[Segment] = field(repr=False, default_factory=list)
 
 
-def transcribe(media: Path, model_size: str = "small", language: str | None = None) -> list[Segment]:
-    """Return the non-empty Whisper segments for the audio track of `media`."""
+def transcribe(
+    media: Path,
+    model_size: str = "small",
+    language: str | None = None,
+    progress: Callable[[float], None] | None = None,
+) -> list[Segment]:
+    """Return the non-empty Whisper segments for the audio track of `media`.
+
+    `progress` is called with the share of the recording transcribed so far, 0 to 1.
+    """
     from faster_whisper import WhisperModel  # heavy import; keep CLI --help fast
 
     model = WhisperModel(model_size, device="auto", compute_type="auto")
     # Word timings say where the pauses between sentences are (segment timestamps
     # abut, so they can't); cuts go in those pauses.
-    segments, _info = model.transcribe(load_audio(media), language=language, vad_filter=True, word_timestamps=True)
-    return [Segment.from_whisper(s) for s in segments if s.text.strip()]
+    segments, info = model.transcribe(load_audio(media), language=language, vad_filter=True, word_timestamps=True)
+    out = []
+    for s in segments:  # a generator: each step transcribes a little more
+        if s.text.strip():
+            out.append(Segment.from_whisper(s))
+        if progress and info.duration > 0:
+            progress(min(1.0, s.end / info.duration))
+    return out
 
 
 def load_audio(media: Path, sr: int = 16000):

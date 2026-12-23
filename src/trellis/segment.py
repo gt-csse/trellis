@@ -20,6 +20,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import pairwise
 
@@ -32,6 +33,9 @@ from .transcribe import Block, Segment
 MAX_SECTIONS_PER_WINDOW = 12
 # Backstop on answer length; a full 12-section answer is ~400 tokens.
 MAX_ANSWER_TOKENS = 1024
+# The stretch of the progress bar each part of segmenting fills. Rough: how many calls
+# the later parts need isn't known until the first is done.
+PASS1, SPLITS, PASS2 = (0.0, 0.4), (0.4, 0.7), (0.7, 1.0)
 
 
 class _Section(BaseModel):
@@ -162,6 +166,7 @@ class Segmenter:
         topic_method: str = "label",
         keep_intro_outro: bool = False,
         split_seconds: float = 300.0,
+        progress: Callable[[float], None] | None = None,
     ):
         if topic_method not in TOPIC_METHODS:
             raise ValueError(f"topic_method must be one of {TOPIC_METHODS}, not {topic_method!r}")
@@ -171,6 +176,7 @@ class Segmenter:
         self.topic_method = topic_method  # "label" (per-block) or "span" (start/end ranges)
         self.keep_intro_outro = keep_intro_outro
         self.block_labels: dict[int, str] = {}  # last labeling run, for inspection
+        self._progress = progress
         self._session = None
         self._ctx = 0
 
@@ -190,6 +196,7 @@ class Segmenter:
             else:
                 prompt = AUTO_PROMPT.format(first=first, last=last, transcript=render(window))
             answer = self._ask(prompt, _Sections)
+            self._report(PASS1, lo + len(window), len(blocks))
             if answer is None:
                 _warn(f"skipping blocks {first}–{last}: model returned unusable output")
                 continue
@@ -204,7 +211,11 @@ class Segmenter:
             return self._refine_topics(_clean_topic(raw, blocks, topics), blocks)
         spans = _clean_auto(raw, blocks, min_seconds)
         if self.split_seconds > 0:
-            spans = [p for s in spans for p in self._split_long(s, blocks, min_seconds)]
+            parts = []
+            for i, s in enumerate(spans, 1):
+                parts += self._split_long(s, blocks, min_seconds)
+                self._report(SPLITS, i, len(spans))
+            spans = parts
         return self._refine_auto(spans, blocks)
 
     def _split_long(
@@ -286,6 +297,7 @@ class Segmenter:
                 transcript=render(window),
             )
             answer = self._ask(prompt, schema, max_tokens=64 + 16 * len(window))
+            self._report(PASS1, lo + len(window), len(blocks))
             if answer is None:
                 _warn(f"skipping blocks {window[0].index}–{window[-1].index}: unusable output")
                 continue
@@ -308,20 +320,22 @@ class Segmenter:
 
     def _refine_auto(self, spans: list[tuple[str, int, int]], blocks: list[Block]) -> list[Clip]:
         starts = [blocks[0].start]
-        for (_, prev_a, _), (title, a, _) in pairwise(spans):
+        for i, ((_, prev_a, _), (title, a, _)) in enumerate(pairwise(spans), 1):
             # Never look back into the previous chapter's first block.
             starts.append(self._first_line(title, _lead_in(blocks, a, prev_a + 1), blocks[a].start))
+            self._report(PASS2, i, len(spans) - 1)
         ends = starts[1:] + [blocks[-1].end]
         return [Clip(title, s, e) for (title, _, _), s, e in zip(spans, starts, ends)]
 
     def _refine_topics(self, spans: list[tuple[str, int, int]], blocks: list[Block]) -> list[Clip]:
         clips = []
-        for title, a, b in spans:
+        for i, (title, a, b) in enumerate(spans, 1):
             near_a = _lead_in(blocks, a, 0)
             near_b = blocks[b].segments + (blocks[b + 1].segments if b + 1 < len(blocks) else [])
             start = self._first_line(title, near_a, blocks[a].start)
             end = self._last_line(title, near_b, blocks[b].end)
             clips.append(Clip(title, start, max(end, start + 1.0)))
+            self._report(PASS2, i, len(spans))
         # Refinement can push a passage's edge past a neighbouring passage of the
         # same topic (it looks one block either side), so merge any that now touch.
         merged: list[Clip] = []
@@ -348,6 +362,11 @@ class Segmenter:
         if answer is None:
             return None
         return answer.line if 0 <= answer.line < len(segs) else None
+
+    def _report(self, part: tuple[float, float], done: int, total: int) -> None:
+        if self._progress:
+            lo, hi = part
+            self._progress(lo + (hi - lo) * done / total)
 
     # -- LLM ------------------------------------------------------------------
 

@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 from bisect import bisect_right
+from collections.abc import Callable
 from itertools import pairwise
 from pathlib import Path
 
@@ -85,8 +86,17 @@ def slug(text: str, max_len: int = 60) -> str:
     return s[:max_len].rstrip("-") or "clip"
 
 
-def cut(media: str | Path, clips: list[Clip], out_dir: str | Path, mode: str = "auto") -> list[Path]:
-    """Write one file per clip (`01-<title>.<ext>`, …) and return their paths. See CUT_MODES."""
+def cut(
+    media: str | Path,
+    clips: list[Clip],
+    out_dir: str | Path,
+    mode: str = "auto",
+    progress: Callable[[float], None] | None = None,
+) -> list[Path]:
+    """Write one file per clip (`01-<title>.<ext>`, …) and return their paths. See CUT_MODES.
+
+    `progress` is called after each clip with the share of clips written, 0 to 1.
+    """
     if mode not in CUT_MODES:
         raise ValueError(f"mode must be one of {CUT_MODES}, not {mode!r}")
     media, out_dir = Path(media), Path(out_dir)
@@ -125,6 +135,8 @@ def cut(media: str | Path, clips: list[Clip], out_dir: str | Path, mode: str = "
         ]  # fmt: skip
         subprocess.run(cmd, check=True)
         paths.append(dest)
+        if progress:
+            progress(i / len(clips))
     return paths
 
 
