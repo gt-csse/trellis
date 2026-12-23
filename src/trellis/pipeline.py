@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -37,11 +38,13 @@ def load_transcript(
     cache: str | Path | None = None,
     whisper_model: str = "small",
     language: str | None = None,
+    progress: Callable[[float], None] | None = None,
 ) -> list[Segment]:
     """Transcribe `media`, reusing `cache` (a transcript.json path) when it matches.
 
     The cache is keyed on the media path and mtime, the Whisper model, the language
-    and CACHE_FORMAT. With `cache=None` nothing is read or written.
+    and CACHE_FORMAT. With `cache=None` nothing is read or written. `progress` is
+    called with the share done, 0 to 1.
     """
     media = Path(media)
     key = {
@@ -56,9 +59,11 @@ def load_transcript(
         segs = _read_cache(cache, key)
         if segs is not None:
             log.info(f"using cached transcript ({len(segs)} segments)")
+            if progress:
+                progress(1.0)
             return segs
     log.info(f"transcribing with faster-whisper '{whisper_model}'…")
-    segs = transcribe(media, whisper_model, language)
+    segs = transcribe(media, whisper_model, language, progress)
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
         # Write then rename, so an interrupted write never leaves a truncated cache.
@@ -93,11 +98,14 @@ def find_clips(
     keep_intro_outro: bool = False,
     split_seconds: float = 300.0,
     min_seconds: float = 30.0,
+    progress: Callable[[float], None] | None = None,
 ) -> list[Clip]:
     """Split a transcript into topical chapters, or find passages about `topics`.
 
     Clip edges are placed in pauses between sentences. Returns [] when there is no
     speech or nothing matches. Options mirror the CLI flags; see the README.
+    `progress` is called with the share done, 0 to 1 (a rough guide: the number of
+    model calls depends on what is found).
     Raises ValueError for an unknown `topic_method` or out-of-range durations.
     """
     if block_seconds <= 0 or window_seconds <= 0:
@@ -113,7 +121,7 @@ def find_clips(
     log.info(f"{len(segments)} segments → {len(blocks)} blocks")
     log.info("segmenting by topic…" if not topics else f"finding: {', '.join(topics)}…")
     window_blocks = round(window_seconds / block_seconds)
-    segmenter = Segmenter(llm, window_blocks, topic_method, keep_intro_outro, split_seconds)
+    segmenter = Segmenter(llm, window_blocks, topic_method, keep_intro_outro, split_seconds, progress)
     clips = segmenter.segment(blocks, topics, min_seconds)
     return snap_to_pauses(clips, segments)
 
@@ -143,19 +151,35 @@ def run(
     dry_run: bool = False,
     whisper_model: str = "small",
     language: str | None = None,
+    progress: Callable[[str, float], None] | None = None,
     **find_options,
 ) -> Result:
     """The whole pipeline, as the CLI runs it.
 
     Writes transcript.json (cache), clips.json and, unless `dry_run`, one media file
     per clip to `out_dir` (default `<media>_clips/` next to the input).
-    `find_options` are passed to `find_clips`.
+    `find_options` are passed to `find_clips`. `progress` is called with the stage
+    ("transcribe", "find" or "cut") and the share of it done, 0 to 1. Each stage starts
+    at 0 and, once finished, reports 1.
     """
     media = Path(media)
     out = Path(out_dir) if out_dir else default_out_dir(media)
     out.mkdir(parents=True, exist_ok=True)
-    segs = load_transcript(media, out / "transcript.json", whisper_model, language)
-    clips = find_clips(segs, topics, **find_options)
+
+    def stage(name: str, work: Callable):
+        """Run `work(callback)`, reporting the stage's start and end whatever it reports itself."""
+        if progress is None:
+            return work(None)
+        progress(name, 0.0)
+        result = work(lambda share: progress(name, share))
+        progress(name, 1.0)
+        return result
+
+    cache = out / "transcript.json"
+    segs = stage("transcribe", lambda report: load_transcript(media, cache, whisper_model, language, report))
+    clips = stage("find", lambda report: find_clips(segs, topics, progress=report, **find_options))
     (out / "clips.json").write_text(json.dumps([asdict(c) for c in clips], indent=2))
-    files = cut(media, clips, out, mode=cut_mode) if clips and not dry_run else []
+    files = []
+    if clips and not dry_run:
+        files = stage("cut", lambda report: cut(media, clips, out, mode=cut_mode, progress=report))
     return Result(out, clips, files)

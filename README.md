@@ -87,6 +87,15 @@ trellis.cut("talk.mp4", trellis.load_clips("talk reviewed/clips.json"), "talk re
 (`block_seconds`, `split_seconds`, `topic_method`, …). Progress goes to the
 `trellis` logger, so nothing is printed unless you configure logging.
 
+To show a progress bar, pass `run` a function; it is called with the stage
+(`"transcribe"`, `"find"` or `"cut"`) and the share of that stage done, 0 to 1:
+
+```python
+trellis.run("talk.mp4", progress=lambda stage, share: print(f"{stage} {share:.0%}"))
+```
+
+`load_transcript`, `find_clips` and `cut` take `progress` too, called with the share alone.
+
 ## Evaluation
 
 `eval/` benchmarks chapter finding against human or publisher chapter marks: 49

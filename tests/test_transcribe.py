@@ -1,6 +1,9 @@
+import sys
+import types
 from dataclasses import dataclass, field
 
 import numpy as np
+import pytest
 
 from trellis import transcribe as tr
 from trellis.transcribe import Segment, Word, to_blocks
@@ -86,9 +89,25 @@ def test_load_audio_converts_s16le_to_float(monkeypatch, tmp_path):
     assert seen["cmd"][0] == "ffmpeg" and "16000" in seen["cmd"]
 
 
+@pytest.mark.parametrize("duration, shares", [(4.0, [0.25, 0.5, 1.0]), (0.0, [])])
+def test_transcribe_reports_the_share_done(monkeypatch, tmp_path, duration, shares):
+    class FakeModel:
+        def __init__(self, *a, **kw):
+            pass
+
+        def transcribe(self, audio, **kw):
+            ends = [1.0, 2.0, 4.1]  # Whisper can run slightly past the end
+            segs = [_FwSegment(i, 0, end - 1, end, "" if i == 1 else "Hi.") for i, end in enumerate(ends)]
+            return iter(segs), types.SimpleNamespace(duration=duration)
+
+    monkeypatch.setitem(sys.modules, "faster_whisper", types.SimpleNamespace(WhisperModel=FakeModel))
+    monkeypatch.setattr(tr, "load_audio", lambda media: np.zeros(10, np.float32))
+    seen = []
+    assert len(tr.transcribe(tmp_path / "x.mp4", progress=seen.append)) == 2
+    assert seen == shares
+
+
 def test_transcribe_drops_empty_segments(monkeypatch, tmp_path):
-    import sys
-    import types
 
     class FakeModel:
         def __init__(self, *a, **kw):

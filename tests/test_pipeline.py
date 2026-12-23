@@ -24,8 +24,10 @@ def whisper(monkeypatch):
     """Fake transcription; counts calls."""
     calls = []
 
-    def fake(media, model, language):
+    def fake(media, model, language, progress=None):
         calls.append((media, model, language))
+        if progress:
+            progress(0.5)
         return segs_every(3)
 
     monkeypatch.setattr(pipeline, "transcribe", fake)
@@ -107,7 +109,7 @@ def test_find_clips_passes_options_and_snaps_to_pauses(segmenter):
         keep_intro_outro=True, split_seconds=0, min_seconds=7,
     )  # fmt: skip
     (s,) = segmenter
-    assert s.args == ("m", 10, "span", True, 0)
+    assert s.args == ("m", 10, "span", True, 0, None)
     assert s.segment_args == (3, ["x"], 7)
     assert clips[1].start == pytest.approx(4.8)  # snapped into the pause
 
@@ -122,7 +124,7 @@ def test_find_clips_no_speech(caplog, segmenter):
 def cutter(monkeypatch):
     calls = []
 
-    def fake_cut(media, clips, out, mode):
+    def fake_cut(media, clips, out, mode, progress=None):
         calls.append((media, clips, out, mode))
         return [out / f"{i}.mp4" for i, _ in enumerate(clips, 1)]
 
@@ -139,7 +141,31 @@ def test_run_writes_outputs_and_cuts(media, whisper, segmenter, cutter):
     assert [c.title for c in result.clips] == ["A", "B"]
     assert result.files == [out / "1.mp4", out / "2.mp4"]
     assert cutter[0][3] == "encode"
-    assert segmenter[0].args[-1] == 0
+    assert segmenter[0].args[-2] == 0  # split_seconds
+
+
+def test_run_reports_each_stage(media, whisper, monkeypatch, cutter):
+    def find(segs, topics, progress=None, **kw):
+        progress(0.25)
+        return [Clip("A", 0.0, 5.0)]
+
+    monkeypatch.setattr(pipeline, "find_clips", find)
+    seen = []
+    trellis.run(media, progress=lambda stage, share: seen.append((stage, share)))
+    assert seen == [
+        ("transcribe", 0.0), ("transcribe", 0.5), ("transcribe", 1.0),
+        ("find", 0.0), ("find", 0.25), ("find", 1.0),
+        ("cut", 0.0), ("cut", 1.0),
+    ]  # fmt: skip
+
+
+def test_run_reports_a_cached_transcript_as_done(media, whisper, segmenter):
+    trellis.run(media, dry_run=True)
+    seen = []
+    trellis.run(media, dry_run=True, progress=lambda stage, share: seen.append((stage, share)))
+    assert len(whisper) == 1
+    assert {share for stage, share in seen if stage == "transcribe"} == {0.0, 1.0}
+    assert "cut" not in {stage for stage, _ in seen}
 
 
 def test_run_dry_run_and_custom_out_dir(media, whisper, segmenter, cutter, tmp_path):

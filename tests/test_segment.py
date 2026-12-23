@@ -412,3 +412,19 @@ def test_quiet_mellea_leaves_an_imported_mellea_alone(mellea_log, monkeypatch):
     monkeypatch.setitem(sys.modules, "mellea", types.ModuleType("mellea"))
     sg._quiet_mellea()
     assert mellea_log.level == logging.NOTSET
+
+
+@pytest.mark.parametrize("topics", [None, ["Pricing"]])
+def test_reports_progress_that_only_grows_to_one(blocks, topics):
+    def respond(prompt, schema):
+        if schema is sg._Sections:
+            return sg._Sections(sections=[sec("A", 0), sec("B", 6)])
+        if schema.__name__ == "BlockLabels":
+            return schema(**{k: "Pricing" if k == "block_2" else "none" for k in schema.model_fields})
+        return None
+
+    seen = []
+    s = FakeSegmenter(respond, window_blocks=12, split_seconds=60, progress=seen.append)
+    assert s.segment(blocks, topics)
+    assert seen == sorted(seen)
+    assert 0 < seen[0] < 1 and seen[-1] == 1.0

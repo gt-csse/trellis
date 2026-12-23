@@ -286,3 +286,9 @@ def test_real_keyframes_and_cut(media, tmp_path):
     assert _duration(copied_clip) == pytest.approx(2.0, abs=0.2)
     for p in cut(wav, clips, tmp_path / "a"):  # lossless: re-encoded, sample-exact
         assert _duration(p) == pytest.approx(2.0, abs=0.01), p.name
+
+
+def test_reports_the_share_of_clips_written(ffmpeg, tmp_path):
+    seen = []
+    cut(tmp_path / "x.mp4", [Clip("A", 0, 1), Clip("B", 1, 2)], tmp_path, mode="encode", progress=seen.append)
+    assert seen == [0.5, 1.0]
