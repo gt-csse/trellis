@@ -428,3 +428,11 @@ def test_reports_progress_that_only_grows_to_one(blocks, topics):
     assert s.segment(blocks, topics)
     assert seen == sorted(seen)
     assert 0 < seen[0] < 1 and seen[-1] == 1.0
+
+
+@pytest.mark.parametrize("ask", ["_first_line", "_last_line"])
+def test_edge_questions_say_how_to_answer(blocks, ask):
+    s = FakeSegmenter(lambda prompt, schema: sg._Line(line=1))
+    getattr(s, ask)("Pricing", blocks[0].segments, 0.0)
+    ((prompt, _),) = s.calls
+    assert prompt.endswith('Answer in JSON, like {"line": 3}.')

@@ -142,20 +142,28 @@ that previews what comes next still belongs to the topic being discussed.
 Transcript:
 {transcript}"""
 
+# Without this, granite4.2:3b often reasons about these two questions even with thinking
+# off, until MAX_ANSWER_TOKENS cuts it off with no answer: slow, and the edge isn't refined.
+ANSWER_LINE = 'Answer in JSON, like {"line": 3}.'
+
 FIRST_LINE_PROMPT = """\
 These numbered transcript lines contain the point where the speaker starts talking about:
 "{topic}"
 Which line number is the FIRST line about that topic? Include any line that introduces
 or announces the topic (for example "Next, let's talk about ...").
 
-{lines}"""
+{lines}
+
+{answer}"""
 
 LAST_LINE_PROMPT = """\
 These numbered transcript lines contain the point where the speaker stops talking about:
 "{topic}"
 Which line number is the LAST line about that topic?
 
-{lines}"""
+{lines}
+
+{answer}"""
 
 
 class Segmenter:
@@ -358,7 +366,7 @@ class Segmenter:
         if len(segs) < 2:
             return None
         lines = "\n".join(f"[{i}] {s.text}" for i, s in enumerate(segs))
-        answer = self._ask(template.format(topic=topic, lines=lines), _Line)
+        answer = self._ask(template.format(topic=topic, lines=lines, answer=ANSWER_LINE), _Line)
         if answer is None:
             return None
         return answer.line if 0 <= answer.line < len(segs) else None
